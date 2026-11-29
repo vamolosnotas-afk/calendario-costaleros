@@ -687,41 +687,63 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
 
-// Banda diagonal "BLACK FRIDAY · 2ª UNIDAD −50%" cruzando la cabecera, en todas las páginas.
-// Clic → WhatsApp. Se apaga sola el 1 de diciembre de 2026.
+// Sello "BLACK FRIDAY -50% 2ª unidad" a la derecha del logo (no lo tapa), parpadeando, en todas las páginas.
+// Clic -> WhatsApp. Se apaga solo el 1 de diciembre de 2026.
 (function () {
   var BF_ACTIVO = new Date() < new Date("2026-12-01T00:00:00+01:00");
   if (!BF_ACTIVO) return;
-  var WA_BF = "https://wa.me/34692942182?text=" + encodeURIComponent("Hola, quiero aprovechar el Black Friday (2ª unidad al 50%). ¿Me informáis?");
-  var CSS_BF =
-    "#vln-bf-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:60}" +
-    "#vln-bf{position:absolute;left:50%;top:58%;width:170%;transform:translate(-50%,-50%) rotate(-6deg);background:linear-gradient(90deg,#140103,#450c13 45%,#450c13 55%,#140103);border-top:2px solid #e2c46e;border-bottom:2px solid #e2c46e;box-shadow:0 10px 26px rgba(0,0,0,.5);pointer-events:auto;text-decoration:none!important;display:block;overflow:hidden}" +
-    "#vln-bf .vln-pbf{display:inline-flex;white-space:nowrap;animation:vlnBF 26s linear infinite;padding:10px 0}" +
-    "#vln-bf .vln-pbf span{font:800 22px/1 Georgia,'Times New Roman',serif;letter-spacing:3px;padding:0 24px;color:#f6d98a;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.6)}" +
-    "#vln-bf .vln-pbf b{color:#ff5b5b}" +
-    "#vln-bf:hover{filter:brightness(1.08)}" +
-    "@keyframes vlnBF{from{transform:translateX(0)}to{transform:translateX(-50%)}}" +
-    "@media (max-width:767px){#vln-bf .vln-pbf span{font-size:16px;letter-spacing:2px;padding:0 16px}#vln-bf{top:62%;width:200%}}" +
-    "@media (prefers-reduced-motion:reduce){#vln-bf .vln-pbf{animation:none}}" +
-    "@media print{#vln-bf-wrap{display:none!important}}";
+  var WA_BF = "https://wa.me/34692942182?text=" + encodeURIComponent("Hola, quiero aprovechar el Black Friday (2a unidad al 50%). Me informais?");
+  var CSS_BF2 =
+    "#vln-bf2{position:absolute;z-index:70;display:block;text-decoration:none!important;text-align:center;background:linear-gradient(135deg,#450c13,#140103);border:2px solid #e2c46e;border-radius:13px;padding:7px 13px;box-shadow:0 5px 16px rgba(0,0,0,.45);transform:rotate(-3deg);animation:vlnBF2 1.1s ease-in-out infinite}" +
+    "#vln-bf2 .t1{display:block;font:800 12px Georgia,'Times New Roman',serif;color:#e2c46e;letter-spacing:1.5px;text-transform:uppercase;line-height:1.15}" +
+    "#vln-bf2 .t2{display:block;font:900 22px Georgia,'Times New Roman',serif;color:#ff5b5b;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.5)}" +
+    "#vln-bf2 .t3{display:block;font:700 10px Arial,sans-serif;color:#faf3e7;letter-spacing:1px;text-transform:uppercase}" +
+    "#vln-bf2:hover{animation-play-state:paused}" +
+    "@keyframes vlnBF2{0%{opacity:1;box-shadow:0 0 0 0 rgba(226,196,110,.6),0 5px 16px rgba(0,0,0,.45)}50%{opacity:.5;box-shadow:0 0 0 10px rgba(226,196,110,0),0 5px 16px rgba(0,0,0,.45)}100%{opacity:1;box-shadow:0 0 0 0 rgba(226,196,110,0),0 5px 16px rgba(0,0,0,.45)}}" +
+    "@media (max-width:767px){#vln-bf2{padding:5px 10px}#vln-bf2 .t1{font-size:10px;letter-spacing:1px}#vln-bf2 .t2{font-size:18px}#vln-bf2 .t3{font-size:9px}}" +
+    "@media (prefers-reduced-motion:reduce){#vln-bf2{animation:none}}" +
+    "@media print{#vln-bf2{display:none!important}}";
+  function crear() {
+    var a = document.createElement("a");
+    a.id = "vln-bf2"; a.href = WA_BF; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Black Friday: segunda unidad al 50 por ciento. Preguntanos por WhatsApp");
+    a.innerHTML = '<span class="t1">Black Friday</span><span class="t2">-50%</span><span class="t3">2a unidad</span>';
+    a.addEventListener("click", function () { try { if (window.gtag) window.gtag("event", "click_sello_blackfriday", { pagina: location.pathname }); } catch (e) {} });
+    return a;
+  }
+  function logoEl(h) {
+    return h.querySelector(".logo-image-container") || h.querySelector(".logo-image") ||
+           h.querySelector('[class*="logo"] img') || h.querySelector('[class*="logo"]') || h.querySelector("img");
+  }
   function colocar() {
     var h = document.querySelector("header");
     if (!h) return;
-    if (document.getElementById("vln-bf-wrap")) return;
     if (getComputedStyle(h).position === "static") h.style.position = "relative";
-    var wrap = document.createElement("div"); wrap.id = "vln-bf-wrap";
-    var a = document.createElement("a"); a.id = "vln-bf"; a.href = WA_BF; a.target = "_blank"; a.rel = "noopener";
-    a.setAttribute("aria-label", "Black Friday: segunda unidad al 50 por ciento. Pregúntanos por WhatsApp");
-    var uno = "<span>BLACK FRIDAY · 2ª UNIDAD <b>−50%</b> ·</span>";
-    a.innerHTML = '<span class="vln-pbf">' + uno + uno + uno + uno + uno + uno + '</span>';
-    a.addEventListener("click", function () { try { if (window.gtag) window.gtag("event", "click_banner_blackfriday", { pagina: location.pathname }); } catch (e) {} });
-    wrap.appendChild(a); h.appendChild(wrap);
+    var b = document.getElementById("vln-bf2") || crear();
+    if (b.parentNode !== h) h.appendChild(b);
+    var hr = h.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight;
+    var L = logoEl(h);
+    if (L) {
+      var lr = L.getBoundingClientRect();
+      var left = lr.right - hr.left + 14;
+      var top = lr.top - hr.top + (lr.height - bh) / 2;
+      if (left + bw > hr.width - 6) {           // no cabe a la derecha: debajo del logo, centrado
+        left = Math.max(6, (hr.width - bw) / 2);
+        top = lr.bottom - hr.top + 10;
+      }
+      b.style.left = Math.round(Math.max(6, left)) + "px";
+      b.style.top = Math.round(Math.max(6, top)) + "px";
+      b.style.right = "";
+    } else {
+      b.style.right = "14px"; b.style.left = ""; b.style.top = "12px";
+    }
   }
   function iniciar() {
-    if (!document.getElementById("vln-bf-css")) {
-      var st = document.createElement("style"); st.id = "vln-bf-css"; st.textContent = CSS_BF; document.head.appendChild(st);
+    if (!document.getElementById("vln-bf2-css")) {
+      var st = document.createElement("style"); st.id = "vln-bf2-css"; st.textContent = CSS_BF2; document.head.appendChild(st);
     }
     colocar(); setTimeout(colocar, 900); setTimeout(colocar, 2700);
+    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(colocar, 200); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
