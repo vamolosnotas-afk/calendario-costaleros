@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-11-28",
- "total": 733,
+ "actualizado": "2026-12-01",
+ "total": 739,
  "eventos": [
   {
    "provincia": "sevilla",
@@ -2329,6 +2329,23 @@
    "añadido": "2026-11-28"
   },
   {
+   "hora": "12:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio de la Coronación de Espinas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-01-10",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla del Misterio de la Coronación de Espinas",
+   "añadido": "2026-12-01"
+  },
+  {
    "provincia": "sevilla",
    "localidad": "Sevilla",
    "hermandad": "Señor de la Luz Despojado (Campos de Soria)",
@@ -3549,6 +3566,23 @@
    "añadido": "2026-11-09"
   },
   {
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio de la Coronación de Espinas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-01-21",
+   "tipo": "ensayo",
+   "titulo": "Primer ensayo del Misterio de la Coronación de Espinas",
+   "añadido": "2026-12-01"
+  },
+  {
    "hora": "21:30",
    "lugar": "Iglesia de San Francisco",
    "capataz": null,
@@ -4585,6 +4619,23 @@
    "añadido": "2026-11-09"
   },
   {
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio de la Coronación de Espinas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-01-28",
+   "tipo": "ensayo",
+   "titulo": "Segundo ensayo del Misterio de la Coronación de Espinas",
+   "añadido": "2026-12-01"
+  },
+  {
    "provincia": "badajoz",
    "localidad": "Zafra",
    "hermandad": "El Amarrao",
@@ -5577,6 +5628,23 @@
    "fuente_nombre": "Instagram oficial de la Hdad. de la Humildad y Pilar (Montequinto, Dos Hermanas)",
    "nota": null,
    "añadido": "2026-11-09"
+  },
+  {
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio de la Coronación de Espinas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-02-04",
+   "tipo": "ensayo",
+   "titulo": "Tercer ensayo del Misterio de la Coronación de Espinas",
+   "añadido": "2026-12-01"
   },
   {
    "hora": "21:30",
@@ -6576,6 +6644,23 @@
    "fuente_nombre": "Instagram oficial de la Hdad. de la Humildad y Pilar (Montequinto, Dos Hermanas)",
    "nota": null,
    "añadido": "2026-11-09"
+  },
+  {
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio de la Coronación de Espinas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-02-11",
+   "tipo": "mudá",
+   "titulo": "Mudá del Misterio de la Coronación de Espinas",
+   "añadido": "2026-12-01"
   },
   {
    "hora": "21:30",
@@ -12215,6 +12300,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-11-21"
+  },
+  {
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio de la Coronación de Espinas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-04-05",
+   "tipo": "otro",
+   "titulo": "Desarmá del Misterio de la Coronación de Espinas",
+   "añadido": "2026-12-01"
   }
  ]
 }
