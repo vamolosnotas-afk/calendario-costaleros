@@ -370,7 +370,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   // En las fichas de producto: valoración de Google justo debajo del precio (solo ahí, para no saturar)
   // RESEÑAS DE GOOGLE: este es el ÚNICO sitio donde hay que cambiar el número (lo revisa una tarea automática cada mes).
   // Se aplica solo en toda la web: valoración de las fichas, recuadros "Opiniones en Google" y datos para Google (JSON-LD).
-  var RESENAS = { nota: "5,0", total: 103, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA", revisado: "2026-11-18" };
+  var RESENAS = { nota: "5,0", total: 104, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA", revisado: "2026-12-01" };
   window.VLN_RESENAS = RESENAS;
   function resenasFicha() {
     if (!enTienda()) return;
