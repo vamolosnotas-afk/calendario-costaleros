@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-01",
- "total": 739,
+ "actualizado": "2026-12-03",
+ "total": 740,
  "eventos": [
   {
    "provincia": "sevilla",
@@ -1606,6 +1606,23 @@
    "titulo": "Igualá general de los costaleros de Pescadería (Calvario)",
    "nota": null,
    "añadido": "2026-11-17"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "13:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Valle",
+   "paso": "Misterio",
+   "tipo": "igualá",
+   "titulo": "Igualá del misterio de Nuestro Padre Jesús con la Cruz al Hombro",
+   "lugar": "Iglesia de la Anunciación",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-03"
   },
   {
    "fecha": "2026-12-13",
