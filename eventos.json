@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-08",
- "total": 747,
+ "total": 748,
  "eventos": [
   {
    "provincia": "sevilla",
@@ -4388,6 +4388,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-11-09"
+  },
+  {
+   "fecha": "2027-01-24",
+   "hora": "11:00",
+   "provincia": "cordoba",
+   "localidad": "Córdoba",
+   "hermandad": "Universitaria",
+   "paso": "Virgen",
+   "tipo": "igualá",
+   "titulo": "Igualá y primer ensayo de la cuadrilla de Ntra. Sra. de la Presentación",
+   "lugar": "Casa de Hermandad (C/ Montero, 22)",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-08"
   },
   {
    "fecha": "2027-01-24",
