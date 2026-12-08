@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-05",
- "total": 746,
+ "actualizado": "2026-12-08",
+ "total": 747,
  "eventos": [
   {
    "provincia": "sevilla",
@@ -1606,6 +1606,23 @@
    "titulo": "Igualá general de los costaleros de Pescadería (Calvario)",
    "nota": null,
    "añadido": "2026-11-17"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "11:00",
+   "provincia": "sevilla",
+   "localidad": "Alcalá del Río",
+   "hermandad": "Cruz de Mayo de la Humildad (Alcalá del Río)",
+   "paso": null,
+   "tipo": "igualá",
+   "titulo": "Igualá de la Cruz de Mayo de la Humildad del Mirador del Río y Balcones del Guadalquivir",
+   "lugar": "Bar de la Fresquita (Av. de Triana, 5, Alcalá del Río)",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Edades de 12 a 18 años. Calzado negro de salida. La ausencia debe justificarse. Ese día se comentarán novedades y proyectos (nueva parihuela, etc.).",
+   "añadido": "2026-12-08"
   },
   {
    "fecha": "2026-12-13",
