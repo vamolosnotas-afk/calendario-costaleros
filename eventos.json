@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-08",
- "total": 715,
+ "actualizado": "2026-12-09",
+ "total": 728,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -232,6 +232,23 @@
    "titulo": "Igualá del paso de Ntra. Sra. del Pilar en su Mayor Dolor",
    "nota": "Calzado blanco de salida",
    "añadido": "2026-10-31"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "10:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "La Trinidad",
+   "paso": "Sagrado Decreto",
+   "tipo": "igualá",
+   "titulo": "Igualá del paso del Sagrado Decreto (paso alegórico)",
+   "lugar": "Almacén (C/ Lezna)",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
   },
   {
    "fecha": "2026-12-13",
@@ -1022,6 +1039,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-11-09"
+  },
+  {
+   "fecha": "2027-01-10",
+   "hora": "10:30",
+   "provincia": "huelva",
+   "localidad": "Ayamonte",
+   "hermandad": "Soledad",
+   "paso": "Virgen",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de María Stma. en su Soledad",
+   "lugar": "Templo de San Francisco",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Obligatorio acudir con calzado negro de salida",
+   "añadido": "2026-12-09"
   },
   {
    "fecha": "2027-01-10",
@@ -1930,6 +1964,23 @@
    "añadido": "2026-10-31"
   },
   {
+   "fecha": "2027-01-16",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": "Virgen",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de la Virgen",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
    "provincia": "cordoba",
    "localidad": "Córdoba",
    "hermandad": "Amor",
@@ -2056,7 +2107,7 @@
    "paso": "Misterio",
    "tipo": "igualá",
    "titulo": "Igualá y mudá del paso de misterio de la Sagrada Entrada en Jerusalén",
-   "lugar": null,
+   "lugar": "Casa Hermandad (C/ Melliza, 12)",
    "capataz": null,
    "fuente": null,
    "fuente_nombre": null,
@@ -4276,6 +4327,23 @@
    "añadido": "2026-11-28"
   },
   {
+   "fecha": "2027-01-30",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": "Cristo",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla del Señor (Jesús Nazareno)",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
    "fecha": "2027-01-31",
    "hora": "10:00",
    "provincia": "almeria",
@@ -5319,6 +5387,23 @@
    "añadido": "2026-11-14"
   },
   {
+   "fecha": "2027-02-06",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": null,
+   "tipo": "ensayo",
+   "titulo": "Ensayo de costaleros",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
    "fecha": "2027-02-07",
    "hora": "09:00",
    "provincia": "sevilla",
@@ -6148,6 +6233,23 @@
    "lugar": "Casa de Hermandad",
    "titulo": "Ensayo de la cuadrilla de Ntra. Sra. de la Esperanza Coronada",
    "añadido": "2026-10-31"
+  },
+  {
+   "fecha": "2027-02-12",
+   "hora": "21:00",
+   "provincia": "huelva",
+   "localidad": "Ayamonte",
+   "hermandad": "Soledad",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Primer ensayo de la cuadrilla de María Stma. en su Soledad",
+   "lugar": "Templo de San Francisco",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Obligatorio acudir con calzado negro de salida",
+   "añadido": "2026-12-09"
   },
   {
    "fecha": "2027-02-12",
@@ -7753,6 +7855,23 @@
    "añadido": "2026-11-14"
   },
   {
+   "fecha": "2027-02-20",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": null,
+   "tipo": "ensayo",
+   "titulo": "Ensayo de costaleros",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
    "provincia": "almeria",
    "localidad": "Almería",
    "hermandad": "Angustias",
@@ -8017,6 +8136,23 @@
    "tipo": "ensayo",
    "titulo": "Ensayo con banda de costaleros del Santo Cristo de la Preciosa Sangre",
    "añadido": "2026-10-31"
+  },
+  {
+   "fecha": "2027-02-21",
+   "hora": "10:30",
+   "provincia": "huelva",
+   "localidad": "Ayamonte",
+   "hermandad": "Soledad",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Ensayo de la cuadrilla de María Stma. en su Soledad",
+   "lugar": "Templo de San Francisco",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
   },
   {
    "provincia": "sevilla",
@@ -8812,6 +8948,23 @@
    "añadido": "2026-11-09"
   },
   {
+   "fecha": "2027-02-27",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": null,
+   "tipo": "ensayo",
+   "titulo": "Ensayo de costaleros",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
    "fecha": "2027-02-28",
    "hora": "09:00",
    "provincia": "sevilla",
@@ -8861,6 +9014,23 @@
    "tipo": "ensayo",
    "titulo": "Ensayo de la cuadrilla del Stmo. Cristo de la Vera-Cruz",
    "añadido": "2026-11-21"
+  },
+  {
+   "fecha": "2027-02-28",
+   "hora": "10:30",
+   "provincia": "huelva",
+   "localidad": "Ayamonte",
+   "hermandad": "Soledad",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Ensayo de la cuadrilla de María Stma. en su Soledad",
+   "lugar": "Templo de San Francisco",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
   },
   {
    "fecha": "2027-02-28",
@@ -10195,6 +10365,23 @@
   },
   {
    "fecha": "2027-03-07",
+   "hora": "10:30",
+   "provincia": "huelva",
+   "localidad": "Ayamonte",
+   "hermandad": "Soledad",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Ensayo de la cuadrilla de María Stma. en su Soledad",
+   "lugar": "Templo de San Francisco",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
+   "fecha": "2027-03-07",
    "hora": "12:00",
    "provincia": "huelva",
    "localidad": "Huelva",
@@ -10828,6 +11015,23 @@
    "añadido": "2026-11-21"
   },
   {
+   "fecha": "2027-03-12",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": "Cristo",
+   "tipo": "mudá",
+   "titulo": "Traslado del Señor",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
+  },
+  {
    "fecha": "2027-03-13",
    "hora": "13:00",
    "provincia": "sevilla",
@@ -10993,6 +11197,23 @@
    "nota": "Hora por confirmar.",
    "añadido": "2026-11-13",
    "origen": "terceros"
+  },
+  {
+   "fecha": "2027-03-13",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Jesús Nazareno",
+   "paso": "Virgen",
+   "tipo": "mudá",
+   "titulo": "Traslado de la Virgen",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
   },
   {
    "provincia": "almeria",
