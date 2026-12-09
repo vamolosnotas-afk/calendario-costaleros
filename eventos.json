@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-09",
- "total": 728,
+ "total": 729,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -402,6 +402,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-11-12"
+  },
+  {
+   "fecha": "2026-12-16",
+   "hora": "20:30",
+   "provincia": "jerez",
+   "localidad": "Paterna de Rivera",
+   "hermandad": "Jesús Nazareno y Cautivo",
+   "paso": null,
+   "tipo": "igualá",
+   "titulo": "Reunión de costaleras (preparación Semana Santa 2027)",
+   "lugar": "Casa Hermandad (C/ Julio Díez)",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-09"
   },
   {
    "fecha": "2026-12-16",
