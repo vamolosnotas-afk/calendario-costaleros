@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-09",
- "total": 728,
+ "actualizado": "2026-12-10",
+ "total": 733,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -472,6 +472,22 @@
   },
   {
    "fecha": "2026-12-18",
+   "hora": "20:00",
+   "provincia": "tarragona",
+   "localidad": "Tarragona",
+   "hermandad": "Cristo del Buen Amor (Tarragona)",
+   "paso": null,
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros y costaleras, abierta a quien quiera probar",
+   "lugar": "Iglesia de San Nicolás de Bari",
+   "capataz": "Óscar Medina y Juanma Rubio",
+   "fuente": "https://www.cristodelbuenamor.org/iguala-de-costaleros-as-y-vii-ensayo-solidario/",
+   "fuente_nombre": "Web oficial de la Cofradía del Cristo del Buen Amor (Tarragona)",
+   "nota": "Zapatilla de salida",
+   "añadido": "2026-12-10"
+  },
+  {
+   "fecha": "2026-12-18",
    "hora": "21:00",
    "provincia": "sevilla",
    "localidad": "Sevilla",
@@ -502,6 +518,38 @@
    "lugar": null,
    "nota": "Hdad. del Santo Sepulcro. Calzado negro de salida.",
    "añadido": "2026-11-02"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": "11:00",
+   "provincia": "tarragona",
+   "localidad": "Tarragona",
+   "hermandad": "Cristo del Buen Amor (Tarragona)",
+   "paso": null,
+   "tipo": "ensayo",
+   "titulo": "VII Ensayo Solidario por las calles del Barri del Port",
+   "lugar": "Salida desde la Iglesia de San Nicolás de Bari",
+   "capataz": "Óscar Medina y Juanma Rubio",
+   "fuente": "https://www.cristodelbuenamor.org/iguala-de-costaleros-as-y-vii-ensayo-solidario/",
+   "fuente_nombre": "Web oficial de la Cofradía del Cristo del Buen Amor (Tarragona)",
+   "nota": "Recogida de alimentos para Cáritas",
+   "añadido": "2026-12-10"
+  },
+  {
+   "fecha": "2026-12-20",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "La Estrella",
+   "paso": "Virgen (palio)",
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros del paso de María Stma. de la Estrella",
+   "lugar": null,
+   "capataz": null,
+   "fuente": "https://hermandad-estrella.org/iguala-de-costaleros-para-el-domingo-de-ramos-2027/",
+   "fuente_nombre": "Web oficial de la Hdad. de la Estrella (Sevilla)",
+   "nota": "Tras la Misa de Hermandad de las 13 h",
+   "añadido": "2026-12-10"
   },
   {
    "provincia": "granada",
@@ -925,6 +973,22 @@
    "añadido": "2026-12-05"
   },
   {
+   "fecha": "2027-01-09",
+   "hora": "21:00",
+   "provincia": "jerez",
+   "localidad": "Jerez de la Frontera",
+   "hermandad": "Desconsuelo (Judíos de San Mateo)",
+   "paso": "Virgen (palio)",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de María Stma. del Desconsuelo (costaleros y aspirantes)",
+   "lugar": "Iglesia de San Mateo",
+   "capataz": null,
+   "fuente": "https://www.hermandaddeldesconsuelo.es/iguala-de-la-cuadrilla-de-maria-santisima-del-deconsuelo/",
+   "fuente_nombre": "Web oficial de la Hdad. del Desconsuelo (Jerez de la Frontera)",
+   "nota": "Calzado negro de salida",
+   "añadido": "2026-12-10"
+  },
+  {
    "provincia": "cordoba",
    "localidad": "Córdoba",
    "hermandad": "Amor",
@@ -1276,6 +1340,22 @@
    "provincia": "sevilla",
    "localidad": "Sevilla",
    "añadido": "2026-11-18"
+  },
+  {
+   "fecha": "2027-01-10",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "La Estrella",
+   "paso": "Cristo",
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros del paso de Ntro. Padre Jesús de las Penas",
+   "lugar": null,
+   "capataz": null,
+   "fuente": "https://hermandad-estrella.org/iguala-de-costaleros-para-el-domingo-de-ramos-2027/",
+   "fuente_nombre": "Web oficial de la Hdad. de la Estrella (Sevilla)",
+   "nota": "Tras la Misa de Hermandad de las 13 h",
+   "añadido": "2026-12-10"
   },
   {
    "fecha": "2027-01-12",
