@@ -395,7 +395,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     if (h1 && /tarjeta regalo/i.test(h1.textContent || "")) return;
     var d = document.createElement("div");
     d.className = "vln-plazo";
-    d.innerHTML = "Lo hacemos a mano en <b>2-3 días</b> y te llega en <b>48/72h</b><br>🚚 <b>Envío GRATIS</b> " + TXT_ENVIO_GRATIS;
+    d.innerHTML = "Hecho a mano · <b>En tu casa en 3-4 días</b><br>🚚 <b>Envío GRATIS</b> " + TXT_ENVIO_GRATIS;
     d.style.cssText = "margin:4px 0 6px;font:14px Arial,sans-serif;opacity:.95";
     var tras = precio.parentNode.querySelector(".vln-resenas") || precio;
     tras.parentNode.insertBefore(d, tras.nextSibling);
@@ -658,7 +658,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var WA_BF = "https://wa.me/34692942182?text=" + encodeURIComponent("Hola, quiero aprovechar el Black Friday (2ª unidad al 50%). ¿Me informáis?");
   var TEXTO = BF_ACTIVO
     ? 'Black Friday · 2ª unidad a <b>mitad de precio</b> &nbsp;✦&nbsp; 🚚 <b>Envío GRATIS</b> ' + TXT_ENVIO_GRATIS + ' &nbsp;✦&nbsp; Black Friday · segunda unidad al <b>50%</b> &nbsp;✦&nbsp; Hecho a mano en Sevilla · 48/72h &nbsp;✦&nbsp; '
-    : '🚚 <b>ENVÍO GRATIS</b> ' + (ENVIO_GRATIS_TODO ? 'en tu costal ' : '') + TXT_ENVIO_GRATIS + ' &nbsp;✦&nbsp; Hecho a mano en Sevilla &nbsp;✦&nbsp; Entrega en 48/72h a toda España &nbsp;✦&nbsp; ';
+    : '🚚 <b>ENVÍO GRATIS</b> ' + (ENVIO_GRATIS_TODO ? 'en tu costal ' : '') + TXT_ENVIO_GRATIS + ' &nbsp;✦&nbsp; Hecho a mano en Sevilla &nbsp;✦&nbsp; En tu casa en 3-4 días · toda España &nbsp;✦&nbsp; ';
   var ENLACE = BF_ACTIVO ? WA_BF : "https://www.vamolosnota.es/tienda-costales/";
   var CSS_CINTA =
     "#vln-cinta{position:absolute;top:0;left:0;width:100%;height:40px;overflow:hidden;z-index:9999;background:#6b2c1a;border-bottom:2px solid #d4a574;font:700 " + (BF_ACTIVO ? "19px" : "17px") + "/40px Georgia,serif;letter-spacing:.5px" + (BF_ACTIVO ? ";text-transform:uppercase" : "") + "}" +
