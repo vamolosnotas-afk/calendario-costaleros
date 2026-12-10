@@ -304,7 +304,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     st.textContent =
       "#vln-wa{position:fixed;right:16px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff!important;text-decoration:none!important;border-radius:999px;padding:12px 16px 12px 13px;font:700 15px Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease}" +
       "#vln-wa:hover{transform:scale(1.05)}#vln-wa:focus-visible{outline:3px solid #4A2818;outline-offset:2px}" +
-      "@media (max-width:600px){#vln-wa{right:12px;bottom:14px;padding:11px 14px 11px 11px;font-size:14px}}" +
+      "@media (max-width:600px){#vln-wa{right:12px;bottom:14px;padding:0;width:54px;height:54px;justify-content:center;gap:0}#vln-wa span{display:none}}" +
       "@media print{#vln-wa{display:none}}";
     document.head.appendChild(st);
     var a = document.createElement("a");
