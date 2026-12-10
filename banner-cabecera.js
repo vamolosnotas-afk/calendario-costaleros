@@ -214,13 +214,106 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       var m = h.replace(/por ejemplo\s+STOCK_\d+/gi, "").match(/STOCK_\d{4}[A-Z]?/g) || [], vistas = {}, l = [];
       m.forEach(function (x) { if (!vistas[x]) { vistas[x] = 1; l.push(x); } });
       if (l.length < 20) return;
+      leerFotosTela(h);
       REFS_STOCK = l.sort();
       var w = document.querySelector(".vln-sel-tela select");
       if (!w) return;
       var v = w.value;
       if (v && v !== OTRA_TELA && !vistas[v]) { v = ""; w.dispatchEvent(new Event("vln-reset")); }
       llenarSelectTela(w, v);
+      avisarFotosTela();
     }).catch(function () {});
+  }
+  // Galería de telas con foto dentro de la ficha: las fotos salen de la página /telas/ (título de la imagen = referencia).
+  var FOTOS_TELA = {}, hayFotosTela = false;
+  function leerFotosTela(h) {
+    var imgs = h.match(/<img\b[^>]*>/gi) || [], f = {}, n = 0;
+    imgs.forEach(function (t) {
+      var ref = (t.match(/\btitle="(STOCK_\d{4}[A-Z]?)"/) || [])[1];
+      var src = (t.match(/\bsrc="([^"]+)"/) || [])[1];
+      if (!ref || !src || f[ref]) return;
+      var alt = (t.match(/\balt="([^"]*)"/) || [])[1] || "";
+      var nom = alt.replace(/&amp;/g, "&").replace(/\s*para costal.*$/i, "").replace(/^Tela\s+(de\s+)?/i, "");
+      nom = nom ? nom.charAt(0).toUpperCase() + nom.slice(1) : "";
+      f[ref] = { src: src.replace(/image-\d+x\d+\./, "image-273x273."), nom: nom };
+      n++;
+    });
+    if (n >= 10) { FOTOS_TELA = f; hayFotosTela = true; }
+  }
+  function avisarFotosTela() {
+    var w = document.querySelector(".vln-sel-tela");
+    if (w) w.dispatchEvent(new Event("vln-fotos"));
+  }
+  function cssGaleriaTela() {
+    if (document.getElementById("vln-gal-css")) return;
+    var st = document.createElement("style"); st.id = "vln-gal-css";
+    st.textContent =
+      ".vln-gal-btn{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:12px 14px;border:0;border-radius:8px;background:#8A1C2B;color:#fff;font:700 15px Arial,sans-serif;text-align:center;cursor:pointer}" +
+      ".vln-gal-btn:focus-visible{outline:3px solid #4A2818;outline-offset:2px}" +
+      ".vln-tela-mini{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif}" +
+      ".vln-tela-mini img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #d9cdb8;flex:none}" +
+      "#vln-gal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}" +
+      "#vln-gal .p{background:#fff;width:100%;max-width:760px;max-height:92%;border-radius:14px 14px 0 0;display:flex;flex-direction:column;overflow:hidden;color:#222;font:14px Arial,sans-serif}" +
+      "#vln-gal .h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #eee;flex:none}" +
+      "#vln-gal .h b{font:700 17px Arial,sans-serif;color:#4A2818}" +
+      "#vln-gal .x{border:0;background:#f1ece2;color:#4A2818;border-radius:999px;width:40px;height:40px;font:700 20px Arial,sans-serif;cursor:pointer;flex:none}" +
+      "#vln-gal .g{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}" +
+      "#vln-gal .t{border:2px solid #e6ddcb;border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:13px Arial,sans-serif;color:#222}" +
+      "#vln-gal .t.on{border-color:#8A1C2B;box-shadow:0 0 0 2px #8A1C2B inset}" +
+      "#vln-gal .t img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1ece2}" +
+      "#vln-gal .t span{display:block;padding:6px 8px 2px;font-weight:700;color:#4A2818}" +
+      "#vln-gal .t small{display:block;padding:0 8px 8px;font-size:12px;line-height:1.25;color:#555}" +
+      "#vln-gal .o{grid-column:1/-1;border:1px dashed #b9a98a;border-radius:10px;background:#faf3e7;padding:12px;font:700 14px Arial,sans-serif;color:#4A2818;cursor:pointer;text-align:center}" +
+      "@media (min-width:600px){#vln-gal{align-items:center}#vln-gal .p{border-radius:14px}#vln-gal .g{grid-template-columns:repeat(3,1fr)}}" +
+      "@media (min-width:900px){#vln-gal .g{grid-template-columns:repeat(4,1fr)}}";
+    document.head.appendChild(st);
+  }
+  function abrirGaleriaTela(sel) {
+    if (document.getElementById("vln-gal")) return;
+    cssGaleriaTela();
+    var fondo = document.createElement("div"); fondo.id = "vln-gal";
+    fondo.setAttribute("role", "dialog"); fondo.setAttribute("aria-modal", "true"); fondo.setAttribute("aria-label", "Elige tu tela");
+    var p = document.createElement("div"); p.className = "p";
+    var h = document.createElement("div"); h.className = "h";
+    var tt = document.createElement("b"); tt.textContent = "Toca la tela que quieres";
+    var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.setAttribute("aria-label", "Cerrar"); x.textContent = "\u00d7";
+    h.appendChild(tt); h.appendChild(x);
+    var g = document.createElement("div"); g.className = "g";
+    var prevOv = document.documentElement.style.overflow;
+    function cerrar() {
+      document.documentElement.style.overflow = prevOv;
+      document.removeEventListener("keydown", tecla);
+      if (fondo.parentNode) fondo.parentNode.removeChild(fondo);
+    }
+    function tecla(e) { if (e.key === "Escape") cerrar(); }
+    function elegir(v) {
+      sel.value = v;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      try { if (window.gtag) window.gtag("event", "elige_tela_foto", { tela: v, pagina: location.pathname }); } catch (e) {}
+      cerrar();
+    }
+    REFS_STOCK.forEach(function (ref) {
+      var d = FOTOS_TELA[ref]; if (!d) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "t" + (sel.value === ref ? " on" : "");
+      var im = document.createElement("img"); im.loading = "lazy"; im.decoding = "async"; im.src = d.src; im.alt = d.nom || ref; im.width = 273; im.height = 273;
+      var s1 = document.createElement("span"); s1.textContent = ref;
+      var s2 = document.createElement("small"); s2.textContent = d.nom;
+      b.appendChild(im); b.appendChild(s1); b.appendChild(s2);
+      b.addEventListener("click", function () { elegir(ref); });
+      g.appendChild(b);
+    });
+    var o = document.createElement("button"); o.type = "button"; o.className = "o";
+    o.textContent = "Quiero otra tela (lisa o distinta): la escribo yo";
+    o.addEventListener("click", function () { elegir(OTRA_TELA); });
+    g.appendChild(o);
+    p.appendChild(h); p.appendChild(g); fondo.appendChild(p);
+    x.addEventListener("click", cerrar);
+    fondo.addEventListener("click", function (e) { if (e.target === fondo) cerrar(); });
+    document.addEventListener("keydown", tecla);
+    document.documentElement.style.overflow = "hidden";
+    document.body.appendChild(fondo);
+    try { if (window.gtag) window.gtag("event", "abre_galeria_telas", { pagina: location.pathname }); } catch (e) {}
+    x.focus();
   }
   function selectorTela() {
     if (!RE_FICHA_TELA.test(location.pathname)) { telaElegida = ""; return; }
@@ -242,6 +335,30 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     w.className = "vln-sel-tela";
     w.appendChild(ctl);
     c.insertBefore(w, caja);
+    // Botón "ver telas con foto" y miniatura de la tela elegida (solo cuando las fotos de /telas/ han cargado)
+    var mini = document.createElement("div"); mini.className = "vln-tela-mini"; mini.style.display = "none";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "vln-gal-btn"; btn.style.display = "none";
+    btn.textContent = "Ver las telas con foto y elegir aqu\u00ed";
+    btn.addEventListener("click", function () { abrirGaleriaTela(sel); });
+    w.appendChild(btn); w.appendChild(mini);
+    function pintarFoto() {
+      cssGaleriaTela();
+      btn.style.display = hayFotosTela ? "" : "none";
+      var enl = c.querySelector(".vln-telas"); if (enl) enl.style.display = hayFotosTela ? "none" : "";
+      var d = hayFotosTela && FOTOS_TELA[sel.value];
+      mini.innerHTML = "";
+      if (!d) { mini.style.display = "none"; btn.textContent = "Ver las telas con foto y elegir aqu\u00ed"; return; }
+      var im = document.createElement("img"); im.src = d.src; im.alt = d.nom || sel.value; im.width = 72; im.height = 72;
+      var tx = document.createElement("div");
+      var b1 = document.createElement("b"); b1.textContent = "Tu tela: " + sel.value;
+      var b2 = document.createElement("div"); b2.textContent = d.nom; b2.style.opacity = ".8";
+      tx.appendChild(b1); tx.appendChild(b2);
+      mini.appendChild(im); mini.appendChild(tx); mini.style.display = "";
+      btn.textContent = "Cambiar de tela (ver fotos)";
+    }
+    w.addEventListener("vln-fotos", pintarFoto);
+    sel.addEventListener("change", function () { setTimeout(pintarFoto, 0); });
+    sel.addEventListener("vln-reset", function () { setTimeout(pintarFoto, 0); });
 
     function pintar(v) {
       vis.value = v;
@@ -271,6 +388,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     }
     var ayuda = c.querySelector(".vln-telas-ayuda");
     if (ayuda) ayuda.textContent = "Elige la referencia de tu tela. Si quieres una lisa u otra distinta, pulsa «Otra tela» y escríbela. Si no lo tienes claro, déjalo sin elegir: te escribimos para elegirla contigo.";
+    pintarFoto();
     pedirTelas();
   }
   var pend;
