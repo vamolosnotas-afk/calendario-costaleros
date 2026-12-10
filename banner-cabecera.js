@@ -248,7 +248,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     if (document.getElementById("vln-gal-css")) return;
     var st = document.createElement("style"); st.id = "vln-gal-css";
     st.textContent =
-      ".vln-gal-btn{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:12px 14px;border:0;border-radius:8px;background:#8A1C2B;color:#fff;font:700 15px Arial,sans-serif;text-align:center;cursor:pointer}" +
+      ".vln-sel-tela .vln-gal-btn{display:block;width:100%!important;box-sizing:border-box;margin:10px 0 0!important;padding:13px 14px!important;border:0!important;border-radius:8px!important;background:#d4a574!important;color:#4A2818!important;font:700 15px Arial,sans-serif!important;text-align:center!important;cursor:pointer;height:auto!important;line-height:1.2!important;text-transform:none!important;letter-spacing:0!important}" +
       ".vln-gal-btn:focus-visible{outline:3px solid #4A2818;outline-offset:2px}" +
       ".vln-tela-mini{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif}" +
       ".vln-tela-mini img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #d9cdb8;flex:none}" +
@@ -258,7 +258,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       "#vln-gal .h b{font:700 17px Arial,sans-serif;color:#4A2818}" +
       "#vln-gal .x{border:0;background:#f1ece2;color:#4A2818;border-radius:999px;width:40px;height:40px;font:700 20px Arial,sans-serif;cursor:pointer;flex:none}" +
       "#vln-gal .g{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:max-content;align-content:start;gap:10px;flex:1 1 auto;min-height:0}" +
-      "#vln-gal .t{border:2px solid #e6ddcb;border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:13px Arial,sans-serif;color:#222}" +
+      "#vln-gal .t{display:flex;flex-direction:column;justify-content:flex-start;border:2px solid #e6ddcb;border-radius:10px;background:#fff;padding:0;margin:0;overflow:hidden;cursor:pointer;text-align:left;font:13px Arial,sans-serif;color:#222}" +
       "#vln-gal .t.on{border-color:#8A1C2B;box-shadow:0 0 0 2px #8A1C2B inset}" +
       "#vln-gal .t img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f1ece2;max-width:none}" +
       "#vln-gal .t span{display:block;padding:6px 8px 2px;font-weight:700;color:#4A2818}" +
