@@ -257,10 +257,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       "#vln-gal .h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #eee;flex:none}" +
       "#vln-gal .h b{font:700 17px Arial,sans-serif;color:#4A2818}" +
       "#vln-gal .x{border:0;background:#f1ece2;color:#4A2818;border-radius:999px;width:40px;height:40px;font:700 20px Arial,sans-serif;cursor:pointer;flex:none}" +
-      "#vln-gal .g{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}" +
+      "#vln-gal .g{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:max-content;align-content:start;gap:10px;flex:1 1 auto;min-height:0}" +
       "#vln-gal .t{border:2px solid #e6ddcb;border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:13px Arial,sans-serif;color:#222}" +
       "#vln-gal .t.on{border-color:#8A1C2B;box-shadow:0 0 0 2px #8A1C2B inset}" +
-      "#vln-gal .t img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1ece2}" +
+      "#vln-gal .t img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f1ece2;max-width:none}" +
       "#vln-gal .t span{display:block;padding:6px 8px 2px;font-weight:700;color:#4A2818}" +
       "#vln-gal .t small{display:block;padding:0 8px 8px;font-size:12px;line-height:1.25;color:#555}" +
       "#vln-gal .o{grid-column:1/-1;border:1px dashed #b9a98a;border-radius:10px;background:#faf3e7;padding:12px;font:700 14px Arial,sans-serif;color:#4A2818;cursor:pointer;text-align:center}" +
