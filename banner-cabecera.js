@@ -527,7 +527,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     a.id = "vln-pres-cuad"; a.href = "https://www.vamolosnota.es/costales-para-cuadrillas/";
     a.innerHTML = '<span class="in"><span class="tx"><span class="bd">Cuadrillas · Hermandades</span>' +
       '<span class="tt">¿Sois una cuadrilla? Pide tu presupuesto <em>sin compromiso</em></span>' +
-      '<span class="sb">Costales iguales para todos, con el nombre o el escudo de la hermandad bordado. Te llamamos por teléfono.</span></span>' +
+      '<span class="sb">Costales iguales para toda la cuadrilla, a medida de cada costalero. Te llamamos por teléfono.</span></span>' +
       '<span class="bt">Presupuesto para cuadrillas ›</span></span>';
     a.addEventListener("click", function () { try { if (window.gtag) window.gtag("event", "click_banner_cuadrillas", { pagina: location.pathname, lugar: "presupuesto" }); } catch (e) {} });
     try { var ft = ban.querySelector(".banner-title"); if (ft) a.querySelector(".tt").style.fontFamily = getComputedStyle(ft).fontFamily; } catch (e) {}
