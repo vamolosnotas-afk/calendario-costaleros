@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-10",
- "total": 733,
+ "actualizado": "2026-12-12",
+ "total": 743,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -317,6 +317,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-03"
+  },
+  {
+   "fecha": "2026-12-13",
+   "hora": "16:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Bendición y Esperanza",
+   "paso": "Misterio",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla del paso de misterio",
+   "lugar": "Parroquia de Jesús Obrero",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
   },
   {
    "fecha": "2026-12-13",
@@ -735,6 +752,40 @@
    "provincia": "sevilla",
    "localidad": "Sevilla",
    "añadido": "2026-11-18"
+  },
+  {
+   "fecha": "2027-01-09",
+   "hora": "11:00",
+   "provincia": "cordoba",
+   "localidad": "Córdoba",
+   "hermandad": "La Compasión",
+   "paso": "Ntro. Padre Jesús Nazareno de la Compasión y Ntra. Sra. del Desamparo",
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros de Ntro. Padre Jesús Nazareno de la Compasión y Ntra. Sra. del Desamparo",
+   "lugar": "Parroquia de San Isidro Labrador",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
+  },
+  {
+   "fecha": "2027-01-09",
+   "hora": "11:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Agrup. Paz y Misericordia (Rochelambert)",
+   "paso": "Misterio",
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros del paso de misterio",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
   },
   {
    "provincia": "sevilla",
@@ -1541,6 +1592,23 @@
   },
   {
    "fecha": "2027-01-15",
+   "hora": "20:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Baratillo",
+   "paso": "Virgen (palio de la Caridad)",
+   "tipo": "igualá",
+   "titulo": "Igualá del paso de María Stma. de la Caridad",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
+  },
+  {
+   "fecha": "2027-01-15",
    "hora": "20:45",
    "provincia": "granada",
    "localidad": "Granada",
@@ -1774,6 +1842,22 @@
   },
   {
    "fecha": "2027-01-15",
+   "hora": "21:30",
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Santa Caridad y Misericordia (Arahal)",
+   "paso": "Cristo",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla del paso de Cristo",
+   "lugar": "Iglesia del Santo Cristo",
+   "capataz": null,
+   "fuente": "https://www.hermandadmisericordia.com/costaleros-calendario-de-igualas-2027/",
+   "fuente_nombre": "Web oficial de la Hdad. de la Santa Caridad y Misericordia (Arahal)",
+   "nota": "Calzado adecuado obligatorio",
+   "añadido": "2026-12-12"
+  },
+  {
+   "fecha": "2027-01-15",
    "hora": "21:45",
    "provincia": "granada",
    "localidad": "Granada",
@@ -1958,6 +2042,22 @@
    "nota": null,
    "añadido": "2026-11-13",
    "origen": "terceros"
+  },
+  {
+   "fecha": "2027-01-16",
+   "hora": "17:00",
+   "provincia": "sevilla",
+   "localidad": "Arahal",
+   "hermandad": "Santa Caridad y Misericordia (Arahal)",
+   "paso": "Virgen (palio)",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla del paso de palio",
+   "lugar": "Sede del Consejo General de Hermandades y Cofradías de Arahal",
+   "capataz": null,
+   "fuente": "https://www.hermandadmisericordia.com/costaleros-calendario-de-igualas-2027/",
+   "fuente_nombre": "Web oficial de la Hdad. de la Santa Caridad y Misericordia (Arahal)",
+   "nota": "Calzado adecuado obligatorio",
+   "añadido": "2026-12-12"
   },
   {
    "fecha": "2027-01-16",
@@ -2666,6 +2766,23 @@
   },
   {
    "fecha": "2027-01-21",
+   "hora": "20:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "El Baratillo",
+   "paso": "Misterio (Piedad)",
+   "tipo": "igualá",
+   "titulo": "Igualá del paso de la Piedad",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
+  },
+  {
+   "fecha": "2027-01-21",
    "hora": "21:00",
    "provincia": "granada",
    "localidad": "Granada",
@@ -2917,6 +3034,23 @@
    "nota": null,
    "añadido": "2026-11-13",
    "origen": "terceros"
+  },
+  {
+   "fecha": "2027-01-22",
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Agrup. Paz y Misericordia (Rochelambert)",
+   "paso": "Misterio",
+   "tipo": "ensayo",
+   "titulo": "Ensayo de la cuadrilla del paso de misterio",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
   },
   {
    "fecha": "2027-01-22",
@@ -5080,6 +5214,23 @@
    "nota": null,
    "añadido": "2026-11-13",
    "origen": "terceros"
+  },
+  {
+   "fecha": "2027-02-05",
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Agrup. Paz y Misericordia (Rochelambert)",
+   "paso": "Misterio",
+   "tipo": "ensayo",
+   "titulo": "Ensayo de la cuadrilla del paso de misterio",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
   },
   {
    "hora": "21:30",
@@ -7500,6 +7651,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-08"
+  },
+  {
+   "fecha": "2027-02-19",
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Agrup. Paz y Misericordia (Rochelambert)",
+   "paso": "Misterio",
+   "tipo": "ensayo",
+   "titulo": "Ensayo de la cuadrilla del paso de misterio",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-12"
   },
   {
    "hora": "21:30",
