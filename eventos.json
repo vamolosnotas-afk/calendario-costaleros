@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-12",
- "total": 743,
+ "total": 744,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -1656,6 +1656,23 @@
    "tipo": "igualá",
    "titulo": "Igualá general de costaleros (Sentencia y Macarena)",
    "añadido": "2026-11-21"
+  },
+  {
+   "fecha": "2027-01-15",
+   "hora": "21:00",
+   "provincia": "cadiz",
+   "localidad": "Rota",
+   "hermandad": "Los Dolores (Rota)",
+   "paso": null,
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de costaleros de Ntra. Sra. de los Dolores",
+   "lugar": "Casa de Hermandad",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Calzado negro de salida",
+   "añadido": "2026-12-12"
   },
   {
    "fecha": "2027-01-15",

@@ -12,6 +12,7 @@
     cordoba:    { n: "Córdoba",     c: "#7b3fa0" },
     granada:    { n: "Granada",     c: "#2e8b57" },
     jerez:      { n: "Jerez",       c: "#e07b00" },
+    cadiz:      { n: "Cádiz",       c: "#e0569b" },
     jaen:       { n: "Jaén",        c: "#6b8e23" },
     almeria:    { n: "Almería",     c: "#00838f" },
     madrid:     { n: "Madrid",      c: "#ad1457" },
