@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-12",
- "total": 744,
+ "actualizado": "2026-12-14",
+ "total": 745,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -1137,6 +1137,23 @@
    "provincia": "sevilla",
    "localidad": "Sevilla",
    "añadido": "2026-11-18"
+  },
+  {
+   "fecha": "2027-01-10",
+   "hora": "10:00",
+   "provincia": "sevilla",
+   "localidad": "Dos Hermanas",
+   "hermandad": "Tres Caídas (Dos Hermanas)",
+   "paso": null,
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros 2027",
+   "lugar": "Ave María",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Obligatorio calzado de salida (negro)",
+   "añadido": "2026-12-14"
   },
   {
    "fecha": "2027-01-10",
