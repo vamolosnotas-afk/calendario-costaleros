@@ -1,0 +1,192 @@
+// Plantillas de correo al cliente del TPV VamoLosNota.
+// Calcadas de las notificaciones de la tienda IONOS (textos, orden y aspecto).
+// correo(tipo, pedido) -> { asunto, html, texto }
+// tipos: recibido | proceso | recoger | enviado | entregado
+(function (root) {
+  var TIENDA = {
+    nombre: 'Costales VamoLosNota',
+    email: 'info@vamolosnota.es',
+    tel: '+34 692 94 21 82',
+    pie: 'VamoLosNota, Sevilla, 41008 Sevilla Sevilla, España',
+    logo: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/logo-burdeos.png',
+    web: 'https://vamolosnota.es/tienda-costales/',
+    recogida: {
+      lugar: 'VamoLosNota, Sevilla',
+      calle: 'Calle Antonio Filpo Rojas, 41008 Sevilla',
+      horario: '9:00 - 18:00 de lunes a viernes',
+      cuando: 'Te avisamos por WhatsApp o email para quedar. Si ya has pagado online (tarjeta, PayPal o transferencia), no tienes que pagar nada al recoger. Solo se paga en el taller si elegiste «Pago en efectivo al recoger».'
+    },
+    correos: 'https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function eur(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return v.toFixed(2).replace('.', ',') + ' €';
+  }
+  function esRecogida(p) {
+    return /recog/i.test(String(p.entrega || ''));
+  }
+  // Descripción de una línea: nombre + todo lo que lleva (saco, medidas, tela, faja, morcilla, bordado)
+  function descLinea(l) {
+    var extra = [];
+    if (l.detalle) extra.push(l.detalle);
+    else {
+      if (l.saco) extra.push('Saco: ' + l.saco);
+      if (l.medidas) extra.push('Medidas: ' + l.medidas);
+      if (l.tela) extra.push('Tela: ' + l.tela);
+    }
+    var todo = (l.detalle || '') + ' ' + (l.nombre || '');
+    if (l.faja && !/faja/i.test(todo)) extra.push('Faja: ' + l.faja);
+    if (l.morcilla && !/morcilla/i.test(todo)) extra.push('Con morcilla');
+    var b = l.bordTxt || l.bordado;
+    if (b && !/bordado/i.test(todo)) extra.push('Bordado: ' + b);
+    return extra.join(' · ');
+  }
+
+  var F = "Arial, Helvetica, sans-serif";
+  function fila(k, v, fuerte) {
+    return '<tr><td style="padding:4px 0;font:' + (fuerte ? 'bold 16px ' : '14px ') + F + ';color:#333">' + esc(k) +
+      '</td><td align="right" style="padding:4px 0;font:' + (fuerte ? 'bold 16px ' : '14px ') + F + ';color:#333;white-space:nowrap">' + v + '</td></tr>';
+  }
+  function bloque(titulo, cuerpoHtml) {
+    return '<tr><td style="padding:18px 32px 0 32px"><div style="font:bold 14px ' + F + ';color:#333;padding-bottom:6px">' + esc(titulo) +
+      '</div><div style="font:14px/21px ' + F + ';color:#333">' + cuerpoHtml + '</div></td></tr>';
+  }
+  function cajaEstado(etiqueta, valor) {
+    return '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:6px"><tr><td style="padding:16px 20px">' +
+      '<div style="font:14px ' + F + ';color:#666">' + esc(etiqueta) + '</div>' +
+      '<div style="font:24px/30px ' + F + ';color:#333;padding-top:4px">' + esc(valor) + '</div></td></tr></table></td></tr>';
+  }
+  function parrafo(html) {
+    return '<tr><td style="padding:12px 32px 0 32px;font:14px/21px ' + F + ';color:#333">' + html + '</td></tr>';
+  }
+
+  function articulos(p, titulo) {
+    var ls = (p.lineas || []).filter(function (l) { return l.prod !== 'envio'; });
+    var envio = (p.lineas || []).filter(function (l) { return l.prod === 'envio'; })[0];
+    var sub = 0, h = '';
+    ls.forEach(function (l) {
+      var c = Number(l.cant) || 1, pr = Number(l.precio) || 0;
+      sub += c * pr;
+      var d = descLinea(l);
+      h += '<tr><td style="padding:10px 0;border-bottom:1px solid #eceef0">' +
+        '<div style="font:bold 14px/20px ' + F + ';color:#333">' + esc(l.nombre) + '</div>' +
+        (d ? d.split(' · ').map(function (x) {
+          var i = x.indexOf(': ');
+          return '<div style="font:13px/20px ' + F + ';color:#555">' + (i > 0 ? '<span style="color:#888">' + esc(x.slice(0, i + 1)) + '</span> <b style="color:#333">' + esc(x.slice(i + 2)) + '</b>' : '<b style="color:#333">' + esc(x) + '</b>') + '</div>';
+        }).join('') : '') +
+        '<div style="font:14px/20px ' + F + ';color:#333;padding-top:2px">' + c + ' × ' + eur(pr) + '</div></td></tr>';
+    });
+    var costeEnvio = envio ? (Number(envio.precio) || 0) * (Number(envio.cant) || 1) : 0;
+    var total = p.total != null ? Number(p.total) : sub + costeEnvio;
+    var tot = fila('Artículos', eur(sub)) +
+      fila('Envío', esRecogida(p) ? 'Recogida en taller' : (costeEnvio ? eur(costeEnvio) : 'Gratis'));
+    var dif = Math.round((total - sub - costeEnvio) * 100) / 100;
+    if (dif < 0) tot += fila('Descuento', '−' + eur(-dif));
+    if (dif > 0) tot += fila('Recargo', eur(dif));
+    tot += fila('Total', eur(total), true);
+    return '<tr><td style="padding:22px 32px 0 32px"><div style="font:bold 16px ' + F + ';color:#333;padding-bottom:4px">' + esc(titulo) + '</div>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + h + '</table>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px">' + tot + '</table>' +
+      '<div style="font:12px ' + F + ';color:#888;padding-top:2px">Impuestos incluidos</div></td></tr>';
+  }
+  function direccion(p) {
+    var l2 = [p.cp, p.localidad].filter(Boolean).join(' ') + (p.provincia ? ' (' + p.provincia + ')' : '');
+    return esc(p.cliente) + '<br>' + [p.direccion, l2].filter(Boolean).map(esc).join('<br>') +
+      (p.telefono ? '<br>Teléfono ' + esc(p.telefono) : '');
+  }
+  function recogida() {
+    var r = TIENDA.recogida;
+    return '<b>Lugar de recogida</b><br>' + esc(r.lugar) + '<br>' + esc(r.calle) +
+      '<br><br><b>Horario</b><br>' + esc(r.horario);
+  }
+  function entregaBloques(p, tipo) {
+    if (esRecogida(p)) return bloque('Recogida en taller', recogida() + (tipo === 'recibido' ? '<br><br><b>Cuándo recogerlo</b><br>' + esc(TIENDA.recogida.cuando) : ''));
+    var metodo = (p.lineas || []).filter(function (l) { return l.prod === 'envio'; })[0];
+    return bloque(tipo === 'recibido' ? 'Le enviaremos su pedido a' : 'Dirección de envío', direccion(p)) +
+      (metodo && metodo.nombre ? bloque('Método de envío', esc(metodo.nombre)) : '');
+  }
+
+  function marco(titulo, cuerpo, cierre) {
+    return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(titulo) + '</title></head>' +
+      '<body style="margin:0;padding:0;background:#eceef0">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eceef0"><tr><td align="center" style="padding:24px 10px">' +
+      '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:8px">' +
+      '<tr><td align="center" style="padding:28px 32px 0 32px"><img src="' + TIENDA.logo + '" alt="' + esc(TIENDA.nombre) + '" height="70" style="height:70px;width:auto;border:0;display:block"></td></tr>' +
+      '<tr><td align="center" style="padding:18px 32px 0 32px;font:22px/28px ' + F + ';color:#333">' + esc(titulo) + '</td></tr>' +
+      cuerpo +
+      '<tr><td style="padding:24px 32px 0 32px;font:bold 16px ' + F + ';color:#333">' + esc(cierre) + '</td></tr>' +
+      parrafo('¿Tiene dudas o preguntas? ¡Estaremos encantados de ayudarle! Póngase en contacto con nosotros: <a href="mailto:' + TIENDA.email + '" style="color:#333">' + TIENDA.email + '</a>, ' + TIENDA.tel + '.') +
+      parrafo('Atentamente,<br>' + esc(TIENDA.nombre)) +
+      '<tr><td style="padding:28px 32px 0 32px"></td></tr>' +
+      '</table>' +
+      '<div style="font:12px/18px ' + F + ';color:#888;padding:16px 10px 0 10px;text-align:center">© ' + esc(TIENDA.nombre) + '<br>' + esc(TIENDA.pie) + '<br><a href="' + TIENDA.web + '" style="color:#888">vamolosnota.es</a></div>' +
+      '</td></tr></table></body></html>';
+  }
+  function aTexto(html) {
+    return html.replace(/<title>[\s\S]*?<\/title>/i, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(td|tr|div|p)>/gi, '\n')
+      .replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
+  }
+
+  function correo(tipo, p) {
+    var n = String(p.num || '').replace(/^#/, '');
+    var hola = parrafo('Estimado/a ' + esc(p.cliente) + ',');
+    var asunto, titulo, cuerpo, cierre;
+    if (tipo === 'recibido') {
+      asunto = 'Confirmación de pedido #' + n;
+      titulo = 'Confirmación de pedido';
+      cierre = 'Gracias por su compra';
+      cuerpo = hola + parrafo('¡Hemos recibido su pedido de ' + esc(TIENDA.nombre) + '! Gracias por su compra.') +
+        '<tr><td style="padding:16px 32px 0 32px;font:bold 18px ' + F + ';color:#333">Pedido ' + esc(n) + '</td></tr>' +
+        cajaEstado('Estado de pago', /pagad/i.test(p.pago || '') ? 'Pagado' : (/efectivo/i.test(p.formaPago || '') && esRecogida(p) ? 'Efectivo al recoger' : 'Pendiente de pago')) +
+        entregaBloques(p, tipo) + articulos(p, 'Su pedido') +
+        (p.notasCliente ? bloque('Comentarios del pedido', esc(p.notasCliente)) : '');
+    } else if (tipo === 'proceso') {
+      asunto = 'Cambio en el estado de su pedido #' + n + '. Nuevo estado de pedido: En proceso';
+      titulo = 'Cambio en el estado de su pedido';
+      cierre = 'Gracias por hacer sus compras con nosotros';
+      cuerpo = hola + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
+        cajaEstado('Nuevo estado', 'En proceso') +
+        parrafo('Su pedido ya está en el taller y estamos trabajando en él.') +
+        articulos(p, 'Su pedido') + entregaBloques(p, tipo);
+    } else if (tipo === 'recoger') {
+      asunto = 'Su pedido n.º ' + n + ' está listo para ser recogido';
+      titulo = 'Su pedido está listo para ser recogido';
+      cierre = '¡Gracias por su compra!';
+      cuerpo = hola + parrafo('Su pedido n.º #' + esc(n) + ' está listo para ser recogido.') +
+        cajaEstado('Estado', 'Listo para recoger') +
+        bloque('Recogida en taller', recogida() + '<br><br>' + esc(TIENDA.recogida.cuando)) +
+        articulos(p, 'Su pedido');
+    } else if (tipo === 'enviado') {
+      var seg = String(p.seguimiento || '').trim();
+      var emp = p.empresaEnvio || 'Correos';
+      asunto = 'Su pedido #' + n + ' ha sido enviado';
+      titulo = 'Su pedido ha sido enviado';
+      cierre = 'Gracias por hacer sus compras con nosotros';
+      cuerpo = hola + parrafo('Hemos enviado su pedido #' + esc(n) + ' por ' + esc(emp) + '.') +
+        (seg ? '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:6px"><tr><td style="padding:16px 20px">' +
+          '<div style="font:14px ' + F + ';color:#666">Su número de seguimiento de ' + esc(emp) + '</div>' +
+          '<div style="font:24px/30px ' + F + ';color:#333;padding-top:4px;word-break:break-all">' + esc(seg) + '</div>' +
+          (/correos/i.test(emp) ? '<div style="padding-top:12px"><a href="' + TIENDA.correos + encodeURIComponent(seg) + '" style="display:inline-block;background:#8A1C2B;color:#ffffff;font:bold 14px ' + F + ';text-decoration:none;padding:10px 18px;border-radius:5px">Rastree su paquete</a></div>' : '') +
+          '</td></tr></table></td></tr>' : '') +
+        articulos(p, 'Su paquete') + bloque('Envío a', direccion(p));
+    } else if (tipo === 'entregado') {
+      asunto = 'Su pedido #' + n + ' ha sido entregado';
+      titulo = 'Su pedido ha sido entregado';
+      cierre = '¡Gracias por comprar con nosotros!';
+      cuerpo = parrafo('¡Hola ' + esc(p.cliente) + '!') + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
+        cajaEstado('Nuevo estado', 'Entregado') + articulos(p, 'Su pedido');
+    } else {
+      throw new Error('Tipo de correo desconocido: ' + tipo);
+    }
+    var html = marco(titulo, cuerpo, cierre);
+    return { asunto: asunto + ' — ' + TIENDA.nombre, html: html, texto: aTexto(html) };
+  }
+
+  var api = { correo: correo, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'enviado', 'entregado'] };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlantillasVLN = api;
+})(typeof window !== 'undefined' ? window : this);
