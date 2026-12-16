@@ -137,6 +137,13 @@ def linea_de(it):
         if not val: continue
         det.append(f"{nom}: {val}")
         if "saco" in nn: l["saco"] = saco_de(val); l["sacoTxt"] = val
+        # La talla (S, M, L, XL) es SIEMPRE de la faja elástica y el tamaño de la morcilla es de la morcilla:
+        # ninguno de los dos es la medida del costal (pack costalero: "Medidas de la Morcilla", "Talla Faja Elastica").
+        elif "morcilla" in nn and ("medida" in nn or "tamano" in nn or "largo" in nn): l["morcillaMed"] = val
+        elif "faja" in nn and "talla" in nn: l["fajaTalla"] = val
+        elif "faja" in nn:
+            mt = re.search(r"talla\s+([a-z0-9]+)", norm(val))
+            if mt: l["fajaTalla"] = mt.group(1).upper()
         elif "medidas diferentes" in nn or "otra" in nn and "medida" in nn: med_otra = val
         elif "medida" in nn or "talla" in nn: med = val
         elif "tela" in nn or "color" in nn and "liso" in nn: l["tela"] = val
