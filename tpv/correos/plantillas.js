@@ -168,10 +168,12 @@
       titulo = 'Su pedido ha sido enviado';
       cierre = 'Gracias por hacer sus compras con nosotros';
       cuerpo = hola + parrafo('Hemos enviado su pedido #' + esc(n) + ' por ' + esc(emp) + '.') +
-        (seg ? '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:6px"><tr><td style="padding:16px 20px">' +
-          '<div style="font:14px ' + F + ';color:#666">Su número de seguimiento de ' + esc(emp) + '</div>' +
-          '<div style="font:24px/30px ' + F + ';color:#333;padding-top:4px;word-break:break-all">' + esc(seg) + '</div>' +
-          (/correos/i.test(emp) ? '<div style="padding-top:12px"><a href="' + TIENDA.correos + encodeURIComponent(seg) + '" style="display:inline-block;background:#8A1C2B;color:#ffffff;font:bold 14px ' + F + ';text-decoration:none;padding:10px 18px;border-radius:5px">Rastree su paquete</a></div>' : '') +
+        (seg ? '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px"><tr><td align="center" style="padding:22px 20px 24px 20px">' +
+          '<div style="font:13px ' + F + ';color:#777;letter-spacing:.5px;text-transform:uppercase">Número de seguimiento de ' + esc(emp) + '</div>' +
+          '<div style="font:bold 20px/28px ' + F + ';color:#333;padding-top:6px;letter-spacing:1px;word-break:break-all">' + esc(seg) + '</div>' +
+          (/correos/i.test(emp) ? '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:18px auto 0 auto"><tr><td align="center" bgcolor="#8A1C2B" style="background:#8A1C2B;border-radius:28px">' +
+            '<a href="' + TIENDA.correos + encodeURIComponent(seg) + '" target="_blank" style="display:block;padding:14px 34px;font:bold 15px ' + F + ';color:#ffffff;text-decoration:none;letter-spacing:.5px">SEGUIR MI ENVÍO &nbsp;&rarr;</a></td></tr></table>' +
+            '<div style="font:12px/18px ' + F + ';color:#888;padding-top:12px">Puede tardar unas horas en aparecer en la web de Correos.</div>' : '') +
           '</td></tr></table></td></tr>' : '') +
         articulos(p, 'Su paquete') + bloque('Envío a', direccion(p));
     } else if (tipo === 'entregado') {
