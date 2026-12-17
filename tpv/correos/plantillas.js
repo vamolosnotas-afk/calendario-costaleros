@@ -16,7 +16,12 @@
       horario: '9:00 - 18:00 de lunes a viernes',
       cuando: 'Te avisamos por WhatsApp o email para quedar. Si ya has pagado online (tarjeta, PayPal o transferencia), no tienes que pagar nada al recoger. Solo se paga en el taller si elegiste «Pago en efectivo al recoger».'
     },
-    correos: 'https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number='
+    correos: 'https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number=',
+    angelman: {
+      url: 'https://www.instagram.com/asansa.angelman/',
+      logo: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/colaboraciones/logo-angelman.png',
+      nombre: 'Asociación Andaluza Síndrome de Angelman'
+    }
   };
 
   function esc(s) {
@@ -62,6 +67,18 @@
   }
   function parrafo(html) {
     return '<tr><td style="padding:12px 32px 0 32px;font:14px/21px ' + F + ';color:#333">' + html + '</td></tr>';
+  }
+
+  // Banda azul de la donación (la misma de la cabecera de la web). SOLO va en el primer correo (pedido recibido).
+  function bandaAngelman() {
+    var a = TIENDA.angelman;
+    return '<tr><td style="padding:20px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#084FA9" style="background:#084FA9;border-radius:8px"><tr>' +
+      '<td width="76" valign="middle" style="padding:12px 0 12px 16px"><a href="' + a.url + '" target="_blank" style="text-decoration:none"><img src="' + a.logo + '" alt="' + esc(a.nombre) + '" width="60" height="60" style="display:block;width:60px;height:60px;border:0;border-radius:50%;background:#ffffff"></a></td>' +
+      '<td valign="middle" style="padding:12px 16px 12px 14px"><a href="' + a.url + '" target="_blank" style="text-decoration:none;color:#ffffff">' +
+      '<div style="font:bold 15px/20px ' + F + ';color:#ffffff;letter-spacing:.3px">¡GRACIAS POR COLABORAR!</div>' +
+      '<div style="font:14px/20px ' + F + ';color:#ffffff;padding-top:2px">Con su pedido donamos <b>1 €</b> a la ' + esc(a.nombre) + '</div>' +
+      '<div style="font:12px/18px ' + F + ';color:#dbe8fb;padding-top:4px">Conózcalos en Instagram (@asansa.angelman) ›</div>' +
+      '</a></td></tr></table></td></tr>';
   }
 
   function articulos(p, titulo) {
@@ -144,7 +161,8 @@
         '<tr><td style="padding:16px 32px 0 32px;font:bold 18px ' + F + ';color:#333">Pedido ' + esc(n) + '</td></tr>' +
         cajaEstado('Estado de pago', /pagad/i.test(p.pago || '') ? 'Pagado' : (/efectivo/i.test(p.formaPago || '') && esRecogida(p) ? 'Efectivo al recoger' : 'Pendiente de pago')) +
         entregaBloques(p, tipo) + articulos(p, 'Su pedido') +
-        (p.notasCliente ? bloque('Comentarios del pedido', esc(p.notasCliente)) : '');
+        (p.notasCliente ? bloque('Comentarios del pedido', esc(p.notasCliente)) : '') +
+        bandaAngelman();
     } else if (tipo === 'proceso') {
       asunto = 'Cambio en el estado de su pedido #' + n + '. Nuevo estado de pedido: En proceso';
       titulo = 'Cambio en el estado de su pedido';
