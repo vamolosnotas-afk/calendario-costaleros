@@ -726,7 +726,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var CSS_ANG =
     "#vln-ang{position:relative;z-index:40;display:flex;align-items:center;justify-content:center;gap:22px;box-sizing:border-box;min-height:46px;margin:0;background:#084FA9;color:#fff!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif;padding:6px 20px;box-shadow:0 3px 10px rgba(0,0,0,.25)}" +
     "#vln-ang .l,#vln-ang .r{min-width:0;font-size:16px;line-height:1.25;color:#fff!important;font-weight:700;letter-spacing:1px}" +
-    "#vln-ang .l{flex:1.4 1 0;text-align:right}#vln-ang .r{flex:1 1 0;text-align:left}" +
+    "#vln-ang .l{flex:1 1 0;text-align:right}#vln-ang .r{flex:1 1 0;text-align:left}" +
     "#vln-ang .o{position:relative;flex:0 0 76px;width:76px;height:76px;margin:-21px 0;border-radius:50%;background:#fff;border:5px solid #084FA9;box-sizing:border-box;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .15s ease}" +
     "#vln-ang .o img{display:block;width:100%;height:100%;object-fit:cover}" +
     "#vln-ang .tip{display:none;position:absolute;left:50%;top:calc(100% + 34px);width:340px;margin-left:-60px;box-sizing:border-box;background:#fff;color:#1c1c1c!important;border:2px solid #084FA9;border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.4;text-align:left;font-weight:400;letter-spacing:0;box-shadow:0 8px 22px rgba(8,79,169,.35)}" +
