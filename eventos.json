@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-17",
- "total": 1027,
+ "total": 1033,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -2822,6 +2822,23 @@
    "fuente_nombre": null,
    "verificado_por": "manuel",
    "nota": "Calzado negro de suela baja",
+   "añadido": "2026-12-17"
+  },
+  {
+   "fecha": "2027-01-16",
+   "hora": "19:00",
+   "provincia": "sevilla",
+   "localidad": "Morón de la Frontera",
+   "hermandad": "Ntro. Padre Jesús (Morón)",
+   "paso": "Virgen",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de hermanos costaleros de María Stma. de los Dolores",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
    "añadido": "2026-12-17"
   },
   {
@@ -7624,6 +7641,23 @@
    "añadido": "2026-10-30"
   },
   {
+   "fecha": "2027-02-06",
+   "hora": "19:00",
+   "provincia": "sevilla",
+   "localidad": "Morón de la Frontera",
+   "hermandad": "Ntro. Padre Jesús (Morón)",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Primer ensayo de la cuadrilla de María Stma. de los Dolores",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-17"
+  },
+  {
    "hora": "20:00",
    "lugar": null,
    "capataz": null,
@@ -9233,6 +9267,23 @@
    "nota": null,
    "añadido": "2026-11-13",
    "origen": "terceros"
+  },
+  {
+   "fecha": "2027-02-13",
+   "hora": "19:00",
+   "provincia": "sevilla",
+   "localidad": "Morón de la Frontera",
+   "hermandad": "Ntro. Padre Jesús (Morón)",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Segundo ensayo de la cuadrilla de María Stma. de los Dolores",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-17"
   },
   {
    "fecha": "2027-02-13",
@@ -13888,6 +13939,23 @@
    "añadido": "2026-12-15"
   },
   {
+   "fecha": "2027-03-06",
+   "hora": "19:00",
+   "provincia": "sevilla",
+   "localidad": "Morón de la Frontera",
+   "hermandad": "Ntro. Padre Jesús (Morón)",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Tercer ensayo de la cuadrilla de María Stma. de los Dolores",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-17"
+  },
+  {
    "hora": "20:00",
    "lugar": null,
    "capataz": null,
@@ -15818,6 +15886,23 @@
    "añadido": "2026-12-15"
   },
   {
+   "fecha": "2027-03-13",
+   "hora": "19:00",
+   "provincia": "sevilla",
+   "localidad": "Morón de la Frontera",
+   "hermandad": "Ntro. Padre Jesús (Morón)",
+   "paso": "Virgen",
+   "tipo": "ensayo",
+   "titulo": "Cuarto ensayo de la cuadrilla de María Stma. de los Dolores",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-17"
+  },
+  {
    "provincia": "huelva",
    "localidad": "Huelva",
    "hermandad": "Vera+Cruz y Oración en el Huerto",
@@ -17015,6 +17100,23 @@
    "paso": "Cristo",
    "tipo": "retranqueo",
    "titulo": "Retranqueo del paso de Ntro. Padre Jesús",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-17"
+  },
+  {
+   "fecha": "2027-03-20",
+   "hora": "20:00",
+   "provincia": "sevilla",
+   "localidad": "Morón de la Frontera",
+   "hermandad": "Ntro. Padre Jesús (Morón)",
+   "paso": "Virgen",
+   "tipo": "retranqueo",
+   "titulo": "Retranqueo del paso de María Stma. de los Dolores",
    "lugar": null,
    "capataz": null,
    "fuente": null,
