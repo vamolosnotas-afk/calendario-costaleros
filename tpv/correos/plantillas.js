@@ -76,7 +76,7 @@
       '<td width="76" valign="middle" style="padding:12px 0 12px 16px"><a href="' + a.url + '" target="_blank" style="text-decoration:none"><img src="' + a.logo + '" alt="' + esc(a.nombre) + '" width="60" height="60" style="display:block;width:60px;height:60px;border:0;border-radius:50%;background:#ffffff"></a></td>' +
       '<td valign="middle" style="padding:12px 16px 12px 14px"><a href="' + a.url + '" target="_blank" style="text-decoration:none;color:#ffffff">' +
       '<div style="font:bold 15px/20px ' + F + ';color:#ffffff;letter-spacing:.3px">¡GRACIAS POR COLABORAR!</div>' +
-      '<div style="font:14px/20px ' + F + ';color:#ffffff;padding-top:2px">Con su pedido donamos <b>1 €</b> a la ' + esc(a.nombre) + '</div>' +
+      '<div style="font:14px/20px ' + F + ';color:#ffffff;padding-top:2px">Con su pedido donamos <b>1&nbsp;€</b> a la ' + esc(a.nombre) + '</div>' +
       '<div style="font:12px/18px ' + F + ';color:#dbe8fb;padding-top:4px">Conózcalos en Instagram (@asansa.angelman) ›</div>' +
       '</a></td></tr></table></td></tr>';
   }
