@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-17",
- "total": 1033,
+ "actualizado": "2026-12-18",
+ "total": 1036,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -703,6 +703,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-15"
+  },
+  {
+   "fecha": "2027-01-08",
+   "hora": "19:30",
+   "provincia": "cordoba",
+   "localidad": "Fernán Núñez",
+   "hermandad": "Nazareno (Fernán Núñez)",
+   "paso": "Virgen (Soledad)",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de María Stma. de la Soledad",
+   "lugar": "Casa Hermandad",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Para miembros y aspirantes.",
+   "añadido": "2026-12-18"
   },
   {
    "provincia": "granada",
@@ -2738,6 +2755,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-11-14"
+  },
+  {
+   "fecha": "2027-01-16",
+   "hora": "17:00",
+   "provincia": "cordoba",
+   "localidad": "Fernán Núñez",
+   "hermandad": "Nazareno (Fernán Núñez)",
+   "paso": "Cristo (Nazareno)",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de Ntro. Padre Jesús Nazareno",
+   "lugar": "Casa Hermandad",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Para miembros y aspirantes.",
+   "añadido": "2026-12-18"
   },
   {
    "fecha": "2027-01-16",
@@ -7170,6 +7204,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-08"
+  },
+  {
+   "fecha": "2027-02-05",
+   "hora": "19:30",
+   "provincia": "cordoba",
+   "localidad": "Fernán Núñez",
+   "hermandad": "Nazareno (Fernán Núñez)",
+   "paso": "Santo Entierro",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla del Santo Entierro",
+   "lugar": null,
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Para miembros y aspirantes.",
+   "añadido": "2026-12-18"
   },
   {
    "provincia": "almeria",
