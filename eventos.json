@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-18",
- "total": 1036,
+ "actualizado": "2026-12-19",
+ "total": 1037,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -2891,6 +2891,23 @@
    "provincia": "sevilla",
    "localidad": "Sevilla",
    "añadido": "2026-11-18"
+  },
+  {
+   "fecha": "2027-01-16",
+   "hora": "20:00",
+   "provincia": "sevilla",
+   "localidad": "Utrera",
+   "hermandad": "Redentor Cautivo (Utrera)",
+   "paso": "Cristo y Virgen",
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros de Ntro. Padre Jesús Redentor Cautivo y Ntra. Sra. de las Lágrimas",
+   "lugar": "Casa Hermandad del Redentor Cautivo",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Acudir con calzado negro de salida.",
+   "añadido": "2026-12-19"
   },
   {
    "fecha": "2027-01-16",
