@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-20",
- "total": 1042,
+ "actualizado": "2026-12-21",
+ "total": 1043,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -1850,6 +1850,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-15"
+  },
+  {
+   "fecha": "2027-01-10",
+   "hora": "16:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Amor y Bondad (Sevilla Este)",
+   "paso": null,
+   "tipo": "igualá",
+   "titulo": "Igualá de costaleros de la Asociación Amor y Bondad",
+   "lugar": "Espacio Ciudadano Entreparques (antigua A.VV. Las Ciencias)",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": "Imprescindible calzado negro de salida",
+   "añadido": "2026-12-21"
   },
   {
    "provincia": "jerez",
