@@ -354,6 +354,10 @@ def cmd_build(exist_path, stock_path=None):
         track = str(o.get("trackingNumber") or "").strip().upper()
         situ = sit_de_ecwid(ful, cur.get("situacion"))
         pago = PAGO_DE_ECWID.get(pay, cur.get("pago") or "Pendiente")
+        # MANDA EL TPV: en un pedido hecho en el TPV la tienda nunca hace retroceder la situación (p. ej. de "Para recoger" a "Nuevo")
+        _ORD = ["Nuevo", "En proceso", "Listo", "Para recoger", "Registrado en Correos", "En mensajería", "Enviado", "En tránsito", "Destinatario ausente", "Entregado"]
+        if (cur.get("origen") == "TPV" or cur.get("editadoTPV")) and cur.get("situacion") in _ORD and situ in _ORD and _ORD.index(situ) < _ORD.index(cur["situacion"]):
+            situ = cur["situacion"]
         f = {"ecwidId": eid, "num": eid if str(cur.get("num") or "").startswith("TPV-") else (cur.get("num") or eid), "ecwidFul": ful, "ecwidPay": pay, "ecwidTrack": track,
              "ecwidUpd": o.get("updateDate", ""), "ecwidPend": False, "ecwidCambios": {},
              "situacion": situ, "pago": pago, "ecwidSit": situ, "ecwidPago": pago, "total": round(float(o.get("total") or 0), 2), "lineas": lineas,
