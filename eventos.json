@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-21",
- "total": 1043,
+ "actualizado": "2026-12-23",
+ "total": 1051,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -905,6 +905,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-15"
+  },
+  {
+   "fecha": "2027-01-08",
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Misterio",
+   "tipo": "igualá",
+   "titulo": "Igualá del paso de misterio",
+   "lugar": "Capilla del Mayor Dolor",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
   },
   {
    "fecha": "2027-01-08",
@@ -2401,6 +2418,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-15"
+  },
+  {
+   "fecha": "2027-01-15",
+   "hora": "21:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Palio",
+   "tipo": "igualá",
+   "titulo": "Igualá del paso de palio",
+   "lugar": "Capilla del Mayor Dolor",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
   },
   {
    "fecha": "2027-01-15",
@@ -4846,6 +4880,23 @@
   },
   {
    "fecha": "2027-01-24",
+   "hora": "09:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Palio",
+   "tipo": "ensayo",
+   "titulo": "1.º ensayo del paso de palio",
+   "lugar": "Nave de enseres de la hermandad (Polígono Industrial San Jerónimo)",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
+  },
+  {
+   "fecha": "2027-01-24",
    "hora": "10:00",
    "provincia": "almeria",
    "localidad": "Almería",
@@ -6392,6 +6443,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-17"
+  },
+  {
+   "fecha": "2027-01-31",
+   "hora": "09:30",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Palio",
+   "tipo": "ensayo",
+   "titulo": "2.º ensayo del paso de palio",
+   "lugar": "Nave de enseres de la hermandad (Polígono Industrial San Jerónimo)",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
   },
   {
    "fecha": "2027-01-31",
@@ -11299,6 +11367,23 @@
    "añadido": "2026-12-09"
   },
   {
+   "fecha": "2027-02-21",
+   "hora": "09:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Misterio",
+   "tipo": "ensayo",
+   "titulo": "1.º ensayo del paso de misterio",
+   "lugar": "Nave de enseres de la hermandad (Polígono Industrial San Jerónimo)",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
+  },
+  {
    "provincia": "almeria",
    "localidad": "Almería",
    "hermandad": "Angustias",
@@ -11949,6 +12034,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-15"
+  },
+  {
+   "fecha": "2027-02-21",
+   "hora": null,
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Palio",
+   "tipo": "ensayo",
+   "titulo": "3.º ensayo y mudá del paso de palio",
+   "lugar": "Nave de enseres de la hermandad (Polígono Industrial San Jerónimo)",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": "Horario pendiente de confirmar",
+   "añadido": "2026-12-23"
   },
   {
    "fecha": "2027-02-22",
@@ -12866,6 +12968,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-10-29"
+  },
+  {
+   "fecha": "2027-02-28",
+   "hora": "09:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Misterio",
+   "tipo": "ensayo",
+   "titulo": "2.º ensayo del paso de misterio",
+   "lugar": "Nave de enseres de la hermandad (Polígono Industrial San Jerónimo)",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
   },
   {
    "fecha": "2027-02-28",
@@ -14325,6 +14444,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-11-14"
+  },
+  {
+   "fecha": "2027-03-07",
+   "hora": "09:00",
+   "provincia": "sevilla",
+   "localidad": "Sevilla",
+   "hermandad": "Jesús Despojado",
+   "paso": "Misterio",
+   "tipo": "ensayo",
+   "titulo": "3.º ensayo del paso de misterio",
+   "lugar": "Nave de enseres de la hermandad (Polígono Industrial San Jerónimo)",
+   "capataz": null,
+   "fuente": "https://jesusdespojado.org/2026/12/17/calendario-de-igualas-y-ensayos-de-costaleros-para-2027/",
+   "fuente_nombre": "Hermandad de Jesús Despojado (web oficial)",
+   "verificado_por": "claude",
+   "nota": null,
+   "añadido": "2026-12-23"
   },
   {
    "fecha": "2027-03-07",
