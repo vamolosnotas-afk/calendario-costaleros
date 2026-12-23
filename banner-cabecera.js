@@ -813,9 +813,11 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "@keyframes vlnPasa{from{transform:translateX(0)}to{transform:translateX(-50%)}}" +
     "@media (max-width:767px){#vln-cinta{height:34px;font-size:" + (BF_ACTIVO ? "16px" : "15px") + ";line-height:34px}#vln-cinta a{height:34px}body{padding-top:34px!important}}" +
     // (23/12/2026) Manuel quiere que la cinta pase SIEMPRE, también en equipos con las animaciones del sistema apagadas: no se para con prefers-reduced-motion
-    "#vln-reyes-cinta{position:absolute;top:0;right:0;height:100%;display:flex;align-items:center;padding:0 10px 0 34px;pointer-events:none;background:linear-gradient(to right,rgba(107,44,26,0),#6b2c1a 30px)}" +
-    "#vln-reyes-cinta svg{height:88%;width:auto;display:block}" +
-    "@media (max-width:767px){#vln-reyes-cinta{padding:0 6px 0 26px;background:linear-gradient(to right,rgba(107,44,26,0),#6b2c1a 22px)}}" +
+    // Burbuja de los Reyes Magos: sale de la cinta por arriba a la derecha y queda POR ENCIMA de la cabecera, sin empujar nada hacia abajo (da igual si tapa algo del menú)
+    "#vln-reyes-cinta{position:absolute;top:4px;right:14px;width:118px;height:118px;box-sizing:border-box;border-radius:50%;z-index:10001;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#8a3a22,#6b2c1a 70%);border:3px solid #d4a574;box-shadow:0 6px 16px rgba(0,0,0,.45)}" +
+    "#vln-reyes-cinta svg{width:86%;height:auto;display:block}" +
+    "@media (max-width:767px){#vln-reyes-cinta{top:3px;right:6px;width:84px;height:84px;border-width:2px}}" +
+    "@media print{#vln-reyes-cinta{display:none!important}}" +
     "@media print{#vln-cinta{display:none!important}body{padding-top:0!important}}";
   // Dibujo de los tres Reyes Magos con la estrella, fijo arriba a la derecha de la cinta (el texto pasa por debajo). Se quita solo el 7 de enero de 2027.
   var REYES_CINTA = new Date() < new Date("2027-01-07T00:00:00+01:00");
@@ -840,10 +842,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   function ponerReyes(c) {
     var r = document.getElementById("vln-reyes-cinta");
     if (!REYES_CINTA) { if (r) r.parentNode.removeChild(r); return; }
-    if (r && r.parentNode === c) return;
+    if (r && r.parentNode === document.body) return;
     if (r) r.parentNode.removeChild(r);
     r = document.createElement("div"); r.id = "vln-reyes-cinta"; r.innerHTML = SVG_REYES;
-    c.appendChild(r);
+    document.body.appendChild(r);
   }
   function poner() {
     if (!document.body) return;
