@@ -519,6 +519,30 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     var tras = precio.parentNode.querySelector(".vln-resenas") || precio;
     tras.parentNode.insertBefore(d, tras.nextSibling);
   }
+  // AVISO DE REYES (pedido por Manuel el 23/12/2026): en las fichas y en la cesta, antes de pagar.
+  // Solo es una advertencia: no frena la compra. Se quita solo el 6 de enero de 2027.
+  var REYES_ACTIVO = new Date() < new Date("2027-01-06T00:00:00+01:00");
+  var TXT_REYES = '🎁 <b>Reyes:</b> en los pedidos con <b>envío</b> no nos comprometemos a que llegue antes del 6 de enero. ' +
+    '<b>Recogida en Sevilla</b>, sí: hasta la tarde del 5 de enero.';
+  var CSS_REYES = "margin:8px 0 10px;padding:9px 12px;font:14px/1.35 Arial,sans-serif;color:#3a1a12;background:#fbf1dc;border:1px solid #e2c46e;border-left:5px solid #8A1C2B;border-radius:8px;max-width:560px";
+  function reyesFicha() {
+    if (!REYES_ACTIVO || !enTienda()) return;
+    if (document.querySelector(".ec-store__product-page")) {
+      var precio = document.querySelector(".product-details__product-price");
+      if (precio && !precio.parentNode.querySelector(".vln-reyes")) {
+        var d = document.createElement("div");
+        d.className = "vln-reyes"; d.innerHTML = TXT_REYES; d.style.cssText = CSS_REYES;
+        var tras = precio.parentNode.querySelector(".vln-plazo") || precio.parentNode.querySelector(".vln-resenas") || precio;
+        tras.parentNode.insertBefore(d, tras.nextSibling);
+      }
+    }
+    var cesta = document.querySelector(".ec-cart");
+    if (cesta && !cesta.querySelector(".vln-reyes")) {
+      var c = document.createElement("div");
+      c.className = "vln-reyes"; c.innerHTML = TXT_REYES; c.style.cssText = CSS_REYES + ";max-width:none";
+      cesta.insertBefore(c, cesta.firstChild);
+    }
+  }
   // En las fichas: si la tienda no tiene reseñas propias, se oculta el bloque "Aún no hay reseñas"
   function ocultarResenasVacias() {
     if (!enTienda()) return;
@@ -544,7 +568,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     if (!document.getElementById("vln-check-css")) {
       var sc = document.createElement("style"); sc.id = "vln-check-css"; sc.textContent = CSS_CHECK; document.head.appendChild(sc);
     }
-    var todo = function () { resenasFicha(); plazoFicha(); ocultarResenasVacias(); quitarCodigos(); };
+    var todo = function () { resenasFicha(); plazoFicha(); reyesFicha(); ocultarResenasVacias(); quitarCodigos(); };
     todo();
     if (window.MutationObserver) {
       var p3;
@@ -788,19 +812,51 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "#vln-cinta:hover .vln-pista{animation-play-state:paused}" +
     "@keyframes vlnPasa{from{transform:translateX(0)}to{transform:translateX(-50%)}}" +
     "@media (max-width:767px){#vln-cinta{height:34px;font-size:" + (BF_ACTIVO ? "16px" : "15px") + ";line-height:34px}#vln-cinta a{height:34px}body{padding-top:34px!important}}" +
-    "@media (prefers-reduced-motion:reduce){#vln-cinta .vln-pista{animation:none}}" +
+    // (23/12/2026) Manuel quiere que la cinta pase SIEMPRE, también en equipos con las animaciones del sistema apagadas: no se para con prefers-reduced-motion
+    "#vln-reyes-cinta{position:absolute;top:0;right:0;height:100%;display:flex;align-items:center;padding:0 10px 0 34px;pointer-events:none;background:linear-gradient(to right,rgba(107,44,26,0),#6b2c1a 30px)}" +
+    "#vln-reyes-cinta svg{height:88%;width:auto;display:block}" +
+    "@media (max-width:767px){#vln-reyes-cinta{padding:0 6px 0 26px;background:linear-gradient(to right,rgba(107,44,26,0),#6b2c1a 22px)}}" +
     "@media print{#vln-cinta{display:none!important}body{padding-top:0!important}}";
+  // Dibujo de los tres Reyes Magos con la estrella, fijo arriba a la derecha de la cinta (el texto pasa por debajo). Se quita solo el 7 de enero de 2027.
+  var REYES_CINTA = new Date() < new Date("2027-01-07T00:00:00+01:00");
+  function rey(x, tunica, capa, piel, barba) {
+    return '<g transform="translate(' + x + ' 0)">' +
+      '<path d="M3 40 L6.5 21 Q13 16.5 19.5 21 L23 40 Z" fill="' + capa + '"/>' +
+      '<path d="M9 40 L10.5 22 H15.5 L17 40 Z" fill="' + tunica + '"/>' +
+      '<rect x="10.3" y="26.5" width="5.4" height="1.6" fill="#f6c27a"/>' +
+      '<circle cx="13" cy="15.5" r="5.6" fill="' + piel + '"/>' +
+      (barba ? '<path d="M7.8 16.5 Q13 28 18.2 16.5 Q13 20 7.8 16.5 Z" fill="' + barba + '"/>' : '') +
+      '<path d="M6.6 11.6 L6.6 4.2 L9.8 8 L13 3 L16.2 8 L19.4 4.2 L19.4 11.6 Z" fill="#f6c27a" stroke="#b8862c" stroke-width=".6" stroke-linejoin="round"/>' +
+      '<circle cx="13" cy="9.3" r="1.05" fill="#c0392b"/>' +
+      '</g>';
+  }
+  var SVG_REYES = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 40" role="img" aria-label="Los Reyes Magos">' +
+    '<path d="M11 2 L13.2 8.3 L19.8 8.5 L14.6 12.5 L16.5 18.9 L11 15.1 L5.5 18.9 L7.4 12.5 L2.2 8.5 L8.8 8.3 Z" fill="#ffe08a" stroke="#f6c27a" stroke-width=".6"/>' +
+    '<path d="M3 21 L9.5 16.5 M1.5 26 L8 19.5" stroke="#ffe08a" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>' +
+    rey(22, "#f4ecd8", "#b3202e", "#f1c9a5", "#ffffff") +
+    rey(48, "#f4ecd8", "#1f6fb5", "#e0ac7e", "#8a5a2b") +
+    rey(74, "#f6c27a", "#2e8b57", "#7a4a2a", "") +
+    '</svg>';
+  function ponerReyes(c) {
+    var r = document.getElementById("vln-reyes-cinta");
+    if (!REYES_CINTA) { if (r) r.parentNode.removeChild(r); return; }
+    if (r && r.parentNode === c) return;
+    if (r) r.parentNode.removeChild(r);
+    r = document.createElement("div"); r.id = "vln-reyes-cinta"; r.innerHTML = SVG_REYES;
+    c.appendChild(r);
+  }
   function poner() {
     if (!document.body) return;
     if (!document.getElementById("vln-cinta-css")) {
       var st = document.createElement("style"); st.id = "vln-cinta-css"; st.textContent = CSS_CINTA; document.head.appendChild(st);
     }
     var c = document.getElementById("vln-cinta");
-    if (c && c.getAttribute("data-envio") === ((BF_ACTIVO ? "bf-" : "") + TXT_ENVIO_GRATIS)) return;
+    if (c && c.getAttribute("data-envio") === ((BF_ACTIVO ? "bf-" : "") + TXT_ENVIO_GRATIS)) { ponerReyes(c); return; }
     if (!c) { c = document.createElement("div"); c.id = "vln-cinta"; document.body.insertBefore(c, document.body.firstChild); }
     c.setAttribute("data-envio", (BF_ACTIVO ? "bf-" : "") + TXT_ENVIO_GRATIS);
     var bloque = ""; for (var i = 0; i < 4; i++) bloque += "<span>" + TEXTO + "</span>";
     c.innerHTML = '<a href="' + ENLACE + '"><div class="vln-pista">' + bloque + bloque + "</div></a>";
+    ponerReyes(c);
   }
   function iniciar() { poner(); setTimeout(poner, 800); setTimeout(poner, 2500); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();

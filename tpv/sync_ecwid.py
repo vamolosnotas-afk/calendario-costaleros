@@ -71,7 +71,7 @@ def sit_de_ecwid(f, actual):
     if f == "PROCESSING": return "Listo" if actual == "Listo" else "En proceso"   # "Listo" se pasa a la tienda como "En proceso"
     if f == "READY_FOR_PICKUP": return actual if actual in ("Listo", "Para recoger") else "Para recoger"
     if f == "OUT_FOR_DELIVERY": return "En tránsito"
-    if f == "SHIPPED": return actual if actual in ("Enviado", "En tránsito") else "Enviado"
+    if f == "SHIPPED": return actual if actual in ("Enviado", "En tránsito", "Destinatario ausente") else "Enviado"
     if f == "DELIVERED": return "Entregado"
     return actual or "Nuevo"   # WILL_NOT_DELIVER, RETURNED, personalizados: se deja como esté
 
@@ -316,7 +316,8 @@ def cmd_build(exist_path, stock_path=None):
     por_num = {}
     for d in exist:
         n = (d["data"].get("ecwidId") or d["data"].get("num") or "").upper()
-        if n and n not in por_num: por_num[n] = d
+        # si hay dos con el mismo número (el de la web en la papelera y el bueno grabado en el TPV), manda el que NO está en la papelera
+        if n and (n not in por_num or (por_num[n]["data"].get("borrado") and not d["data"].get("borrado"))): por_num[n] = d
     pushed_ok = {r["ecwidId"] for r in push if r.get("ok") and r.get("ecwidId")}
     for r in push:
         if r.get("ok") and r.get("creado") and r.get("doc"):
