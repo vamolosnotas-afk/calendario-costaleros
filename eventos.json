@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-23",
- "total": 1051,
+ "actualizado": "2026-12-25",
+ "total": 1052,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -1799,6 +1799,23 @@
    "verificado_por": "manuel",
    "nota": "Calzado negro de salida",
    "añadido": "2026-12-08"
+  },
+  {
+   "fecha": "2027-01-10",
+   "hora": "12:00",
+   "provincia": "sevilla",
+   "localidad": "Albaida del Aljarafe",
+   "hermandad": "Vera Cruz (Albaida del Aljarafe)",
+   "paso": "Virgen",
+   "tipo": "igualá",
+   "titulo": "Igualá del paso de palio de Ntra. Madre y Sra. de la Piedad Coronada",
+   "lugar": "Instalaciones de la Hermandad",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "añadido": "2026-12-25"
   },
   {
    "hora": "12:30",
