@@ -1,5 +1,5 @@
 {
- "nota": "Fotos de la carpeta VAMOLOSNOTA ya publicadas como El costal de hoy. No repetir.",
+ "nota": "Fotos ya publicadas como El costal de hoy / igualás. NORMA DE MANUEL (25 dic 2026): no repetir NINGÚN costal, tampoco los que hayan salido en estados de WhatsApp o historias (mirar las bitácoras y la lista 'usadas_en_otros_sitios'), comparando las fotos mirándolas, no por nombre; y AVISARLE cuando solo queden fotos limpias para una semana (7 o menos).",
  "usadas": [
   {
    "fecha": "2026-12-11",
@@ -61,12 +61,12 @@
   },
   {
    "fecha": "2026-12-25",
-   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (8).jpeg",
+   "foto": "COSTALES/ultimos junio 267/WhatsApp Image 2026-06-02 at 17.11.51.jpeg",
    "tipo": "IGUALÁS DEL FIN DE SEMANA"
   },
   {
    "fecha": "2026-12-26",
-   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (5).jpeg"
+   "foto": "COSTALES/ultimos junio 267/WhatsApp Image 2026-06-02 at 17.11.51 (4).jpeg"
   },
   {
    "fecha": "2026-12-27",
@@ -74,7 +74,7 @@
   },
   {
    "fecha": "2026-12-28",
-   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (9).jpeg",
+   "foto": "COSTALES/ultimos junio 267/WhatsApp Image 2026-06-02 at 17.11.51 (10).jpeg",
    "tipo": "IGUALÁS DE LA SEMANA"
   },
   {
@@ -101,5 +101,17 @@
    "igualas": "#costaleros #costalero #sevillacofrade #cofrade #semanasanta2027",
    "nota": "los de la prueba acordada con Manuel el 24 dic (bitácora Instagram)"
   }
- }
+ },
+ "usadas_en_otros_sitios": [
+  "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (5).jpeg",
+  "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (6).jpeg",
+  "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (8).jpeg",
+  "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (9).jpeg",
+  "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (10).jpeg (mismo costal celeste que junio (10))",
+  "COSTALES/ultimos junio 267/WhatsApp Image 2026-06-02 at 17.11.51 (5).jpeg",
+  "COSTALES/ultimos junio 267/WhatsApp Image 2026-06-02 at 17.11.51 (7).jpeg"
+ ],
+ "quedan_limpias_25dic": [
+  "COSTALES/ultimos junio 267/WhatsApp Image 2026-06-02 at 17.11.51 (2).jpeg (rayas gris verdoso sobre saco de lino)"
+ ]
 }
