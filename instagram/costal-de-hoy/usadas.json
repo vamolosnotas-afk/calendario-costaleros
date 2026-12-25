@@ -58,6 +58,36 @@
   {
    "fecha": "2026-12-24",
    "foto": "COSTALES/SACO SIMPLE/nuevas/IMG-20250808-WA0011.jpg"
+  },
+  {
+   "fecha": "2026-12-25",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (8).jpeg",
+   "tipo": "IGUALÁS DEL FIN DE SEMANA"
+  },
+  {
+   "fecha": "2026-12-26",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (5).jpeg"
+  },
+  {
+   "fecha": "2026-12-27",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.55 (9).jpeg"
+  },
+  {
+   "fecha": "2026-12-28",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.50 (9).jpeg",
+   "tipo": "IGUALÁS DE LA SEMANA"
+  },
+  {
+   "fecha": "2026-12-29",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.55 (7).jpeg"
+  },
+  {
+   "fecha": "2026-12-30",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.55 (11).jpeg"
+  },
+  {
+   "fecha": "2026-12-31",
+   "foto": "COSTALES/WhatsApp Image 2026-12-22 at 13.59.55 (5).jpeg"
   }
  ],
  "hashtags_semana": {
@@ -65,6 +95,11 @@
   "2026-12-18": {
    "costal": "#semanasanta #cofrade #cofradias #costaleros #costalero",
    "igualas": "#semanasanta #cofrade #costaleros #igualá #ensayocostaleros"
+  },
+  "2026-12-25": {
+   "costal": "#semanasanta #cofrade #cofradias #costaleros #costalero",
+   "igualas": "#semanasanta #cofrade #costaleros #igualá #ensayocostaleros",
+   "nota": "mismos que la semana del 18 dic; no se revisaron cifras"
   }
  }
 }
