@@ -813,13 +813,19 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "@keyframes vlnPasa{from{transform:translateX(0)}to{transform:translateX(-50%)}}" +
     "@media (max-width:767px){#vln-cinta{height:34px;font-size:" + (BF_ACTIVO ? "16px" : "15px") + ";line-height:34px}#vln-cinta a{height:34px}body{padding-top:34px!important}}" +
     // (23/12/2026) Manuel quiere que la cinta pase SIEMPRE, también en equipos con las animaciones del sistema apagadas: no se para con prefers-reduced-motion
-    // Burbuja de los Reyes Magos: sale de la cinta por arriba a la derecha y queda POR ENCIMA de la cabecera, sin empujar nada hacia abajo (da igual si tapa algo del menú)
-    "#vln-reyes-cinta{position:absolute;top:4px;right:14px;width:118px;height:118px;box-sizing:border-box;border-radius:50%;z-index:10001;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#8a3a22,#6b2c1a 70%);border:3px solid #d4a574;box-shadow:0 6px 16px rgba(0,0,0,.45)}" +
-    "#vln-reyes-cinta svg{width:86%;height:auto;display:block}" +
-    "@media (max-width:767px){#vln-reyes-cinta{top:3px;right:6px;width:84px;height:84px;border-width:2px}}" +
+    // Reyes Magos (25/12/2026): Manuel no quiere la burbuja arriba (quedaba mal y tapaba el menú). Ahora es un botón abajo a la IZQUIERDA,
+    // a juego con el de WhatsApp de la derecha, que lleva a la Tarjeta Regalo. No tapa ni empuja nada de la cabecera.
+    "#vln-reyes-cinta{position:fixed;left:16px;bottom:18px;z-index:2147482990;display:flex;align-items:center;gap:10px;box-sizing:border-box;height:54px;padding:5px 18px 5px 6px;border-radius:999px;text-decoration:none!important;background:linear-gradient(135deg,#7a2f1c,#4a1c10);border:2px solid #d4a574;box-shadow:0 6px 18px rgba(0,0,0,.32);transition:transform .15s ease}" +
+    "#vln-reyes-cinta:hover{transform:scale(1.04)}#vln-reyes-cinta:focus-visible{outline:3px solid #f6c27a;outline-offset:2px}" +
+    "#vln-reyes-cinta .vr-dib{flex:none;display:flex;align-items:center;justify-content:center;width:90px;height:40px;border-radius:999px;background:#2b0f08}" +
+    "#vln-reyes-cinta svg{width:76px;height:auto;display:block}" +
+    "#vln-reyes-cinta .vr-txt{display:flex;flex-direction:column;line-height:1.12;white-space:nowrap}" +
+    "#vln-reyes-cinta .vr-1{font:700 11px Arial,sans-serif;letter-spacing:1.4px;color:#f6c27a;text-transform:uppercase}" +
+    "#vln-reyes-cinta .vr-2{font:700 17px Georgia,'Times New Roman',serif;color:#faf3e7}" +
+    "@media (max-width:600px){#vln-reyes-cinta{left:12px;bottom:14px;height:54px;gap:8px;padding:5px 14px 5px 6px}#vln-reyes-cinta .vr-dib{width:70px;height:38px}#vln-reyes-cinta svg{width:60px}#vln-reyes-cinta .vr-2{font-size:14px}}" +
     "@media print{#vln-reyes-cinta{display:none!important}}" +
     "@media print{#vln-cinta{display:none!important}body{padding-top:0!important}}";
-  // Dibujo de los tres Reyes Magos con la estrella, fijo arriba a la derecha de la cinta (el texto pasa por debajo). Se quita solo el 7 de enero de 2027.
+  // Botón de los Reyes Magos (dibujo de los tres Reyes con la estrella + «Regalo de Reyes · Tarjeta Regalo»), abajo a la izquierda. Se quita solo el 7 de enero de 2027.
   var REYES_CINTA = new Date() < new Date("2027-01-07T00:00:00+01:00");
   function rey(x, tunica, capa, piel, barba) {
     return '<g transform="translate(' + x + ' 0)">' +
@@ -839,13 +845,45 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     rey(48, "#f4ecd8", "#1f6fb5", "#e0ac7e", "#8a5a2b") +
     rey(74, "#f6c27a", "#2e8b57", "#7a4a2a", "") +
     '</svg>';
+  var URL_REGALO = "https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-VamoLosNota-p792895171";
+  // Lo deja en la esquina de abajo a la izquierda de lo que se ve y, si está el aviso de cookies, encima de él (igual que el botón de WhatsApp)
+  function colocarReyes() {
+    var r = document.getElementById("vln-reyes-cinta"); if (!r) return;
+    var vv = window.visualViewport;
+    var vLeft = vv ? vv.offsetLeft : 0, vTop = vv ? vv.offsetTop : 0;
+    var vW = vv ? vv.width : document.documentElement.clientWidth, vH = vv ? vv.height : window.innerHeight;
+    var margen = vW <= 600 ? 12 : 16;
+    var limite = vTop + vH;
+    var c = document.querySelector(".consent-banner-root");
+    if (c) {
+      var cs = getComputedStyle(c), b = c.getBoundingClientRect();
+      if (cs.display !== "none" && cs.visibility !== "hidden" && b.height > 0 && b.top < limite) limite = b.top;
+    }
+    r.style.bottom = "auto";
+    r.style.left = Math.round(vLeft + margen) + "px";
+    r.style.top = Math.round(limite - r.offsetHeight - margen) + "px";
+  }
+  var reyesEscucha = false;
   function ponerReyes(c) {
     var r = document.getElementById("vln-reyes-cinta");
     if (!REYES_CINTA) { if (r) r.parentNode.removeChild(r); return; }
-    if (r && r.parentNode === document.body) return;
+    if (r && r.parentNode === document.body && r.tagName === "A") { colocarReyes(); return; }
     if (r) r.parentNode.removeChild(r);
-    r = document.createElement("div"); r.id = "vln-reyes-cinta"; r.innerHTML = SVG_REYES;
+    r = document.createElement("a"); r.id = "vln-reyes-cinta"; r.href = URL_REGALO;
+    r.setAttribute("aria-label", "Regalo de Reyes: Tarjeta Regalo VamoLosNota");
+    r.innerHTML = '<span class="vr-dib">' + SVG_REYES + '</span><span class="vr-txt"><span class="vr-1">Regalo de Reyes</span><span class="vr-2">Tarjeta Regalo ›</span></span>';
     document.body.appendChild(r);
+    colocarReyes();
+    if (!reyesEscucha) {
+      reyesEscucha = true;
+      var n = 0, iv = setInterval(function () { colocarReyes(); if (++n > 300) clearInterval(iv); }, 1000);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", colocarReyes);
+        window.visualViewport.addEventListener("scroll", colocarReyes);
+      }
+      window.addEventListener("resize", colocarReyes);
+      window.addEventListener("scroll", colocarReyes, { passive: true });
+    }
   }
   function poner() {
     if (!document.body) return;
