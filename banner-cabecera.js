@@ -776,6 +776,9 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     var ref = h;
     while (ref.nextElementSibling && /^vln-cab2?$/.test(ref.nextElementSibling.id)) ref = ref.nextElementSibling;
     if (a.previousElementSibling !== ref) ref.parentNode.insertBefore(a, ref.nextSibling);
+    // El logo de VamoLosNota sobresale un poco por debajo de la cabecera: que no lo corte el contenido de la página (se ve en el móvil, en la tienda)
+    var lg = h.querySelector(".logo-image-container"), caja = lg && lg.closest(".module-container-root");
+    if (caja && caja.style.zIndex !== "2") caja.style.zIndex = "2";
   }
   function iniciar() {
     if (!document.getElementById("vln-ang-css")) {
