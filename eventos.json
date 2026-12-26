@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-25",
- "total": 1052,
+ "actualizado": "2026-12-26",
+ "total": 1056,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -770,6 +770,23 @@
    "verificado_por": "manuel",
    "nota": "Calzado blanco de salida.",
    "añadido": "2026-11-14"
+  },
+  {
+   "provincia": "almeria",
+   "localidad": "Huércal-Overa",
+   "hermandad": "Paso Morado (Huércal-Overa)",
+   "paso": "María Stma. de la Esperanza",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-01-08",
+   "hora": "21:00",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de María Stma. de la Esperanza",
+   "lugar": "Casa Hermandad",
+   "añadido": "2026-12-26"
   },
   {
    "fecha": "2027-01-08",
@@ -7392,6 +7409,23 @@
    "añadido": "2026-11-02"
   },
   {
+   "provincia": "almeria",
+   "localidad": "Huércal-Overa",
+   "hermandad": "Paso Morado (Huércal-Overa)",
+   "paso": "María Stma. de la Esperanza",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-02-05",
+   "hora": "21:00",
+   "tipo": "ensayo",
+   "titulo": "Primer ensayo de la cuadrilla de María Stma. de la Esperanza",
+   "lugar": null,
+   "añadido": "2026-12-26"
+  },
+  {
    "fecha": "2027-02-05",
    "hora": "21:00",
    "provincia": "ciudadreal",
@@ -10577,6 +10611,23 @@
    "añadido": "2026-11-21"
   },
   {
+   "provincia": "almeria",
+   "localidad": "Huércal-Overa",
+   "hermandad": "Paso Morado (Huércal-Overa)",
+   "paso": "María Stma. de la Esperanza",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-02-19",
+   "hora": "21:00",
+   "tipo": "ensayo",
+   "titulo": "Segundo ensayo de la cuadrilla de María Stma. de la Esperanza",
+   "lugar": null,
+   "añadido": "2026-12-26"
+  },
+  {
    "fecha": "2027-02-19",
    "hora": "21:00",
    "provincia": "cordoba",
@@ -13627,6 +13678,23 @@
    "tipo": "ensayo",
    "titulo": "Ensayo de costaleros (Sentencia y Macarena)",
    "añadido": "2026-11-21"
+  },
+  {
+   "provincia": "almeria",
+   "localidad": "Huércal-Overa",
+   "hermandad": "Paso Morado (Huércal-Overa)",
+   "paso": "María Stma. de la Esperanza",
+   "capataz": null,
+   "fuente": null,
+   "fuente_nombre": null,
+   "verificado_por": "manuel",
+   "nota": null,
+   "fecha": "2027-03-05",
+   "hora": "21:00",
+   "tipo": "ensayo",
+   "titulo": "Tercer ensayo de la cuadrilla de María Stma. de la Esperanza",
+   "lugar": null,
+   "añadido": "2026-12-26"
   },
   {
    "fecha": "2027-03-05",
