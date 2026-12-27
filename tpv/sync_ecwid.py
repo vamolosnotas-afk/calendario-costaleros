@@ -102,7 +102,7 @@ def prod_de(nombre):
         if "nino" in n or "bebe" in n: return "fajaNino"
         if "elast" in n: return "fajaElastica"
         return "fajaTela"
-    if "morcilla" in n and "costal" not in n: return "morcilla"
+    if "morcilla" in n and not re.match(r"(costal|pack)\b", n): return "morcilla"   # «Morcilla para costaleros» es la morcilla suelta
     if "tirant" in n: return "tirantas"
     if "bolsa" in n or "bolsita" in n: return "bolsita"
     if "costal" in n:
@@ -130,13 +130,24 @@ def linea_de(it):
     opts = it.get("selectedOptions") or []
     l = {"prod": prod_de(it.get("name")), "nombre": it.get("name") or "Artículo", "cant": it.get("quantity") or 1,
          "precio": round(float(it.get("price") or 0), 2)}
+    es_costal = CATALOGO.get(l["prod"], {}).get("cat") == "costal"
     det, med, med_otra = [], "", ""
     for o in opts:
         nom, val = o.get("name") or "", str(o.get("value") or "").strip()
         nn = norm(nom)
         if not val: continue
         det.append(f"{nom}: {val}")
-        if "saco" in nn: l["saco"] = saco_de(val); l["sacoTxt"] = val
+        if "saco" in nn:
+            l["sacoTxt"] = val
+            if es_costal: l["saco"] = saco_de(val)   # solo un costal gasta saco (la tarjeta regalo y la bolsita no)
+        elif l["prod"].startswith("faja") and "tipo" in nn:   # faja suelta: Niño, Adulto (de tela) o Elástica
+            nv = norm(val)
+            l["prod"] = "fajaNino" if ("nino" in nv or "bebe" in nv) else "fajaElastica" if "elast" in nv else "fajaTela"
+        elif l["prod"] == "morcilla" and ("tamano" in nn or "medida" in nn or "largo" in nn): l["morcillaMed"] = val
+        elif es_costal and "complemento" in nn:   # costal de niños: morcilla, faja y saco especial van juntos en «Complementos»
+            nv = norm(val)
+            if "morcilla" in nv: l["morcilla"] = True
+            if "especial" in nv: l["saco"] = "sacoEspecial"; l["sacoTxt"] = "Especial VamoLosNota"
         # La talla (S, M, L, XL) es SIEMPRE de la faja elástica y el tamaño de la morcilla es de la morcilla:
         # ninguno de los dos es la medida del costal (pack costalero: "Medidas de la Morcilla", "Talla Faja Elastica").
         elif "morcilla" in nn and ("medida" in nn or "tamano" in nn or "largo" in nn): l["morcillaMed"] = val
@@ -145,11 +156,14 @@ def linea_de(it):
             mt = re.search(r"talla\s+([a-z0-9]+)", norm(val))
             if mt: l["fajaTalla"] = mt.group(1).upper()
         elif "medidas diferentes" in nn or "otra" in nn and "medida" in nn: med_otra = val
-        elif "medida" in nn or "talla" in nn: med = val
+        elif "medida" in nn or "talla" in nn or (es_costal and "tamano" in nn): med = val
         elif "tela" in nn or "color" in nn and "liso" in nn: l["tela"] = val
-        elif "morcilla" in nn: l["morcilla"] = not any(x in norm(val) for x in ("sin", "no "))
+        elif "morcilla" in nn: l["morcilla"] = not re.match(r"(no|sin)\b", norm(val))
         elif "bordad" in nn or "nombre" in nn or "escudo" in nn: l["bordado"] = val
-    if med_otra or med: l["medidas"] = med_otra or med
+    # «Medidas diferentes» solo manda si trae números (un cliente que escribe «No») o si no se eligió ninguna de la lista
+    if med_otra and (re.search(r"\d", med_otra) or not med): l["medidas"] = med_otra
+    elif med: l["medidas"] = med
+    if es_costal and not l.get("saco"): l["saco"] = CATALOGO[l["prod"]]["saco"]   # costal sin desplegable de saco: el de su producto
     if it.get("sku"): det.insert(0, "REF " + str(it["sku"]))
     l["detalle"] = " · ".join(det)
     return l
