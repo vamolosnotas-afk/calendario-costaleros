@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-27",
- "total": 1101,
+ "actualizado": "2026-12-28",
+ "total": 1107,
  "eventos": [
   {
    "fecha": "2026-12-09",
@@ -1548,6 +1548,23 @@
    "fuente_nombre": "Web oficial de la Hdad. del Desconsuelo (Jerez de la Frontera)",
    "nota": "Calzado negro de salida",
    "añadido": "2026-12-10"
+  },
+  {
+   "fecha": "2027-01-09",
+   "hora": "21:00",
+   "provincia": "jerez",
+   "localidad": "Jerez de la Frontera",
+   "hermandad": "El Transporte",
+   "paso": "Palio (Madre de Dios de la Misericordia)",
+   "tipo": "igualá",
+   "titulo": "Convocatoria de costaleros del palio de Madre de Dios de la Misericordia",
+   "lugar": "Basílica de la Merced",
+   "capataz": null,
+   "fuente": "https://hermandaddeltransporte.com/2026/12/26/convoc-costaleros-palio27/",
+   "fuente_nombre": "Web oficial de la Hermandad del Transporte",
+   "verificado_por": null,
+   "nota": "Calzado blanco de salida y molía",
+   "añadido": "2026-12-28"
   },
   {
    "provincia": "cordoba",
@@ -5006,6 +5023,23 @@
   {
    "fecha": "2027-01-23",
    "hora": "17:00",
+   "provincia": "jerez",
+   "localidad": "Jerez de la Frontera",
+   "hermandad": "El Cristo (Expiración)",
+   "paso": "Palio (María Stma. del Valle Coronada)",
+   "tipo": "igualá",
+   "titulo": "Igualá de la cuadrilla de María Stma. del Valle Coronada",
+   "lugar": "Casa de Hermandad",
+   "capataz": null,
+   "fuente": "https://elcristo.es/archivos/iguala-cuadrilla-maria-stma-del-valle-coronada/",
+   "fuente_nombre": "Web oficial de la Hermandad del Cristo de la Expiración",
+   "verificado_por": null,
+   "nota": "Calzado negro de salida; abierta a aspirantes",
+   "añadido": "2026-12-28"
+  },
+  {
+   "fecha": "2027-01-23",
+   "hora": "17:00",
    "provincia": "sevilla",
    "localidad": "Carmona",
    "hermandad": "Humildad y Paciencia",
@@ -7084,6 +7118,23 @@
    "verificado_por": null,
    "nota": "Calzado de procesión",
    "añadido": "2026-12-27"
+  },
+  {
+   "fecha": "2027-01-31",
+   "hora": "10:00",
+   "provincia": "jaen",
+   "localidad": "Úbeda",
+   "hermandad": "Costaleros (Cristo de la Pasión)",
+   "paso": "Stmo. Cristo de la Pasión",
+   "tipo": "igualá",
+   "titulo": "Igualá y primer ensayo del Cristo de la Pasión",
+   "lugar": "Plaza de San Pedro",
+   "capataz": null,
+   "fuente": "http://hermandadcostalerosubeda.blogspot.com/2026/12/iguala-2027.html",
+   "fuente_nombre": "Blog oficial de la Hermandad de Costaleros del Cristo de la Pasión (Úbeda)",
+   "verificado_por": null,
+   "nota": "Igualá y primer ensayo",
+   "añadido": "2026-12-28"
   },
   {
    "fecha": "2027-01-31",
@@ -12212,6 +12263,23 @@
    "añadido": "2026-11-21"
   },
   {
+   "fecha": "2027-02-21",
+   "hora": "10:00",
+   "provincia": "jaen",
+   "localidad": "Úbeda",
+   "hermandad": "Costaleros (Cristo de la Pasión)",
+   "paso": "Stmo. Cristo de la Pasión",
+   "tipo": "ensayo",
+   "titulo": "Segundo ensayo del Cristo de la Pasión",
+   "lugar": "Plaza de San Pedro",
+   "capataz": null,
+   "fuente": "http://hermandadcostalerosubeda.blogspot.com/2026/12/iguala-2027.html",
+   "fuente_nombre": "Blog oficial de la Hermandad de Costaleros del Cristo de la Pasión (Úbeda)",
+   "verificado_por": null,
+   "nota": null,
+   "añadido": "2026-12-28"
+  },
+  {
    "provincia": "sevilla",
    "localidad": "Sevilla",
    "hermandad": "Señor de la Luz Despojado (Campos de Soria)",
@@ -15479,6 +15547,23 @@
   {
    "fecha": "2027-03-07",
    "hora": "10:00",
+   "provincia": "jaen",
+   "localidad": "Úbeda",
+   "hermandad": "Costaleros (Cristo de la Pasión)",
+   "paso": "Stmo. Cristo de la Pasión",
+   "tipo": "ensayo",
+   "titulo": "Tercer ensayo del Cristo de la Pasión",
+   "lugar": "Plaza de San Pedro",
+   "capataz": null,
+   "fuente": "http://hermandadcostalerosubeda.blogspot.com/2026/12/iguala-2027.html",
+   "fuente_nombre": "Blog oficial de la Hermandad de Costaleros del Cristo de la Pasión (Úbeda)",
+   "verificado_por": null,
+   "nota": null,
+   "añadido": "2026-12-28"
+  },
+  {
+   "fecha": "2027-03-07",
+   "hora": "10:00",
    "provincia": "madrid",
    "localidad": "Parla",
    "hermandad": "Nazareno y Macarena (Parla)",
@@ -17223,6 +17308,23 @@
    "verificado_por": "manuel",
    "nota": null,
    "añadido": "2026-12-15"
+  },
+  {
+   "fecha": "2027-03-14",
+   "hora": "17:00",
+   "provincia": "jaen",
+   "localidad": "Úbeda",
+   "hermandad": "Costaleros (Cristo de la Pasión)",
+   "paso": "Stmo. Cristo de la Pasión",
+   "tipo": "mudá",
+   "titulo": "Mudá del paso del Cristo de la Pasión",
+   "lugar": "Plaza de San Pedro",
+   "capataz": null,
+   "fuente": "http://hermandadcostalerosubeda.blogspot.com/2026/12/iguala-2027.html",
+   "fuente_nombre": "Blog oficial de la Hermandad de Costaleros del Cristo de la Pasión (Úbeda)",
+   "verificado_por": null,
+   "nota": null,
+   "añadido": "2026-12-28"
   },
   {
    "provincia": "almeria",
