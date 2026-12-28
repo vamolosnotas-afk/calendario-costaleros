@@ -400,9 +400,14 @@ def cmd_build(exist_path, stock_path=None):
         historico = bool(cur.get("historico"))
         comp_total = comp_de(lineas, telas)
         if not historico and not del_tpv:
-            f["comp"] = comp_total
-            deseado = {} if pago == "Cancelado" else solo_material(comp_total, stock_ids | MATERIAL)
             antes = cur.get("stockComp") or {}
+            # Lo que apunta el TPV por su cuenta y la tienda no sabe (la bolsa pintada al enviar o entregar y los regalos:
+            # pulserita, llaverito, costalerito) se respeta: si no, cada cambio de la tienda lo devolvía al stock.
+            regalo = cur.get("regPul") or cur.get("regLla") or cur.get("regCos")
+            del_taller = {k: v for k, v in antes.items() if (k == "bolsaPintada" and cur.get("bolsaP")) or (k.startswith("mat_") and regalo)}
+            for k, v in del_taller.items(): comp_total.setdefault(k, v)
+            f["comp"] = comp_total
+            deseado = {} if pago == "Cancelado" else {**solo_material(comp_total, stock_ids | MATERIAL), **del_taller}
             for k in set(deseado) | set(antes):
                 dlt = float(deseado.get(k, 0)) - float(antes.get(k, 0))
                 if dlt: delta[k] = delta.get(k, 0) - dlt   # los pedidos restan material
