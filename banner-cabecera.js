@@ -536,11 +536,23 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
         tras.parentNode.insertBefore(d, tras.nextSibling);
       }
     }
+    // En la cesta el aviso va ENCIMA de la cesta, no dentro: dentro, en ordenador, se metía como una columna más
+    // y dejaba el pedido estrecho (arreglo del 28/12/2026).
     var cesta = document.querySelector(".ec-cart");
-    if (cesta && !cesta.querySelector(".vln-reyes")) {
-      var c = document.createElement("div");
-      c.className = "vln-reyes"; c.innerHTML = TXT_REYES; c.style.cssText = CSS_REYES + ";max-width:none";
-      cesta.insertBefore(c, cesta.firstChild);
+    var viejos = document.querySelectorAll(".vln-reyes-cesta");
+    for (var v = 0; v < viejos.length; v++) {
+      if (!cesta || viejos[v].nextElementSibling !== cesta) viejos[v].parentNode.removeChild(viejos[v]);
+    }
+    if (cesta) {
+      var dentro = cesta.querySelector(".vln-reyes");
+      if (dentro) dentro.parentNode.removeChild(dentro);
+      var antes = cesta.previousElementSibling;
+      if (!(antes && /\bvln-reyes-cesta\b/.test(antes.className || ""))) {
+        var c = document.createElement("div");
+        c.className = "vln-reyes vln-reyes-cesta"; c.innerHTML = TXT_REYES;
+        c.style.cssText = CSS_REYES + ";max-width:none;box-sizing:border-box;width:100%;flex:0 0 100%";
+        cesta.parentNode.insertBefore(c, cesta);
+      }
     }
   }
   // En las fichas: si la tienda no tiene reseñas propias, se oculta el bloque "Aún no hay reseñas"
