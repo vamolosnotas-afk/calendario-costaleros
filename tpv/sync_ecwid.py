@@ -271,24 +271,11 @@ def cmd_push(pend_path):
     res = []
     for d in pend:
         p = d.get("data") or {}
-        if p.get("ecwidCrear") and not p.get("ecwidId"):
-            # IONOS no deja crear pedidos por la API (403 aunque la clave tenga create_orders).
-            # Estos pedidos los crea el agente del navegador (tarea "Crear en IONOS los pedidos del TPV").
-            if os.environ.get("CREAR_POR_API") != "1":
-                res.append({"id": d["id"], "ok": True, "sinCambios": True, "esperaNavegador": True}); continue
-            try:
-                body = pedido_para_tienda(p)
-                if not body["items"]: raise RuntimeError("el pedido no tiene productos")
-                r = api("POST", "/orders", body=body)
-                nid = str(r.get("orderid") or r.get("id") or "")
-                o = api("GET", f"/orders/{urllib.parse.quote(nid)}")
-                nid = str(o.get("id") or nid)
-                res.append({"id": d["id"], "ecwidId": nid, "ok": True, "creado": True, "sinCorreo": not p.get("email"),
-                            "enviado": {"creado": nid}, "order": o, "doc": d})
-            except Exception as e:
-                res.append({"id": d["id"], "ecwidId": p.get("num"), "ok": False, "error": "crear en la tienda: " + str(e)})
-            continue
-        eid = p.get("ecwidId") or p.get("num")
+        if not p.get("ecwidId"):
+            # DECISIÓN DE MANUEL (28/12/2026): ya NO se pasan pedidos del TPV a la tienda. Solo al revés.
+            # Un pedido grabado en el TPV (sin número de tienda) nunca se crea ni se empuja a IONOS.
+            res.append({"id": d["id"], "ok": True, "sinCambios": True, "soloTPV": True}); continue
+        eid = p.get("ecwidId")
         cambios = dict(p.get("ecwidCambios") or {})
         if not eid or not cambios:
             res.append({"id": d["id"], "ok": True, "sinCambios": True}); continue
@@ -413,7 +400,18 @@ def cmd_build(exist_path, stock_path=None):
                 if dlt: delta[k] = delta.get(k, 0) - dlt   # los pedidos restan material
             f["stockComp"] = deseado
         if ex:
-            items.append(({"op": "merge", "path": f"pedidos/{ex['id']}", "ifVersion": ex["version"], "data": f}, delta))
+            # DECISIÓN DE MANUEL (28/12/2026): lo que entra por IONOS se crea en el TPV UNA vez. Después, nada que
+            # venga de la tienda cambia en el TPV la situación, el pago ni los componentes (líneas, total, material,
+            # stock) de ese pedido, ni sus datos de cliente. Solo se apunta cómo está en la tienda (campos ecwid*)
+            # y la parte de envíos: el número de seguimiento.
+            g = {"ecwidId": eid, "ecwidFul": ful, "ecwidPay": pay, "ecwidTrack": track, "ecwidUpd": o.get("updateDate", ""),
+                 "ecwidSit": situ, "ecwidPago": pago, "ecwidPend": False, "ecwidCambios": {}, "act": ahora}
+            if track:
+                g["seguimiento"] = track
+                g["empresaEnvio"] = cur.get("empresaEnvio") or "Correos"
+            if f.get("entrega"): g["entrega"] = f["entrega"]
+            if f.get("incidencia"): g["incidencia"] = f["incidencia"]
+            items.append(({"op": "merge", "path": f"pedidos/{ex['id']}", "ifVersion": ex["version"], "data": g}, {}))
             actualizados += 1
         else:
             f.update({"fecha": fecha, "creado": creado, "canal": "Web", "origen": "Tienda IONOS · " + eid,
