@@ -164,6 +164,9 @@ def linea_de(it):
     if med_otra and (re.search(r"\d", med_otra) or not med): l["medidas"] = med_otra
     elif med: l["medidas"] = med
     if es_costal and not l.get("saco"): l["saco"] = CATALOGO[l["prod"]]["saco"]   # costal sin desplegable de saco: el de su producto
+    # El Pack lleva costal, morcilla, bolsita a juego, faja de tela y faja elástica con su talla (Manuel, 28/12/2026).
+    # Morcilla y faja de tela ya van en el catálogo; lo demás se apunta en la línea, igual que lo hace el TPV.
+    if l["prod"] == "pack": l["compL"] = {"bolsita": 1, "fajaElastica": 1}
     if it.get("sku"): det.insert(0, "REF " + str(it["sku"]))
     l["detalle"] = " · ".join(det)
     return l
@@ -182,6 +185,7 @@ def comp_de(lineas, telas):
             t = telas.get(norm(l["tela"]))
             if t: add(t["id"], float(t.get("consumo") or 1) * q)
         if l.get("morcilla"): add("morcilla", q)
+        for k, n in (l.get("compL") or {}).items(): add(k, n * q)
     return {k: (int(v) if float(v).is_integer() else v) for k, v in c.items()}
 
 MATERIAL = {"sacoTrama", "sacoEspecial", "sacaHolandesa", "sacaAlemana", "sacaHarina", "sacaSarga", "sacaCiguena",
