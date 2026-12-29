@@ -13,7 +13,7 @@
    OTROS:
      node enviar_correos.js --ver COLA.json     -> no envía: deja los HTML en /tmp/vln_correos/ para mirarlos
      EMAILJS_PUBLIC=… EMAILJS_PRIVATE=… node enviar_correos.js COLA.json   -> envía una cola a mano (pruebas)
-       COLA.json = [{id, tipo: recibido|proceso|recoger|registrado|enviado|entregado, pedido:{…}, para?: "otro destinatario"}]
+       COLA.json = [{id, tipo: recibido|proceso|recoger|registrado|enviado|entregado|tarjeta, pedido:{…}, para?: "otro destinatario"}]
 
    REGLAS
    - Nunca se manda dos veces el mismo tipo de correo a un pedido (queda apuntado en pedido.correos[tipo]).
@@ -22,10 +22,15 @@
      desde aquí: sus avisos los sigue mandando la tienda, y así el cliente no recibe dos correos.
    - "registrado" (etiqueta hecha, Correos aún no tiene el paquete) y "enviado" llevan siempre el nº de seguimiento:
      sin nº no se mandan; el TPV los vuelve a pedir cuando Manuel lo pone (29/12/2026).
+   - TARJETA REGALO por email (Manuel, 29/12/2026): si el TPV marca el pedido con tarjDig y tarjRefs, está pagado y ya no está en «Nuevo»,
+     sale el correo «tarjeta» con el pedido, la tarjeta y su PDF adjunto. Sustituye al de «en proceso» (nunca los dos).
+     El adjunto necesita una plantilla de EmailJS con «Variable Attachment» (parámetro tarjeta_pdf, nombre {{tarjeta_nombre}}) y un plan que
+     admita adjuntos; su id va en config/correosCliente.plantillaTarjeta. Sin ella, la tarjeta va dibujada en el propio correo, sin PDF.
    - Si un envío falla se reintenta en la siguiente vuelta, hasta 5 veces; después queda el aviso en rojo en el TPV. */
 const fs = require('fs');
 const path = require('path');
 const P = require('./plantillas.js');
+const { tarjetaPDF } = require('./tarjeta.js');
 const SERVICE = process.env.EMAILJS_SERVICE || 'service_rrebhg8';
 const TEMPLATE = process.env.EMAILJS_TEMPLATE || 'template_o8vsa15';
 const DIR = '/tmp/vln_correos';
@@ -35,9 +40,10 @@ const MAX_INTENTOS = 5;
 const emailOk = s => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(s || '').trim());
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
-async function enviar(para, c, pub, priv) {
-  const body = { service_id: SERVICE, template_id: TEMPLATE, user_id: pub,
+async function enviar(para, c, pub, priv, adj) {
+  const body = { service_id: SERVICE, template_id: adj ? adj.plantilla : TEMPLATE, user_id: pub,
     template_params: { para: para, asunto: c.asunto, html: c.html } };
+  if (adj) { body.template_params.tarjeta_pdf = adj.pdf; body.template_params.tarjeta_nombre = adj.nombre; }
   if (priv) body.accessToken = priv;
   const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -45,6 +51,16 @@ async function enviar(para, c, pub, priv) {
   if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + t.slice(0, 200));
   return t;
 }
+
+// El PDF de la tarjeta (una hoja por tarjeta), listo para adjuntar; null si no hay plantilla con adjunto
+function adjunto(p, cfg) {
+  if (!cfg.plantillaTarjeta) return null;
+  const pdf = tarjetaPDF(new Uint8Array(fs.readFileSync(path.join(__dirname, 'tarjeta-fondo.jpg'))), p.tarjRefs);
+  return { plantilla: cfg.plantillaTarjeta, nombre: 'Tarjeta regalo VamoLosNota ' + p.tarjRefs[0].ref + '.pdf',
+    pdf: 'data:application/pdf;base64,' + Buffer.from(pdf).toString('base64') };
+}
+const tocaTarjeta = p => !!(p.tarjDig && Array.isArray(p.tarjRefs) && p.tarjRefs.length && p.tarjRefs.every(t => t && t.ref) &&
+  p.pago === 'Pagado' && (p.situacion || 'Nuevo') !== 'Nuevo' && !(p.correos || {}).tarjeta);
 
 function leerJsonl(f) {
   const txt = fs.readFileSync(f, 'utf8').trim();
@@ -66,6 +82,10 @@ function tocan(p, cfg) {
   if (t && !log[t] && !sinNumero) {
     // pedido grabado ya "En proceso": con el de "recibido" basta, no se mandan dos seguidos
     if (t === 'proceso' && tipos.includes('recibido')) omitir.push(t); else tipos.push(t);
+  }
+  if (tocaTarjeta(p)) {   // el de la tarjeta ya cuenta que está en proceso y lleva el pedido
+    const i = tipos.indexOf('proceso'); if (i >= 0) { tipos.splice(i, 1); omitir.push('proceso'); }
+    tipos.push('tarjeta');
   }
   return { tipos, omitir };
 }
@@ -91,8 +111,8 @@ async function procesar(pendFile, cfgFile) {
       let fallo = '';
       for (const t of tipos) {
         try {
-          const c = P.correo(t, p);
-          await enviar(String(p.email).trim(), c, pub, priv);
+          const c = P.correo(t, t === 'tarjeta' ? Object.assign({}, p, { _conPDF: !!cfg.plantillaTarjeta }) : p);
+          await enviar(String(p.email).trim(), c, pub, priv, t === 'tarjeta' ? adjunto(p, cfg) : null);
           log[t] = { ok: true, t: new Date().toISOString(), para: String(p.email).trim() };
           ok++; await espera(1200);
         } catch (e) { fallo = String(e.message || e).slice(0, 200); mal++; break; }
@@ -135,7 +155,7 @@ async function cola(args) {
   }
 }
 
-module.exports = { tocan };
+module.exports = { tocan, adjunto };
 if (require.main === module) (async () => {
   const a = process.argv.slice(2);
   if (a[0] === 'procesar') await procesar(a[1], a[2]); else await cola(a);

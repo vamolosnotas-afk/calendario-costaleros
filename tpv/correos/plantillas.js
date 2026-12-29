@@ -1,7 +1,7 @@
 // Plantillas de correo al cliente del TPV VamoLosNota.
 // Calcadas de las notificaciones de la tienda IONOS (textos, orden y aspecto).
 // correo(tipo, pedido) -> { asunto, html, texto }
-// tipos: recibido | proceso | recoger | registrado | enviado | entregado
+// tipos: recibido | proceso | recoger | registrado | enviado | entregado | tarjeta
 (function (root) {
   var TIENDA = {
     nombre: 'Costales VamoLosNota',
@@ -14,6 +14,7 @@
       Gaspar: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-gaspar.png',
       Baltasar: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-baltasar.png'
     },
+    sello: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/sello-dorado.png',
     web: 'https://vamolosnota.es/tienda-costales/',
     recogida: {
       lugar: 'VamoLosNota, Sevilla',
@@ -113,6 +114,10 @@
       '<div style="font:bold 15px/21px ' + F + ';color:#8A1C2B;padding-bottom:3px">¡Hola! Soy el rey ' + rey + '</div>' + txt + '</td></tr></table></td></tr></table></td></tr>';
   }
 
+  // Pedido que solo lleva tarjetas regalo por email: no hay envío
+  function soloDigital(p) {
+    return !!p.tarjDig && (p.lineas || []).every(function (l) { return l.prod === 'tarjeta' || /tarjeta\s*regalo/i.test(l.nombre || ''); });
+  }
   function articulos(p, titulo) {
     var ls = (p.lineas || []).filter(function (l) { return l.prod !== 'envio'; });
     var envio = (p.lineas || []).filter(function (l) { return l.prod === 'envio'; })[0];
@@ -132,7 +137,7 @@
     var costeEnvio = envio ? (Number(envio.precio) || 0) * (Number(envio.cant) || 1) : 0;
     var total = p.total != null ? Number(p.total) : sub + costeEnvio;
     var tot = fila('Artículos', eur(sub)) +
-      fila('Envío', esRecogida(p) ? 'Recogida en taller' : (costeEnvio ? eur(costeEnvio) : 'Gratis'));
+      fila('Envío', soloDigital(p) ? 'Por email' : esRecogida(p) ? 'Recogida en taller' : (costeEnvio ? eur(costeEnvio) : 'Gratis'));
     var dif = Math.round((total - sub - costeEnvio) * 100) / 100;
     if (dif < 0) tot += fila('Descuento', '−' + eur(-dif));
     if (dif > 0) tot += fila('Recargo', eur(dif));
@@ -193,6 +198,18 @@
           '</td></tr></table></td></tr>' : '');
   }
 
+  // La tarjeta regalo dibujada en el correo, con su referencia (el PDF para imprimir va adjunto)
+  function cajaTarjeta(t) {
+    var G = "Georgia, 'Times New Roman', serif";
+    return '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#1c1918" style="background:#1c1918;border-radius:12px"><tr>' +
+      '<td width="112" valign="middle" align="center" style="width:112px;padding:20px 0 20px 14px"><img src="' + TIENDA.sello + '" alt="VamoLosNota" width="96" height="98" style="display:block;width:96px;height:98px;border:0"></td>' +
+      '<td valign="middle" style="padding:20px 20px 20px 16px"><div style="font:italic 14px/18px ' + G + ';color:#e9dcc0">Tarjeta regalo. Vale por:</div>' +
+      '<div style="font:bold 21px/27px ' + G + ';color:#f4ead2;padding-top:2px">Costal y morcilla</div>' +
+      '<div style="font:bold 11px/14px ' + F + ';color:#d6b25e;letter-spacing:1.5px;padding-top:12px">REFERENCIA</div>' +
+      '<div style="font:bold 24px/30px ' + F + ';color:#eecd78;white-space:nowrap">' + esc(t.ref) + '</div>' +
+      (t.saco ? '<div style="font:13px/18px ' + F + ';color:#e9dcc0;padding-top:4px">Saco: ' + esc(t.saco) + '</div>' : '') + '</td></tr></table></td></tr>';
+  }
+
   function correo(tipo, p) {
     var n = String(p.num || '').replace(/^#/, '');
     var hola = parrafo('Estimado/a ' + esc(p.cliente) + ',');
@@ -251,6 +268,21 @@
       cierre = '¡Gracias por comprar con nosotros!';
       cuerpo = parrafo('¡Hola ' + esc(p.cliente) + '!') + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
         cajaEstado('Nuevo estado', 'Entregado') + articulos(p, 'Su pedido');
+    } else if (tipo === 'tarjeta') {
+      var T = p.tarjRefs || [], una = T.length < 2;
+      if (!T.length) throw new Error('El pedido no tiene la referencia de la tarjeta regalo');
+      var otras = (p.lineas || []).some(function (l) { return l.prod !== 'envio' && l.prod !== 'tarjeta' && !/tarjeta\s*regalo/i.test(l.nombre || ''); });
+      asunto = (una ? 'Aquí tiene su tarjeta regalo' : 'Aquí tiene sus tarjetas regalo') + ' (pedido #' + n + ')';
+      titulo = una ? 'Aquí tiene su tarjeta regalo' : 'Aquí tiene sus tarjetas regalo';
+      cierre = 'Gracias por su compra';
+      cuerpo = hola + parrafo('Gracias por su compra. ' + (una ? 'Esta es su tarjeta regalo, con su referencia:' : 'Estas son sus tarjetas regalo, cada una con su referencia:')) +
+        T.map(cajaTarjeta).join('') +
+        bloque('Cómo se usa', '1. ' + (p._conPDF ? 'Imprima el PDF que va adjunto en este correo, recorte la tarjeta y regálela.' : 'Imprima este correo o reenvíeselo al costalero.') +
+          '<br>2. El costalero nos escribe por WhatsApp o nos llama al <b>692 942 182</b> y nos dice la referencia.' +
+          '<br>3. Elige su tela, su saco y sus medidas, y le hacemos su costal a mano.') +
+        parrafo('Guarde bien la referencia: cada una sirve una sola vez.') +
+        (otras ? cajaEstado('Estado del pedido', 'En proceso') + parrafo('El resto de su pedido ya está en el taller y estamos trabajando en él.') + avisoReyes('proceso', p) : '') +
+        articulos(p, 'Su pedido') + (otras ? entregaBloques(p, tipo) : '');
     } else {
       throw new Error('Tipo de correo desconocido: ' + tipo);
     }
@@ -258,6 +290,6 @@
     return { asunto: asunto + ' — ' + TIENDA.nombre, html: html, texto: aTexto(html) };
   }
 
-  var api = { correo: correo, avisoReyes: avisoReyes, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'registrado', 'enviado', 'entregado'] };
+  var api = { correo: correo, avisoReyes: avisoReyes, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'registrado', 'enviado', 'entregado', 'tarjeta'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlantillasVLN = api;
 })(typeof window !== 'undefined' ? window : this);
