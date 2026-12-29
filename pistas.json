@@ -11,5 +11,44 @@
   "visto_en": "https://www.lalineacofrade.com/fechas-de-iguala-y-ensayos-en-los-costaleros-del-gran-poder/",
   "duda": "No he podido confirmar que el paso vaya a costal. Ensayos anunciados: jueves 28/1, 4/2, 18/2, 25/2 y 4/3 a las 20:30.",
   "apuntado": "2026-12-28"
+ },
+ {
+  "fecha": "2027-01-15",
+  "hora": "21:00",
+  "provincia": "cadiz",
+  "localidad": "La Línea de la Concepción",
+  "hermandad": "Medinaceli (La Línea)",
+  "paso": "Palio (María Stma. de la Trinidad)",
+  "tipo": "igualá",
+  "lugar": "Casa Hermandad, calle Jacinto Verdaguer",
+  "visto_en": "https://www.lalineacofrade.com/iguala-en-la-cuadrilla-del-paso-de-palio-de-maria-santisima-de-la-trinidad/",
+  "duda": "No he podido confirmar que el paso vaya a costal.",
+  "apuntado": "2026-12-29"
+ },
+ {
+  "fecha": "2027-01-14",
+  "hora": "21:00",
+  "provincia": "cadiz",
+  "localidad": "Sanlúcar de Barrameda",
+  "hermandad": "Santo Entierro (Sanlúcar)",
+  "paso": null,
+  "tipo": "igualá",
+  "lugar": "Iglesia de San Francisco",
+  "visto_en": "https://elsanluquilla.com/semana-santa-sanlucar/agenda-cofrade/",
+  "duda": "No he podido confirmar que el paso vaya a costal.",
+  "apuntado": "2026-12-29"
+ },
+ {
+  "fecha": "2027-02-14",
+  "hora": "18:30",
+  "provincia": "sevilla",
+  "localidad": "Sevilla",
+  "hermandad": "Dulce Nombre (Bellavista)",
+  "paso": "Virgen",
+  "tipo": "mudá",
+  "lugar": null,
+  "visto_en": "https://infocofrade.com/agenda/",
+  "duda": "La agenda lo pone como ensayo y mudá a la vez; falta confirmarlo.",
+  "apuntado": "2026-12-29"
  }
 ]
