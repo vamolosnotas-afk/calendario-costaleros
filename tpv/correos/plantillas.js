@@ -82,11 +82,15 @@
   }
 
   // AVISO DE REYES en el correo «En proceso» (pedido por Manuel el 29/12/2026): solo pedidos comprados en la tienda web (IONOS) y ya pagados.
-  // Dice lo mismo que el aviso de la web. Se quita solo el 5 de enero de 2027 a las 20:00 (hora de Sevilla).
+  // Solo los que ENTREN hasta el 4 de enero de 2027 incluido (fecha del pedido). Dice lo mismo que el aviso de la web.
+  // Y nunca sale en correos mandados después del 5 de enero a las 20:00 (hora de Sevilla).
+  var REYES_ULTIMO_PEDIDO = '2027-01-04';
   var REYES_FIN = new Date('2027-01-05T20:00:00+01:00');
   function avisoReyes(p, ahora) {
     if ((ahora || new Date()) >= REYES_FIN) return '';
     if (!/tienda ionos/i.test(String(p.origen || '')) || !/^pagad/i.test(String(p.pago || '').trim())) return '';
+    var entro = String(p.fecha || '').slice(0, 10);
+    if (!/^\d{4}-\d\d-\d\d$/.test(entro) || entro > REYES_ULTIMO_PEDIDO) return '';
     var txt = esRecogida(p)
       ? 'Vamos a intentar que esté listo para que Sus Majestades lo recojan a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; le avisaremos en cuanto esté listo.'
       : 'Como avisamos en la web, en los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, vamos a intentar que Sus Majestades lo recojan a tiempo.';
