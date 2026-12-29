@@ -9,7 +9,11 @@
     tel: '+34 692 94 21 82',
     pie: 'VamoLosNota, Sevilla, 41008 Sevilla Sevilla, España',
     logo: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/logo-burdeos.png',
-    rey: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-mago.png',
+    reyes: {
+      Melchor: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-mago.png',
+      Gaspar: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-gaspar.png',
+      Baltasar: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-baltasar.png'
+    },
     web: 'https://vamolosnota.es/tienda-costales/',
     recogida: {
       lugar: 'VamoLosNota, Sevilla',
@@ -88,17 +92,24 @@
   //   - pedido importado de IONOS: «En proceso», cuando Manuel lo marca.
   // Se quita solo el 5 de enero de 2027 a las 20:00 (hora de Sevilla).
   var REYES_FIN = new Date('2027-01-05T20:00:00+01:00');
+  // El rey: el que eligió el cliente en la cesta (p.rey); si no, el que Manuel escriba en las notas («rey Gaspar»); si no, Melchor.
+  function reyDe(p) {
+    if (TIENDA.reyes.hasOwnProperty(p.rey)) return p.rey;
+    var m = /\brey\s+(melchor|gaspar|baltasar)\b/i.exec(String(p.notas || ''));
+    return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : 'Melchor';
+  }
   function avisoReyes(tipo, p, ahora) {
     if ((ahora || new Date()) >= REYES_FIN) return '';
     var web = /tienda ionos/i.test(String(p.origen || ''));
     if (tipo !== (web ? 'proceso' : 'recibido')) return '';
+    var rey = reyDe(p);
     var txt = esRecogida(p)
       ? 'Vamos a intentar que su pedido esté listo para que mis compañeros y yo lo recojamos a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; el taller le avisará en cuanto esté listo.'
       : (web ? 'Como avisamos en la web, en' : 'En') + ' los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, mis compañeros y yo vamos a intentar recogerlo a tiempo.';
     return '<tr><td style="padding:20px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:5px solid #8A1C2B"><tr>' +
-      '<td width="110" valign="bottom" style="width:110px;padding:0;line-height:0;font-size:0"><img src="' + TIENDA.rey + '" alt="Rey Mago" width="110" height="110" style="display:block;width:110px;height:110px;border:0"></td>' +
+      '<td width="110" valign="bottom" style="width:110px;padding:0;line-height:0;font-size:0"><img src="' + TIENDA.reyes[rey] + '" alt="Rey ' + rey + '" width="110" height="110" style="display:block;width:110px;height:110px;border:0"></td>' +
       '<td valign="bottom" style="padding:0 0 14px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf1dc" style="background:#fbf1dc;border:1px solid #e2c46e;border-radius:14px"><tr><td style="padding:12px 16px;font:14px/20px ' + F + ';color:#3a1a12">' +
-      '<div style="font:bold 15px/21px ' + F + ';color:#8A1C2B;padding-bottom:3px">¡Hola! Soy el rey Melchor</div>' + txt + '</td></tr></table></td></tr></table></td></tr>';
+      '<div style="font:bold 15px/21px ' + F + ';color:#8A1C2B;padding-bottom:3px">¡Hola! Soy el rey ' + rey + '</div>' + txt + '</td></tr></table></td></tr></table></td></tr>';
   }
 
   function articulos(p, titulo) {
