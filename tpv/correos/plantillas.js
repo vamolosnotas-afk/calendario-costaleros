@@ -9,6 +9,7 @@
     tel: '+34 692 94 21 82',
     pie: 'VamoLosNota, Sevilla, 41008 Sevilla Sevilla, España',
     logo: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/logo-burdeos.png',
+    rey: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-mago.png',
     web: 'https://vamolosnota.es/tienda-costales/',
     recogida: {
       lugar: 'VamoLosNota, Sevilla',
@@ -81,21 +82,27 @@
       '</a></td></tr></table></td></tr>';
   }
 
-  // AVISO DE REYES en el correo «En proceso» (pedido por Manuel el 29/12/2026): solo pedidos comprados en la tienda web (IONOS) y ya pagados.
-  // Solo los que ENTREN hasta el 4 de enero de 2027 incluido (fecha del pedido). Dice lo mismo que el aviso de la web.
-  // Y nunca sale en correos mandados después del 5 de enero a las 20:00 (hora de Sevilla).
-  var REYES_ULTIMO_PEDIDO = '2027-01-04';
+  // AVISO DE REYES (pedido por Manuel el 29/12/2026): un rey mago asomado que se lo dice al cliente en un bocadillo.
+  // Sale en el PRIMER correo que recibe cada cliente desde el TPV, esté pagado o no:
+  //   - pedido grabado en el TPV: en «recibido» (si ese correo ya salió antes de existir este aviso, en «En proceso»);
+  //   - pedido de la tienda web (IONOS): en «En proceso», porque su confirmación la manda la tienda.
+  // Se quita solo el 5 de enero de 2027 a las 20:00 (hora de Sevilla).
+  var REYES_INICIO = new Date('2026-12-29T17:00:00+01:00');
   var REYES_FIN = new Date('2027-01-05T20:00:00+01:00');
-  function avisoReyes(p, ahora) {
+  function avisoReyes(tipo, p, ahora) {
     if ((ahora || new Date()) >= REYES_FIN) return '';
-    if (!/tienda ionos/i.test(String(p.origen || '')) || !/^pagad/i.test(String(p.pago || '').trim())) return '';
-    var entro = String(p.fecha || '').slice(0, 10);
-    if (!/^\d{4}-\d\d-\d\d$/.test(entro) || entro > REYES_ULTIMO_PEDIDO) return '';
+    var web = /tienda ionos/i.test(String(p.origen || ''));
+    if (tipo === 'proceso' && !web) {
+      var r = (p.correos || {}).recibido;
+      if (r && r.t && new Date(r.t) >= REYES_INICIO) return ''; // ya se lo dijo el primer correo
+    }
     var txt = esRecogida(p)
-      ? 'Vamos a intentar que esté listo para que Sus Majestades lo recojan a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; le avisaremos en cuanto esté listo.'
-      : 'Como avisamos en la web, en los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, vamos a intentar que Sus Majestades lo recojan a tiempo.';
-    return '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf1dc" style="background:#fbf1dc;border:1px solid #e2c46e;border-left:5px solid #8A1C2B;border-radius:8px"><tr><td style="padding:14px 18px;font:14px/21px ' + F + ';color:#3a1a12">' +
-      '<div style="font:bold 15px/22px ' + F + ';color:#8A1C2B;padding-bottom:4px">Su pedido y los Reyes Magos</div>' + txt + '</td></tr></table></td></tr>';
+      ? 'Vamos a intentar que su pedido esté listo para que mis compañeros y yo lo recojamos a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; el taller le avisará en cuanto esté listo.'
+      : (web ? 'Como avisamos en la web, en' : 'En') + ' los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, mis compañeros y yo vamos a intentar recogerlo a tiempo.';
+    return '<tr><td style="padding:20px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:5px solid #8A1C2B"><tr>' +
+      '<td width="110" valign="bottom" style="width:110px;padding:0;line-height:0;font-size:0"><img src="' + TIENDA.rey + '" alt="Rey Mago" width="110" height="110" style="display:block;width:110px;height:110px;border:0"></td>' +
+      '<td valign="bottom" style="padding:0 0 14px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf1dc" style="background:#fbf1dc;border:1px solid #e2c46e;border-radius:14px"><tr><td style="padding:12px 16px;font:14px/20px ' + F + ';color:#3a1a12">' +
+      '<div style="font:bold 15px/21px ' + F + ';color:#8A1C2B;padding-bottom:3px">¡Hola! Soy el rey Melchor</div>' + txt + '</td></tr></table></td></tr></table></td></tr>';
   }
 
   function articulos(p, titulo) {
@@ -188,6 +195,7 @@
       cuerpo = hola + parrafo('¡Hemos recibido su pedido de ' + esc(TIENDA.nombre) + '! Gracias por su compra.') +
         '<tr><td style="padding:16px 32px 0 32px;font:bold 18px ' + F + ';color:#333">Pedido ' + esc(n) + '</td></tr>' +
         cajaEstado('Estado de pago', /pagad/i.test(p.pago || '') ? 'Pagado' : (/efectivo/i.test(p.formaPago || '') && esRecogida(p) ? 'Efectivo al recoger' : 'Pendiente de pago')) +
+        avisoReyes(tipo, p) +
         entregaBloques(p, tipo) + articulos(p, 'Su pedido') +
         (p.notasCliente ? bloque('Comentarios del pedido', esc(p.notasCliente)) : '') +
         bandaAngelman();
@@ -198,7 +206,7 @@
       cuerpo = hola + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
         cajaEstado('Nuevo estado', 'En proceso') +
         parrafo('Su pedido ya está en el taller y estamos trabajando en él.') +
-        avisoReyes(p) +
+        avisoReyes(tipo, p) +
         articulos(p, 'Su pedido') + entregaBloques(p, tipo);
     } else if (tipo === 'recoger') {
       asunto = 'Su pedido n.º ' + n + ' está listo para ser recogido';
