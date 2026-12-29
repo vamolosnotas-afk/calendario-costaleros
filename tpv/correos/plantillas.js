@@ -81,23 +81,6 @@
       '</a></td></tr></table></td></tr>';
   }
 
-  // AVISO DE REYES en el correo «En proceso» (pedido por Manuel el 29/12/2026): solo pedidos comprados en la tienda web (IONOS) y ya pagados.
-  // Solo los que ENTREN hasta el 4 de enero de 2027 incluido (fecha del pedido). Dice lo mismo que el aviso de la web.
-  // Y nunca sale en correos mandados después del 5 de enero a las 20:00 (hora de Sevilla).
-  var REYES_ULTIMO_PEDIDO = '2027-01-04';
-  var REYES_FIN = new Date('2027-01-05T20:00:00+01:00');
-  function avisoReyes(p, ahora) {
-    if ((ahora || new Date()) >= REYES_FIN) return '';
-    if (!/tienda ionos/i.test(String(p.origen || '')) || !/^pagad/i.test(String(p.pago || '').trim())) return '';
-    var entro = String(p.fecha || '').slice(0, 10);
-    if (!/^\d{4}-\d\d-\d\d$/.test(entro) || entro > REYES_ULTIMO_PEDIDO) return '';
-    var txt = esRecogida(p)
-      ? 'Vamos a intentar que esté listo para que Sus Majestades lo recojan a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; le avisaremos en cuanto esté listo.'
-      : 'Como avisamos en la web, en los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, vamos a intentar que Sus Majestades lo recojan a tiempo.';
-    return '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf1dc" style="background:#fbf1dc;border:1px solid #e2c46e;border-left:5px solid #8A1C2B;border-radius:8px"><tr><td style="padding:14px 18px;font:14px/21px ' + F + ';color:#3a1a12">' +
-      '<div style="font:bold 15px/22px ' + F + ';color:#8A1C2B;padding-bottom:4px">Su pedido y los Reyes Magos</div>' + txt + '</td></tr></table></td></tr>';
-  }
-
   function articulos(p, titulo) {
     var ls = (p.lineas || []).filter(function (l) { return l.prod !== 'envio'; });
     var envio = (p.lineas || []).filter(function (l) { return l.prod === 'envio'; })[0];
@@ -187,7 +170,6 @@
       cuerpo = hola + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
         cajaEstado('Nuevo estado', 'En proceso') +
         parrafo('Su pedido ya está en el taller y estamos trabajando en él.') +
-        avisoReyes(p) +
         articulos(p, 'Su pedido') + entregaBloques(p, tipo);
     } else if (tipo === 'recoger') {
       asunto = 'Su pedido n.º ' + n + ' está listo para ser recogido';
@@ -225,6 +207,6 @@
     return { asunto: asunto + ' — ' + TIENDA.nombre, html: html, texto: aTexto(html) };
   }
 
-  var api = { correo: correo, avisoReyes: avisoReyes, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'enviado', 'entregado'] };
+  var api = { correo: correo, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'enviado', 'entregado'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlantillasVLN = api;
 })(typeof window !== 'undefined' ? window : this);
