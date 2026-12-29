@@ -83,12 +83,15 @@
   }
 
   // AVISO DE REYES (pedido por Manuel el 29/12/2026): un rey mago asomado que se lo dice al cliente en un bocadillo.
-  // Sale SOLO en el correo de «pedido recibido» (orden de Manuel del 29/12/2026, 16:45), esté pagado o no. En ningún otro.
+  // Sale SOLO en el primer correo que el TPV manda a cada cliente, esté pagado o no (orden de Manuel del 29/12/2026, 16:47):
+  //   - pedido grabado en el TPV: «Confirmación de pedido» (recibido), al grabarlo;
+  //   - pedido importado de IONOS: «En proceso», cuando Manuel lo marca.
   // Se quita solo el 5 de enero de 2027 a las 20:00 (hora de Sevilla).
   var REYES_FIN = new Date('2027-01-05T20:00:00+01:00');
   function avisoReyes(tipo, p, ahora) {
-    if (tipo !== 'recibido' || (ahora || new Date()) >= REYES_FIN) return '';
+    if ((ahora || new Date()) >= REYES_FIN) return '';
     var web = /tienda ionos/i.test(String(p.origen || ''));
+    if (tipo !== (web ? 'proceso' : 'recibido')) return '';
     var txt = esRecogida(p)
       ? 'Vamos a intentar que su pedido esté listo para que mis compañeros y yo lo recojamos a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; el taller le avisará en cuanto esté listo.'
       : (web ? 'Como avisamos en la web, en' : 'En') + ' los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, mis compañeros y yo vamos a intentar recogerlo a tiempo.';
@@ -199,6 +202,7 @@
       cuerpo = hola + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
         cajaEstado('Nuevo estado', 'En proceso') +
         parrafo('Su pedido ya está en el taller y estamos trabajando en él.') +
+        avisoReyes(tipo, p) +
         articulos(p, 'Su pedido') + entregaBloques(p, tipo);
     } else if (tipo === 'recoger') {
       asunto = 'Su pedido n.º ' + n + ' está listo para ser recogido';
