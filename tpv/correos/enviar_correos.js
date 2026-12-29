@@ -13,13 +13,15 @@
    OTROS:
      node enviar_correos.js --ver COLA.json     -> no envía: deja los HTML en /tmp/vln_correos/ para mirarlos
      EMAILJS_PUBLIC=… EMAILJS_PRIVATE=… node enviar_correos.js COLA.json   -> envía una cola a mano (pruebas)
-       COLA.json = [{id, tipo: recibido|proceso|recoger|enviado|entregado, pedido:{…}, para?: "otro destinatario"}]
+       COLA.json = [{id, tipo: recibido|proceso|recoger|registrado|enviado|entregado, pedido:{…}, para?: "otro destinatario"}]
 
    REGLAS
    - Nunca se manda dos veces el mismo tipo de correo a un pedido (queda apuntado en pedido.correos[tipo]).
    - "recibido" solo para pedidos grabados en el TPV (correoNuevo); los de la web ya reciben la confirmación de la tienda.
    - Mientras cfg.incluirTienda no sea true, a los pedidos que están en la tienda IONOS (ecwidId) NO se les manda nada
      desde aquí: sus avisos los sigue mandando la tienda, y así el cliente no recibe dos correos.
+   - "registrado" (etiqueta hecha, Correos aún no tiene el paquete) y "enviado" llevan siempre el nº de seguimiento:
+     sin nº no se mandan; el TPV los vuelve a pedir cuando Manuel lo pone (29/12/2026).
    - Si un envío falla se reintenta en la siguiente vuelta, hasta 5 veces; después queda el aviso en rojo en el TPV. */
 const fs = require('fs');
 const path = require('path');
@@ -27,7 +29,7 @@ const P = require('./plantillas.js');
 const SERVICE = process.env.EMAILJS_SERVICE || 'service_rrebhg8';
 const TEMPLATE = process.env.EMAILJS_TEMPLATE || 'template_o8vsa15';
 const DIR = '/tmp/vln_correos';
-const TIPO_DE = { 'En proceso': 'proceso', 'Para recoger': 'recoger', 'Enviado': 'enviado', 'En tránsito': 'enviado',
+const TIPO_DE = { 'Registrado en Correos': 'registrado', 'En proceso': 'proceso', 'Para recoger': 'recoger', 'Enviado': 'enviado', 'En tránsito': 'enviado',
   'Destinatario ausente': 'enviado', 'Entregado': 'entregado' };
 const MAX_INTENTOS = 5;
 const emailOk = s => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(s || '').trim());
@@ -60,7 +62,8 @@ function tocan(p, cfg) {
   const tipos = [], omitir = [];
   if (p.correoNuevo && !enTienda && p.origen === 'TPV' && !log.recibido) tipos.push('recibido');
   const t = TIPO_DE[p.situacion];
-  if (t && !log[t]) {
+  const sinNumero = (t === 'registrado' || t === 'enviado') && !String(p.seguimiento || '').trim();
+  if (t && !log[t] && !sinNumero) {
     // pedido grabado ya "En proceso": con el de "recibido" basta, no se mandan dos seguidos
     if (t === 'proceso' && tipos.includes('recibido')) omitir.push(t); else tipos.push(t);
   }

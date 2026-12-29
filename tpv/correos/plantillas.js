@@ -1,7 +1,7 @@
 // Plantillas de correo al cliente del TPV VamoLosNota.
 // Calcadas de las notificaciones de la tienda IONOS (textos, orden y aspecto).
 // correo(tipo, pedido) -> { asunto, html, texto }
-// tipos: recibido | proceso | recoger | enviado | entregado
+// tipos: recibido | proceso | recoger | registrado | enviado | entregado
 (function (root) {
   var TIENDA = {
     nombre: 'Costales VamoLosNota',
@@ -149,6 +149,17 @@
       .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
   }
 
+  // Recuadro con el nº de seguimiento y el botón de Correos (correos de registrado y de enviado)
+  function cajaSeguimiento(seg, emp, nota) {
+    return (seg ? '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px"><tr><td align="center" style="padding:22px 20px 24px 20px">' +
+          '<div style="font:13px ' + F + ';color:#777;letter-spacing:.5px;text-transform:uppercase">Número de seguimiento de ' + esc(emp) + '</div>' +
+          '<div style="font:bold 20px/28px ' + F + ';color:#333;padding-top:6px;letter-spacing:1px;word-break:break-all">' + esc(seg) + '</div>' +
+          (/correos/i.test(emp) ? '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:18px auto 0 auto"><tr><td align="center" bgcolor="#8A1C2B" style="background:#8A1C2B;border-radius:28px">' +
+            '<a href="' + TIENDA.correos + encodeURIComponent(seg) + '" target="_blank" style="display:block;padding:14px 34px;font:bold 15px ' + F + ';color:#ffffff;text-decoration:none;letter-spacing:.5px">SEGUIR MI ENVÍO &nbsp;&rarr;</a></td></tr></table>' +
+            '<div style="font:12px/18px ' + F + ';color:#888;padding-top:12px">' + esc(nota) + '</div>' : '') +
+          '</td></tr></table></td></tr>' : '');
+  }
+
   function correo(tipo, p) {
     var n = String(p.num || '').replace(/^#/, '');
     var hola = parrafo('Estimado/a ' + esc(p.cliente) + ',');
@@ -179,6 +190,17 @@
         cajaEstado('Estado', 'Listo para recoger') +
         bloque('Recogida en taller', recogida() + '<br><br>' + esc(TIENDA.recogida.cuando)) +
         articulos(p, 'Su pedido');
+    } else if (tipo === 'registrado') {
+      var segR = String(p.seguimiento || '').trim();
+      var empR = p.empresaEnvio || 'Correos';
+      asunto = 'Su pedido #' + n + ' está registrado en ' + empR;
+      titulo = 'Su pedido está registrado en ' + empR;
+      cierre = 'Gracias por hacer sus compras con nosotros';
+      cuerpo = hola + parrafo('Su pedido #' + esc(n) + ' ya está preparado y registrado en ' + esc(empR) + '. Este es su número de seguimiento.') +
+        cajaEstado('Estado', 'Registrado en ' + empR) +
+        cajaSeguimiento(segR, empR, 'Hasta que Correos reciba el paquete, en su web puede salir como prerregistrado.') +
+        parrafo('Le mandaremos otro correo cuando el paquete ya esté en camino.') +
+        articulos(p, 'Su paquete') + bloque('Envío a', direccion(p));
     } else if (tipo === 'enviado') {
       var seg = String(p.seguimiento || '').trim();
       var emp = p.empresaEnvio || 'Correos';
@@ -186,13 +208,7 @@
       titulo = 'Su pedido ha sido enviado';
       cierre = 'Gracias por hacer sus compras con nosotros';
       cuerpo = hola + parrafo('Hemos enviado su pedido #' + esc(n) + ' por ' + esc(emp) + '.') +
-        (seg ? '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px"><tr><td align="center" style="padding:22px 20px 24px 20px">' +
-          '<div style="font:13px ' + F + ';color:#777;letter-spacing:.5px;text-transform:uppercase">Número de seguimiento de ' + esc(emp) + '</div>' +
-          '<div style="font:bold 20px/28px ' + F + ';color:#333;padding-top:6px;letter-spacing:1px;word-break:break-all">' + esc(seg) + '</div>' +
-          (/correos/i.test(emp) ? '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:18px auto 0 auto"><tr><td align="center" bgcolor="#8A1C2B" style="background:#8A1C2B;border-radius:28px">' +
-            '<a href="' + TIENDA.correos + encodeURIComponent(seg) + '" target="_blank" style="display:block;padding:14px 34px;font:bold 15px ' + F + ';color:#ffffff;text-decoration:none;letter-spacing:.5px">SEGUIR MI ENVÍO &nbsp;&rarr;</a></td></tr></table>' +
-            '<div style="font:12px/18px ' + F + ';color:#888;padding-top:12px">Puede tardar unas horas en aparecer en la web de Correos.</div>' : '') +
-          '</td></tr></table></td></tr>' : '') +
+        cajaSeguimiento(seg, emp, 'Puede tardar unas horas en aparecer en la web de Correos.') +
         articulos(p, 'Su paquete') + bloque('Envío a', direccion(p));
     } else if (tipo === 'entregado') {
       asunto = 'Su pedido #' + n + ' ha sido entregado';
@@ -207,6 +223,6 @@
     return { asunto: asunto + ' — ' + TIENDA.nombre, html: html, texto: aTexto(html) };
   }
 
-  var api = { correo: correo, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'enviado', 'entregado'] };
+  var api = { correo: correo, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'registrado', 'enviado', 'entregado'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlantillasVLN = api;
 })(typeof window !== 'undefined' ? window : this);
