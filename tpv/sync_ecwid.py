@@ -195,6 +195,18 @@ MATERIAL = {"sacoTrama", "sacoEspecial", "sacaHolandesa", "sacaAlemana", "sacaHa
 def solo_material(comp, stock_ids):
     return {k: v for k, v in comp.items() if k in MATERIAL or k in stock_ids}
 
+def rey_de(o):
+    """Rey Mago que elige el cliente en la cesta (campo opcional rey_mago; pedido por Manuel el 29/12/2026)."""
+    v = o.get("extraFields") or {}
+    v = v.get("rey_mago") if isinstance(v, dict) else ""
+    if not v:
+        for x in o.get("orderExtraFields") or []:
+            if isinstance(x, dict) and x.get("id") == "rey_mago": v = x.get("value")
+    for r in ("Melchor", "Gaspar", "Baltasar"):
+        if r.lower() in str(v or "").lower(): return r
+    return ""
+
+
 def fecha_local(s):
     try:
         d = datetime.datetime.strptime(s, "%Y-%m-%d %H:%M:%S %z")
@@ -421,6 +433,7 @@ def cmd_build(exist_path, stock_path=None):
             f.update({"fecha": fecha, "creado": creado, "canal": "Web", "origen": "Tienda IONOS · " + eid,
                       "porDecidir": any(l["prod"] == "tarjeta" for l in lineas), "iva": 0.21,
                       "notas": " · ".join(x for x in [o.get("orderComments"), o.get("privateAdminNotes")] if x)})
+            if rey_de(o): f["rey"] = rey_de(o)   # solo para el correo de Reyes
             if pago != "Pagado": f.pop("fechaCobro", None)
             items.append(({"op": "set", "path": f"pedidos/ec_{re.sub('[^A-Za-z0-9]', '', eid)}", "data": f}, delta))
             nuevos += 1

@@ -528,6 +528,29 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var TXT_REYES = '🎁 <b>Reyes:</b> en los pedidos con <b>envío</b> no nos comprometemos a que llegue antes del 6 de enero. ' +
     '<b>Recogida en Sevilla</b>, sí: hasta la tarde del 5 de enero.';
   var CSS_REYES = "margin:8px 0 10px;padding:9px 12px;font:14px/1.35 Arial,sans-serif;color:#3a1a12;background:#fbf1dc;border:1px solid #e2c46e;border-left:5px solid #8A1C2B;border-radius:8px;max-width:560px";
+  // ¿DE QUÉ REY MAGO ERES? (pedido por Manuel el 29/12/2026): pregunta OPCIONAL en la cesta. La respuesta viaja en el pedido (extraFields.rey_mago),
+  // pasa al TPV y el correo al cliente sale con ese rey. Nunca frena la compra. Se quita sola el 5 de enero de 2027 a las 20:00.
+  function preguntaRey() {
+    if (!enTienda() || new Date() >= new Date("2027-01-05T20:00:00+01:00")) return;
+    var n = 0, t = setInterval(function () {
+      if (++n > 100) return clearInterval(t);
+      if (!(window.Ecwid && Ecwid.OnAPILoaded)) return;
+      clearInterval(t);
+      Ecwid.OnAPILoaded.add(function () {
+        try {
+          window.ec = window.ec || {}; ec.order = ec.order || {}; ec.order.extraFields = ec.order.extraFields || {};
+          if (ec.order.extraFields.rey_mago) return;
+          ec.order.extraFields.rey_mago = {
+            title: "\uD83D\uDC51 ¿De qué Rey Mago eres?", type: "toggleButtonGroup",
+            options: [{ title: "Melchor" }, { title: "Gaspar" }, { title: "Baltasar" }],
+            required: false, checkoutDisplaySection: "email", orderDetailsDisplaySection: "order_comments", showInNotifications: false
+          };
+          Ecwid.refreshConfig();
+        } catch (e) {}
+      });
+    }, 300);
+  }
+  preguntaRey();
   function reyesFicha() {
     if (!REYES_ACTIVO || !enTienda()) return;
     if (document.querySelector(".ec-store__product-page")) {
