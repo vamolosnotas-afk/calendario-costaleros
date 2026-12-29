@@ -83,19 +83,12 @@
   }
 
   // AVISO DE REYES (pedido por Manuel el 29/12/2026): un rey mago asomado que se lo dice al cliente en un bocadillo.
-  // Sale en el PRIMER correo que recibe cada cliente desde el TPV, esté pagado o no:
-  //   - pedido grabado en el TPV: en «recibido» (si ese correo ya salió antes de existir este aviso, en «En proceso»);
-  //   - pedido de la tienda web (IONOS): en «En proceso», porque su confirmación la manda la tienda.
+  // Sale SOLO en el correo de «pedido recibido» (orden de Manuel del 29/12/2026, 16:45), esté pagado o no. En ningún otro.
   // Se quita solo el 5 de enero de 2027 a las 20:00 (hora de Sevilla).
-  var REYES_INICIO = new Date('2026-12-29T17:00:00+01:00');
   var REYES_FIN = new Date('2027-01-05T20:00:00+01:00');
   function avisoReyes(tipo, p, ahora) {
-    if ((ahora || new Date()) >= REYES_FIN) return '';
+    if (tipo !== 'recibido' || (ahora || new Date()) >= REYES_FIN) return '';
     var web = /tienda ionos/i.test(String(p.origen || ''));
-    if (tipo === 'proceso' && !web) {
-      var r = (p.correos || {}).recibido;
-      if (r && r.t && new Date(r.t) >= REYES_INICIO) return ''; // ya se lo dijo el primer correo
-    }
     var txt = esRecogida(p)
       ? 'Vamos a intentar que su pedido esté listo para que mis compañeros y yo lo recojamos a tiempo en Sevilla. Se puede recoger <b>hasta la tarde del 5 de enero</b>; el taller le avisará en cuanto esté listo.'
       : (web ? 'Como avisamos en la web, en' : 'En') + ' los pedidos con envío <b>no podemos asegurar que llegue antes del 6 de enero</b>. Aun así, mis compañeros y yo vamos a intentar recogerlo a tiempo.';
@@ -206,7 +199,6 @@
       cuerpo = hola + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
         cajaEstado('Nuevo estado', 'En proceso') +
         parrafo('Su pedido ya está en el taller y estamos trabajando en él.') +
-        avisoReyes(tipo, p) +
         articulos(p, 'Su pedido') + entregaBloques(p, tipo);
     } else if (tipo === 'recoger') {
       asunto = 'Su pedido n.º ' + n + ' está listo para ser recogido';
