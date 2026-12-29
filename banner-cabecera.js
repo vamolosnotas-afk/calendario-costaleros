@@ -514,7 +514,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     if (h1 && /tarjeta regalo/i.test(h1.textContent || "")) return;
     var d = document.createElement("div");
     d.className = "vln-plazo";
-    d.innerHTML = "Hecho a mano · <b>En tu casa en 3-4 días</b><br>🚚 <b>Envío GRATIS</b> " + TXT_ENVIO_GRATIS;
+    // (29/12/2026) Orden de Manuel: hasta Reyes no se dan fechas de entrega; el envío sale cuando el costal está listo en el taller. El 6/1/2027 vuelve solo el texto normal.
+    d.innerHTML = (new Date() < new Date("2027-01-06T00:00:00+01:00")
+      ? "Hecho a mano · <b>Sale en cuanto está listo en el taller</b><br>Desde que sale: 48/72 h (envío de 6 €) o 24/48 h (envío de 10 €). ¿Para cuándo lo quieres? <b>Pregúntanos</b>"
+      : "Hecho a mano · <b>En tu casa en 3-4 días</b>") + "<br>🚚 <b>Envío GRATIS</b> " + TXT_ENVIO_GRATIS;
     d.style.cssText = "margin:4px 0 6px;font:14px Arial,sans-serif;opacity:.95";
     var tras = precio.parentNode.querySelector(".vln-resenas") || precio;
     tras.parentNode.insertBefore(d, tras.nextSibling);
@@ -810,7 +813,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var WA_BF = "https://wa.me/34692942182?text=" + encodeURIComponent("Hola, quiero aprovechar el Black Friday (2ª unidad al 50%). ¿Me informáis?");
   var TEXTO = BF_ACTIVO
     ? 'Black Friday · 2ª unidad a <b>mitad de precio</b> &nbsp;✦&nbsp; 🚚 <b>Envío GRATIS</b> ' + TXT_ENVIO_GRATIS + ' &nbsp;✦&nbsp; Black Friday · segunda unidad al <b>50%</b> &nbsp;✦&nbsp; Hecho a mano en Sevilla · 48/72h &nbsp;✦&nbsp; '
-    : '🚚 <b>ENVÍO GRATIS</b> ' + (ENVIO_GRATIS_TODO ? 'en tu costal ' : '') + TXT_ENVIO_GRATIS + ' &nbsp;✦&nbsp; Hecho a mano en Sevilla &nbsp;✦&nbsp; En tu casa en 3-4 días · toda España &nbsp;✦&nbsp; ';
+    : '🚚 <b>ENVÍO GRATIS</b> ' + (ENVIO_GRATIS_TODO ? 'en tu costal ' : '') + TXT_ENVIO_GRATIS + ' &nbsp;✦&nbsp; Hecho a mano en Sevilla &nbsp;✦&nbsp; ' + (new Date() < new Date("2027-01-06T00:00:00+01:00") ? 'Envíos a toda España · pregúntanos el plazo' : 'En tu casa en 3-4 días · toda España') + ' &nbsp;✦&nbsp; ';
   var ENLACE = BF_ACTIVO ? WA_BF : "https://www.vamolosnota.es/tienda-costales/";
   var CSS_CINTA =
     "#vln-cinta{position:absolute;top:0;left:0;width:100%;height:40px;overflow:hidden;z-index:9999;background:#6b2c1a;border-bottom:2px solid #d4a574;font:700 " + (BF_ACTIVO ? "19px" : "17px") + "/40px Georgia,serif;letter-spacing:.5px" + (BF_ACTIVO ? ";text-transform:uppercase" : "") + "}" +
@@ -832,6 +835,9 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "#vln-reyes-cinta .vr-1{font:700 11px Arial,sans-serif;letter-spacing:1.4px;color:#f6c27a;text-transform:uppercase}" +
     "#vln-reyes-cinta .vr-2{font:700 17px Georgia,'Times New Roman',serif;color:#faf3e7}" +
     "@media (max-width:600px){#vln-reyes-cinta{left:12px;bottom:14px;height:54px;gap:8px;padding:5px 14px 5px 6px}#vln-reyes-cinta .vr-dib{width:70px;height:38px}#vln-reyes-cinta svg{width:60px}#vln-reyes-cinta .vr-2{font-size:14px}}" +
+    // (29/12/2026) Manuel: «que no tape nada». Si pisa un botón, un enlace o un texto se queda solo el dibujo y, si aun así pisa algo, se esconde hasta que haya hueco.
+    "#vln-reyes-cinta.vr-corto{padding:5px 6px}#vln-reyes-cinta.vr-corto .vr-txt{display:none}" +
+    "#vln-reyes-cinta.vr-fuera{opacity:0;visibility:hidden;pointer-events:none}" +
     "@media print{#vln-reyes-cinta{display:none!important}}" +
     "@media print{#vln-cinta{display:none!important}body{padding-top:0!important}}";
   // Botón de los Reyes Magos (dibujo de los tres Reyes con la estrella + «Regalo de Reyes · Tarjeta Regalo»), abajo a la izquierda. Se quita solo el 7 de enero de 2027.
@@ -863,6 +869,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     var vW = vv ? vv.width : document.documentElement.clientWidth, vH = vv ? vv.height : window.innerHeight;
     var margen = vW <= 600 ? 12 : 16;
     var limite = vTop + vH;
+    r.classList.remove("vr-corto");
     var c = document.querySelector(".consent-banner-root");
     if (c) {
       var cs = getComputedStyle(c), b = c.getBoundingClientRect();
@@ -871,6 +878,28 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     r.style.bottom = "auto";
     r.style.left = Math.round(vLeft + margen) + "px";
     r.style.top = Math.round(limite - r.offsetHeight - margen) + "px";
+    var tapa = pisaAlgo(r);
+    if (tapa) { r.classList.add("vr-corto"); tapa = pisaAlgo(r); }
+    r.classList.toggle("vr-fuera", tapa);
+  }
+  // ¿Hay debajo del botón algo que se lea o se pulse?
+  function pisaAlgo(r) {
+    var b = r.getBoundingClientRect(), x0 = b.left - 4, x1 = b.left + r.offsetWidth + 4, y0 = b.top - 4, y1 = b.top + r.offsetHeight + 4;
+    var vistos = [];
+    for (var i = 0; i <= 12; i++) for (var j = 0; j <= 6; j++) {
+      var els = document.elementsFromPoint(x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * j / 6), e = null;
+      for (var k = 0; k < els.length; k++) if (els[k] !== r && !r.contains(els[k])) { e = els[k]; break; }
+      if (!e || vistos.indexOf(e) >= 0) continue;
+      vistos.push(e);
+      if (e.closest && e.closest("a,button,input,select,textarea,label,[role=button]")) return true;
+      for (var n = e.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+        var g = document.createRange(); g.selectNodeContents(n);
+        var q = g.getClientRects();
+        for (var m = 0; m < q.length; m++) if (q[m].left < x1 && q[m].right > x0 && q[m].top < y1 && q[m].bottom > y0) return true;
+      }
+    }
+    return false;
   }
   var reyesEscucha = false;
   function ponerReyes(c) {
