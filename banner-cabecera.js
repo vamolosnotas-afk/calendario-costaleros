@@ -551,14 +551,44 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     }, 300);
   }
   preguntaRey();
+  // TARJETA REGALO: elegir cómo se recibe (pedido por Manuel el 30/12/2026). Son dos productos de la tienda: la digital (por email, sin envío)
+  // y la de sobrecito (recogida en Sevilla o Correos, se elige al pagar). Estos botones llevan de uno a otro.
+  var TR_DIGITAL = "p885234100", TR_SOBRE = "p792895171", TR_BASE = "https://www.vamolosnota.es/tienda-costales/";
+  function fichaDigital() { return location.pathname.indexOf(TR_DIGITAL) > 0; }
+  function entregaTarjeta() {
+    if (!enTienda()) return;
+    var dig = fichaDigital(), sobre = location.pathname.indexOf(TR_SOBRE) > 0, viejo = document.querySelector(".vln-entrega");
+    if (viejo && viejo.getAttribute("data-t") !== (dig ? "d" : sobre ? "s" : "")) { viejo.parentNode.removeChild(viejo); viejo = null; }
+    if ((!dig && !sobre) || viejo || !document.querySelector(".ec-store__product-page")) return;
+    var precio = document.querySelector(".product-details__product-price");
+    if (!precio) return;
+    var op = function (act, url, ico, t, sub) {
+      var css = "display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:52px;padding:8px 12px;border-radius:10px;text-decoration:none!important;font:14px/1.3 Arial,sans-serif;";
+      var dentro = '<span style="font-size:22px" aria-hidden="true">' + ico + '</span><span><b style="font-size:15px">' + t + '</b><br>' + sub + '</span>' + (act ? '<span style="margin-left:auto;font-size:18px;font-weight:700" aria-hidden="true">✓</span>' : '<span style="margin-left:auto;font-size:18px" aria-hidden="true">›</span>');
+      return act ? '<div aria-current="true" style="' + css + 'background:#fbf1dc;color:#3a1a12;border:2px solid #e2c46e">' + dentro + '</div>'
+        : '<a href="' + TR_BASE + url + '" style="' + css + 'background:rgba(255,255,255,.08);color:#faf3e7;border:1px solid rgba(250,243,231,.45)">' + dentro + '</a>';
+    };
+    var d = document.createElement("div");
+    d.className = "vln-entrega"; d.setAttribute("data-t", dig ? "d" : "s");
+    d.style.cssText = "display:grid;gap:8px;margin:10px 0 12px;max-width:560px";
+    d.innerHTML = '<div style="font:700 15px Arial,sans-serif">¿Cómo la quieres?</div>' +
+      op(dig, "Tarjeta-Regalo-Digital-VamoLosNota-por-email-" + TR_DIGITAL, "📧", "Por email", "Sin gastos de envío y lista para imprimir") +
+      op(sobre, "Tarjeta-Regalo-VamoLosNota-" + TR_SOBRE, "✉️", "En su sobrecito", "Recogida en Sevilla o envío por Correos: lo eliges al pagar") +
+      (dig ? '<div style="font:14px/1.35 Arial,sans-serif">📌 Al pagar, <b>escribe bien tu email</b>: ahí te mandamos la tarjeta.</div>' : "");
+    var tras = precio.parentNode.querySelector(".vln-resenas") || precio;
+    tras.parentNode.insertBefore(d, tras.nextSibling);
+  }
   function reyesFicha() {
     if (!REYES_ACTIVO || !enTienda()) return;
-    if (document.querySelector(".ec-store__product-page")) {
+    if (fichaDigital()) {   // por email no hay envío: el aviso de Reyes sobra
+      var sobra = document.querySelector(".ec-store__product-page .vln-reyes");
+      if (sobra) sobra.parentNode.removeChild(sobra);
+    } else if (document.querySelector(".ec-store__product-page")) {
       var precio = document.querySelector(".product-details__product-price");
       if (precio && !precio.parentNode.querySelector(".vln-reyes")) {
         var d = document.createElement("div");
         d.className = "vln-reyes"; d.innerHTML = TXT_REYES; d.style.cssText = CSS_REYES;
-        var tras = precio.parentNode.querySelector(".vln-plazo") || precio.parentNode.querySelector(".vln-resenas") || precio;
+        var tras = precio.parentNode.querySelector(".vln-entrega") || precio.parentNode.querySelector(".vln-plazo") || precio.parentNode.querySelector(".vln-resenas") || precio;
         tras.parentNode.insertBefore(d, tras.nextSibling);
       }
     }
@@ -606,7 +636,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     if (!document.getElementById("vln-check-css")) {
       var sc = document.createElement("style"); sc.id = "vln-check-css"; sc.textContent = CSS_CHECK; document.head.appendChild(sc);
     }
-    var todo = function () { resenasFicha(); plazoFicha(); reyesFicha(); ocultarResenasVacias(); quitarCodigos(); };
+    var todo = function () { resenasFicha(); plazoFicha(); entregaTarjeta(); reyesFicha(); ocultarResenasVacias(); quitarCodigos(); };
     todo();
     if (window.MutationObserver) {
       var p3;
@@ -883,7 +913,8 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     rey(48, "#f4ecd8", "#1f6fb5", "#e0ac7e", "#8a5a2b") +
     rey(74, "#f6c27a", "#2e8b57", "#7a4a2a", "") +
     '</svg>';
-  var URL_REGALO = "https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-VamoLosNota-p792895171";
+  // (30/12/2026) Campaña de Manuel: todo lleva a la Tarjeta Regalo Digital
+  var URL_REGALO = "https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-Digital-VamoLosNota-por-email-p885234100";
   // Lo deja en la esquina de abajo a la izquierda de lo que se ve y, si está el aviso de cookies, encima de él (igual que el botón de WhatsApp)
   function colocarReyes() {
     var r = document.getElementById("vln-reyes-cinta"); if (!r) return;
@@ -931,8 +962,8 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     if (r && r.parentNode === document.body && r.tagName === "A") { colocarReyes(); return; }
     if (r) r.parentNode.removeChild(r);
     r = document.createElement("a"); r.id = "vln-reyes-cinta"; r.href = URL_REGALO;
-    r.setAttribute("aria-label", "Regalo de Reyes: Tarjeta Regalo VamoLosNota");
-    r.innerHTML = '<span class="vr-dib">' + SVG_REYES + '</span><span class="vr-txt"><span class="vr-1">Regalo de Reyes</span><span class="vr-2">Tarjeta Regalo ›</span></span>';
+    r.setAttribute("aria-label", "Regalo de Reyes: Tarjeta Regalo VamoLosNota, te llega por email");
+    r.innerHTML = '<span class="vr-dib">' + SVG_REYES + '</span><span class="vr-txt"><span class="vr-1">Te llega por email</span><span class="vr-2">Tarjeta Regalo ›</span></span>';
     document.body.appendChild(r);
     colocarReyes();
     if (!reyesEscucha) {
