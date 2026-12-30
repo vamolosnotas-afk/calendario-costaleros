@@ -10,6 +10,12 @@
      (db_write, op merge con ifVersion) que apuntan en cada pedido lo enviado. Borra CFG.json al terminar.
      Imprime:  CORREOS: enviados=N fallos=N sin_correo=N   y   OPS: N
 
+   TARJETAS QUE SALEN SOLAS (Manuel, 30/12/2026), antes de «procesar»:
+     node enviar_correos.js solas PEDIDOS.jsonl TARJETAS.jsonl CFG.json
+       Pedidos de la web que solo llevan tarjeta regalo por email, pagados y en «Nuevo» o «En proceso»: les crea su referencia (igual que el TPV) y los
+       pasa a «Enviado» con correoPend, para que «procesar» les mande la tarjeta. No manda nada ella. Deja /tmp/vln_correos/ops_solas.json.
+       Solo si cfg.tarjetasSolas, cfg.tarjetas y cfg.plantillaTarjeta están puestos, y para pedidos desde cfg.solasDesde.
+
    OTROS:
      node enviar_correos.js --ver COLA.json     -> no envía: deja los HTML en /tmp/vln_correos/ para mirarlos
      EMAILJS_PUBLIC=… EMAILJS_PRIVATE=… node enviar_correos.js COLA.json   -> envía una cola a mano (pruebas)
@@ -134,6 +140,45 @@ async function procesar(pendFile, cfgFile) {
   console.log('OPS: ' + ops.length);
 }
 
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const esTarjeta = l => !!l && (l.prod === 'tarjeta' || /tarjeta\s*regalo/.test(norm(l.nombre)));
+function solaToca(p, cfg) {
+  const L = p.lineas || [];
+  return !!(cfg.activo && cfg.incluirTienda && cfg.tarjetas === true && cfg.tarjetasSolas === true && cfg.plantillaTarjeta && cfg.solasDesde) &&
+    !p.borrado && !p.historico && !!p.ecwidId && /^Tienda IONOS/.test(p.origen || '') && String(p.fecha || '') >= cfg.solasDesde &&
+    p.pago === 'Pagado' && ['Nuevo', 'En proceso'].includes(p.situacion || 'Nuevo') && !(p.correos || {}).tarjeta && emailOk(p.email) &&
+    L.some(esTarjeta) && L.every(l => l.prod === 'envio' || esTarjeta(l)) &&
+    (p.tarjEmail != null ? !!p.tarjEmail : L.some(l => esTarjeta(l) && /e-?mail|digital/.test(norm((l.nombre || '') + ' ' + (l.detalle || '')))));
+}
+function opsSolas(pedidos, tarjetas, cfg, ahora) {
+  const T = tarjetas.map(d => Object.assign({ id: d.id }, d.data)), ops = [];
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(ahora);
+  const sig = anio => { let m = 0; T.forEach(t => { const x = /^TR-(\d{4})-(\d+)$/.exec(t.ref || ''); if (x && x[1] === anio) m = Math.max(m, +x[2]); }); return 'TR-' + anio + '-' + String(m + 1).padStart(3, '0'); };
+  pedidos.filter(d => solaToca(d.data || {}, cfg)).sort((a, b) => String(a.data.creado || '').localeCompare(String(b.data.creado || ''))).forEach(d => {
+    const p = d.data, ln = p.lineas.filter(esTarjeta), n = ln.reduce((a, l) => a + Math.max(1, Math.round(+l.cant || 1)), 0);
+    const ms = /saco[^:·]*:\s*([^·]+)/i.exec(ln[0].detalle || ''), saco = ms ? ms[1].trim() : '', refs = [];
+    for (let k = 0; k < n; k++) {
+      const id = d.id + '_' + k; let t = T.find(x => x.id === id);
+      if (t && (t.anulada || t.enviada || t.estado === 'canjeada')) continue;   // ya mandada a mano, usada o anulada
+      if (!t) {
+        t = { ref: sig(String(p.fecha).slice(0, 4)), pedidoId: d.id, estado: 'pendiente', importe: +ln[0].precio || 0, para: '', notas: '', creado: ahora.toISOString(), act: ahora.toISOString() };
+        ops.push({ op: 'set', path: 'tarjetas/' + id, data: t }); T.push(Object.assign({ id: id }, t));
+      }
+      refs.push({ ref: t.ref, saco: saco });
+    }
+    if (refs.length !== n) return;
+    ops.push({ op: 'merge', path: 'pedidos/' + d.id, ifVersion: d.version, data: { tarjRefs: refs, tarjDig: true, situacion: 'Enviado', fechaEnvio: hoy, correoPend: true, correoError: '', act: ahora.toISOString() } });
+  });
+  return ops;
+}
+function solas(pedF, tarF, cfgF) {
+  fs.mkdirSync(DIR, { recursive: true });
+  const ops = opsSolas(leerJsonl(pedF), leerJsonl(tarF), JSON.parse(fs.readFileSync(cfgF, 'utf8')), new Date());
+  if (ops.length > 45) throw new Error('demasiadas tarjetas de una vez: ' + ops.length);
+  fs.writeFileSync(path.join(DIR, 'ops_solas.json'), JSON.stringify(ops));
+  console.log('SOLAS: ' + ops.filter(o => o.op === 'merge').length + ' | OPS: ' + ops.length);
+}
+
 async function cola(args) {
   const ver = args[0] === '--ver';
   const items = JSON.parse(fs.readFileSync(args[ver ? 1 : 0], 'utf8'));
@@ -154,8 +199,8 @@ async function cola(args) {
   }
 }
 
-module.exports = { tocan, adjunto };
+module.exports = { tocan, adjunto, opsSolas };
 if (require.main === module) (async () => {
   const a = process.argv.slice(2);
-  if (a[0] === 'procesar') await procesar(a[1], a[2]); else await cola(a);
+  if (a[0] === 'procesar') await procesar(a[1], a[2]); else if (a[0] === 'solas') solas(a[1], a[2], a[3]); else await cola(a);
 })().catch(e => { console.error(String(e && e.stack || e).slice(0, 500)); process.exit(1); });
