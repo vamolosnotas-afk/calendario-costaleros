@@ -22,6 +22,7 @@
       cuando: 'Te avisamos por WhatsApp o email para quedar. Si ya has pagado online (tarjeta, PayPal o transferencia), no tienes que pagar nada al recoger. Solo se paga en el taller si elegiste «Pago en efectivo al recoger».'
     },
     correos: 'https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number=',
+    botonEnvio: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/boton-seguir-envio.png',
     angelman: {
       url: 'https://www.instagram.com/asansa.angelman/',
       logo: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/colaboraciones/logo-angelman.png',
@@ -185,8 +186,9 @@
     return (seg ? '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8f8;border-radius:8px"><tr><td align="center" style="padding:22px 20px 24px 20px">' +
           '<div style="font:13px ' + F + ';color:#777;letter-spacing:.5px;text-transform:uppercase">Número de seguimiento de ' + esc(emp) + '</div>' +
           '<div style="font:bold 20px/28px ' + F + ';color:#333;padding-top:6px;letter-spacing:1px;word-break:break-all">' + esc(seg) + '</div>' +
-          (/correos/i.test(emp) ? '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:18px auto 0 auto"><tr><td align="center" bgcolor="#8A1C2B" style="background:#8A1C2B;border-radius:28px">' +
-            '<a href="' + TIENDA.correos + encodeURIComponent(seg) + '" target="_blank" style="display:block;padding:14px 34px;font:bold 15px ' + F + ';color:#ffffff;text-decoration:none;letter-spacing:.5px">SEGUIR MI ENVÍO &nbsp;&rarr;</a></td></tr></table>' +
+          (/correos/i.test(emp) ? '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto"><tr><td align="center" style="padding:14px 0 0 0">' +
+            // El botón es una imagen (burbuja burdeos con la furgoneta): Outlook no pinta esquinas redondas ni rellenos en un enlace
+            '<a href="' + TIENDA.correos + encodeURIComponent(seg) + '" target="_blank" style="text-decoration:none;color:#8A1C2B;font:bold 18px/26px ' + F + '"><img src="' + TIENDA.botonEnvio + '" alt="SEGUIR MI ENVÍO &rarr;" width="340" border="0" style="display:block;width:340px;max-width:100%;height:auto;border:0;color:#8A1C2B;font:bold 18px/26px ' + F + '"></a></td></tr></table>' +
             '<div style="font:12px/18px ' + F + ';color:#888;padding-top:12px">' + esc(nota) + '</div>' : '') +
           '</td></tr></table></td></tr>' : '');
   }
