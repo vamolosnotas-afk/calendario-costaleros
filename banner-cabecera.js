@@ -525,8 +525,8 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   // AVISO DE REYES (pedido por Manuel el 23/12/2026): en las fichas y en la cesta, antes de pagar.
   // Solo es una advertencia: no frena la compra. Se quita solo el 6 de enero de 2027.
   var REYES_ACTIVO = new Date() < new Date("2027-01-06T00:00:00+01:00");
-  var TXT_REYES = '🎁 <b>Reyes:</b> en los pedidos con <b>envío</b> no nos comprometemos a que llegue antes del 6 de enero. ' +
-    '<b>Recogida en Sevilla</b>, sí: hasta la tarde del 5 de enero.';
+  var TXT_REYES = '🎁 <b>Reyes:</b> los <b>envíos ya no llegan</b> antes del 6 de enero. ' +
+    'Para Reyes, solo <b>recogida en Sevilla</b> con cita, hasta la tarde del 5 de enero.';
   var CSS_REYES = "margin:8px 0 10px;padding:9px 12px;font:14px/1.35 Arial,sans-serif;color:#3a1a12;background:#fbf1dc;border:1px solid #e2c46e;border-left:5px solid #8A1C2B;border-radius:8px;max-width:560px";
   // ¿DE QUÉ REY MAGO ERES? (pedido por Manuel el 29/12/2026): pregunta OPCIONAL en la cesta. La respuesta viaja en el pedido (extraFields.rey_mago),
   // pasa al TPV y el correo al cliente sale con ese rey. Nunca frena la compra. Se quita sola el 5 de enero de 2027 a las 20:00.
@@ -578,6 +578,13 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     var tras = precio.parentNode.querySelector(".vln-resenas") || precio;
     tras.parentNode.insertBefore(d, tras.nextSibling);
   }
+  // ¿En la cesta solo hay Tarjeta Regalo Digital? (si no se puede saber, dice que no y el aviso se queda)
+  function soloDigital(cesta) {
+    var t = cesta.querySelectorAll(".ec-cart-item__title");
+    if (!t.length) return false;
+    for (var i = 0; i < t.length; i++) if (!/tarjeta regalo digital/i.test(t[i].textContent || "")) return false;
+    return true;
+  }
   function reyesFicha() {
     if (!REYES_ACTIVO || !enTienda()) return;
     if (fichaDigital()) {   // por email no hay envío: el aviso de Reyes sobra
@@ -599,7 +606,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     for (var v = 0; v < viejos.length; v++) {
       if (!cesta || viejos[v].nextElementSibling !== cesta) viejos[v].parentNode.removeChild(viejos[v]);
     }
-    if (cesta) {
+    if (cesta && soloDigital(cesta)) {   // tarjeta por email y nada más: no hay envío que avisar
+      var av = document.querySelectorAll(".vln-reyes-cesta");
+      for (var w = 0; w < av.length; w++) av[w].parentNode.removeChild(av[w]);
+    } else if (cesta) {
       var dentro = cesta.querySelector(".vln-reyes");
       if (dentro) dentro.parentNode.removeChild(dentro);
       var antes = cesta.previousElementSibling;
@@ -667,6 +677,14 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "#vln-cta a:hover{transform:translateY(-2px)}#vln-cta a:focus-visible{outline:3px solid #faf3e7;outline-offset:2px}" +
     "#vln-cta .c{background:#d4a574;color:#4A2818!important}" +
     "#vln-cta .w{background:#25D366;color:#fff!important}" +
+    // Hueco de la Tarjeta Regalo Digital (campaña de Manuel, 30/12/2026)
+    "#vln-tarjeta{display:flex;align-items:center;gap:18px;max-width:596px;margin:0 auto 28px;padding:14px;box-sizing:border-box;border-radius:14px;background:#8A1C2B;color:#faf3e7!important;text-decoration:none!important;box-shadow:0 6px 16px rgba(0,0,0,.35)}" +
+    "#vln-tarjeta:focus-visible{outline:3px solid #faf3e7;outline-offset:2px}" +
+    "#vln-tarjeta img{flex:0 0 46%;width:46%;height:auto;aspect-ratio:1004/650;border-radius:8px;display:block}" +
+    "#vln-tarjeta .t{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:15px/1.35 Arial,sans-serif}" +
+    "#vln-tarjeta .t1{font:700 21px/1.2 Georgia,'Times New Roman',serif}" +
+    "#vln-tarjeta .t3{margin-top:4px;padding:10px 16px;border-radius:9px;background:#faf3e7;color:#8A1C2B;font-weight:700}" +
+    "@media (max-width:600px){#vln-tarjeta{flex-direction:column;align-items:stretch;gap:12px;margin:0 0 24px}#vln-tarjeta img{flex:none;width:100%}#vln-tarjeta .t{align-items:stretch;text-align:center}}" +
     "@media (prefers-reduced-motion:reduce){#vln-cta a{transition:none}#vln-cta a:hover{transform:none}}";
   function botonesInicio() {
     if (location.pathname !== "/" || document.getElementById("vln-cta")) return;
@@ -689,6 +707,12 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     w.addEventListener("click", function () { marcarClic("inicio-presupuesto"); });
     d.appendChild(c); d.appendChild(w);
     mod.parentNode.insertBefore(d, mod.nextSibling);
+    var g = document.createElement("a"); g.id = "vln-tarjeta";
+    g.href = "https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-Digital-VamoLosNota-por-email-p885234100";
+    g.innerHTML = '<img src="https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/campana-tarjeta-regalo/tarjeta-regalo.jpg" width="1004" height="650" alt="Tarjeta Regalo VamoLosNota: vale por un costal y su morcilla">' +
+      '<span class="t"><span class="t1">¿Tienes un familiar costalero?</span><span>Regálale un costal a medida con su morcilla. Tú compras la tarjeta y él decide saco, tela y medidas. <b>Te llega por email, sin gastos de envío.</b></span><span class="t3">Regalar por 45 € ›</span></span>';
+    g.addEventListener("click", function () { marcarClic("inicio-tarjeta-regalo"); });
+    d.parentNode.insertBefore(g, d.nextSibling);
   }
   // Página de inicio: textos que se quedan viejos
   // - número de reseñas de Google: sale de RESENAS.total (el mismo de las fichas), así solo se cambia en un sitio
@@ -707,6 +731,26 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       }
     }
   }
+  // Hasta Reyes no se dan plazos de entrega (orden de Manuel, 29/12/2026) y el envío de 6 € es el de 48/72 h. Portada y categoría COSTALES.
+  function plazosTexto() {
+    var ini = location.pathname === "/";
+    if (!ini && location.pathname.indexOf("/tienda-costales/COSTALES") !== 0) return;
+    var els = document.querySelectorAll(ini ? "main span,main strong,main p" : ".ec-store p,.ec-store span");
+    for (var i = 0; i < els.length; i++) for (var n = els[i].firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 3) continue;
+      var t = n.nodeValue, u = t;
+      if (REYES_ACTIVO) u = u.replace("De taller a tu casa: envíos 24/48 horas", "Envíos a toda España: pregúntanos el plazo");
+      u = u.replace("en 24/48 horas desde que sale del taller", "en 48/72 horas desde que sale del taller");
+      if (u !== t) n.nodeValue = u;
+    }
+  }
+  (function () { var n = 0, iv = setInterval(function () { plazosTexto(); if (++n > 40) clearInterval(iv); }, 500); })();
+  // Artículos en el móvil: las fotos puestas al lado del texto lo dejaban en una columna estrechísima; en pantalla pequeña van a lo ancho
+  (function () {
+    var s = document.createElement("style"); s.id = "vln-fotos-blog-css";
+    s.textContent = "@media (max-width:600px){main figure.alignright,main figure.alignleft{float:none!important;width:auto!important;max-width:100%!important;margin:16px 0!important}main figure.alignright img,main figure.alignleft img{width:100%!important;height:auto!important}}";
+    (document.head || document.documentElement).appendChild(s);
+  })();
   function iniciarInicio() {
     botonesInicio(); textosInicio();
     setTimeout(function () { botonesInicio(); textosInicio(); }, 1000);
@@ -930,7 +974,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       if (cs.display !== "none" && cs.visibility !== "hidden" && b.height > 0 && b.top < limite) limite = b.top;
     }
     r.style.bottom = "auto";
-    r.style.left = Math.round(vLeft + margen) + "px";
+    // La galleta de las cookies está en esa misma esquina: el botón va a su derecha
+    var gal = document.querySelector(".privacy-settings-button"), gx = 0;
+    if (gal) { var gb = gal.getBoundingClientRect(), gs = getComputedStyle(gal); if (gb.width > 0 && gb.width < 120 && gs.display !== "none" && gs.visibility !== "hidden" && gb.left < vW / 2) gx = gb.right - vLeft - margen + 10; }
+    r.style.left = Math.round(vLeft + margen + Math.max(0, gx)) + "px";
     r.style.top = Math.round(limite - r.offsetHeight - margen) + "px";
     var tapa = pisaAlgo(r);
     if (tapa) { r.classList.add("vr-corto"); tapa = pisaAlgo(r); }
