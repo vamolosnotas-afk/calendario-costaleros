@@ -76,6 +76,19 @@
     return '<tr><td style="padding:12px 32px 0 32px;font:14px/21px ' + F + ';color:#333">' + html + '</td></tr>';
   }
 
+  // RESEÑA EN GOOGLE (pedida por Manuel el 30/12/2026): solo en el último correo, «Entregado». El botón abre la ventana de escribir reseña de la ficha
+  // «Costales VamoLosNota»; el enlace pequeño abre la ficha (el mismo de la web). No se ofrece nada a cambio: Google no lo permite.
+  function cajaResena() {
+    var u = 'https://search.google.com/local/writereview?placeid=ChIJqbhtUoO-r40RHbEYxoQr_9Q', f = 'https://maps.app.goo.gl/heTVCES96z8JMJCPA';
+    return '<tr><td style="padding:20px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf1dc" style="background:#fbf1dc;border:1px solid #e2c46e;border-radius:10px"><tr><td align="center" style="padding:22px 20px 20px 20px">' +
+      '<div style="font:30px/34px ' + F + ';color:#f4b400;letter-spacing:4px">★★★★★</div>' +
+      '<div style="font:bold 19px/25px ' + F + ';color:#333;padding-top:8px">¿Nos deja una reseña en Google?</div>' +
+      '<div style="font:14px/21px ' + F + ';color:#333;padding-top:6px">Somos un taller artesano de Sevilla y su opinión es muy importante para nosotros. Le lleva un minuto y ayuda a otros costaleros a encontrarnos.</div>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:16px auto 0 auto"><tr><td align="center" bgcolor="#8A1C2B" style="background:#8A1C2B;border-radius:8px"><a href="' + u + '" target="_blank" style="display:inline-block;padding:14px 24px;font:bold 16px/20px ' + F + ';color:#ffffff;text-decoration:none">Pinche aquí y deje su reseña ›</a></td></tr></table>' +
+      '<div style="font:12px/18px ' + F + ';color:#666;padding-top:12px">¿No se abre? <a href="' + f + '" target="_blank" style="color:#8A1C2B">Entre en nuestra ficha de Google</a> y pulse «Escribir una reseña».</div>' +
+      '</td></tr></table></td></tr>';
+  }
+
   // Banda azul de la donación (la misma de la cabecera de la web). SOLO va en el primer correo (pedido recibido).
   function bandaAngelman() {
     var a = TIENDA.angelman;
@@ -266,7 +279,7 @@
       titulo = 'Su pedido ha sido entregado';
       cierre = '¡Gracias por comprar con nosotros!';
       cuerpo = parrafo('¡Hola ' + esc(p.cliente) + '!') + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
-        cajaEstado('Nuevo estado', 'Entregado') + articulos(p, 'Su pedido');
+        cajaEstado('Nuevo estado', 'Entregado') + cajaResena() + articulos(p, 'Su pedido');
     } else if (tipo === 'tarjeta') {
       var T = p.tarjRefs || [], una = T.length < 2;
       if (!T.length) throw new Error('El pedido no tiene la referencia de la tarjeta regalo');
