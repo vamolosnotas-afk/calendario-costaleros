@@ -22,8 +22,8 @@
      desde aquí: sus avisos los sigue mandando la tienda, y así el cliente no recibe dos correos.
    - "registrado" (etiqueta hecha, Correos aún no tiene el paquete) y "enviado" llevan siempre el nº de seguimiento:
      sin nº no se mandan; el TPV los vuelve a pedir cuando Manuel lo pone (29/12/2026).
-   - TARJETA REGALO por email (Manuel, 29/12/2026): si el TPV marca el pedido con tarjDig y tarjRefs, está pagado y ya no está en «Nuevo»,
-     sale el correo «tarjeta» con el pedido, la tarjeta y su PDF adjunto. Sustituye al de «en proceso» (nunca los dos).
+   - TARJETA REGALO por email (Manuel, 29/12/2026): si el TPV marca el pedido con tarjDig y tarjRefs, está pagado y en «Enviado» (o ya entregado),
+     sale el correo «tarjeta» con el pedido, la tarjeta y su PDF adjunto. El de «en proceso» sale antes, como siempre (Manuel, 30/12/2026).
      El adjunto necesita una plantilla de EmailJS con «Variable Attachment» (parámetro tarjeta_pdf, nombre {{tarjeta_nombre}}) y un plan que
      admita adjuntos; su id va en config/correosCliente.plantillaTarjeta. Sin ella, la tarjeta va dibujada en el propio correo, sin PDF.
    - Si un envío falla se reintenta en la siguiente vuelta, hasta 5 veces; después queda el aviso en rojo en el TPV. */
@@ -60,7 +60,7 @@ function adjunto(p, cfg) {
     pdf: 'data:application/pdf;base64,' + Buffer.from(pdf).toString('base64') };
 }
 const tocaTarjeta = p => !!(p.tarjDig && Array.isArray(p.tarjRefs) && p.tarjRefs.length && p.tarjRefs.every(t => t && t.ref) &&
-  p.pago === 'Pagado' && (p.situacion || 'Nuevo') !== 'Nuevo' && !(p.correos || {}).tarjeta);
+  p.pago === 'Pagado' && ['Enviado', 'En tránsito', 'Destinatario ausente', 'Entregado'].includes(p.situacion) && !(p.correos || {}).tarjeta);
 
 function leerJsonl(f) {
   const txt = fs.readFileSync(f, 'utf8').trim();
@@ -83,9 +83,8 @@ function tocan(p, cfg) {
     // pedido grabado ya "En proceso": con el de "recibido" basta, no se mandan dos seguidos
     if (t === 'proceso' && tipos.includes('recibido')) omitir.push(t); else tipos.push(t);
   }
-  if (tocaTarjeta(p)) {   // el de la tarjeta ya cuenta que está en proceso y lleva el pedido
-    const i = tipos.indexOf('proceso'); if (i >= 0) { tipos.splice(i, 1); omitir.push('proceso'); }
-    tipos.push('tarjeta');
+  if (tocaTarjeta(p)) {   // antes que el de «entregado», si tocan los dos a la vez
+    const i = tipos.indexOf('entregado'); if (i >= 0) tipos.splice(i, 0, 'tarjeta'); else tipos.push('tarjeta');
   }
   return { tipos, omitir };
 }

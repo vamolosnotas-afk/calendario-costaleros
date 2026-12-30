@@ -102,6 +102,7 @@
   }
   function avisoReyes(tipo, p, ahora) {
     if ((ahora || new Date()) >= REYES_FIN) return '';
+    if (soloDigital(p)) return '';   // la tarjeta va por email: no depende del envío
     var web = /tienda ionos/i.test(String(p.origen || ''));
     if (tipo !== (web ? 'proceso' : 'recibido')) return '';
     var rey = reyDe(p);
@@ -116,7 +117,7 @@
 
   // Pedido que solo lleva tarjetas regalo por email: no hay envío
   function soloDigital(p) {
-    return !!p.tarjDig && (p.lineas || []).every(function (l) { return l.prod === 'tarjeta' || /tarjeta\s*regalo/i.test(l.nombre || ''); });
+    return !!p.tarjDig && (p.lineas || []).every(function (l) { return l.prod === 'envio' || l.prod === 'tarjeta' || /tarjeta\s*regalo/i.test(l.nombre || ''); });
   }
   function articulos(p, titulo) {
     var ls = (p.lineas || []).filter(function (l) { return l.prod !== 'envio'; });
@@ -158,6 +159,7 @@
       '<br><br><b>Horario</b><br>' + esc(r.horario);
   }
   function entregaBloques(p, tipo) {
+    if (soloDigital(p)) return bloque('Envío', 'Por correo electrónico' + (p.email ? ' a ' + esc(p.email) : ''));
     if (esRecogida(p)) return bloque('Recogida en taller', recogida() + (tipo === 'recibido' ? '<br><br><b>Cuándo recogerlo</b><br>' + esc(TIENDA.recogida.cuando) : ''));
     var metodo = (p.lineas || []).filter(function (l) { return l.prod === 'envio'; })[0];
     return bloque(tipo === 'recibido' ? 'Le enviaremos su pedido a' : 'Dirección de envío', direccion(p)) +
@@ -231,7 +233,7 @@
       cierre = 'Gracias por hacer sus compras con nosotros';
       cuerpo = hola + parrafo('El estado de su pedido #' + esc(n) + ' ha cambiado.') +
         cajaEstado('Nuevo estado', 'En proceso') +
-        parrafo('Su pedido ya está en el taller y estamos trabajando en él.') +
+        parrafo(soloDigital(p) ? 'Estamos preparando su tarjeta regalo. Se la mandaremos por correo electrónico.' : 'Su pedido ya está en el taller y estamos trabajando en él.') +
         avisoReyes(tipo, p) +
         articulos(p, 'Su pedido') + entregaBloques(p, tipo);
     } else if (tipo === 'recoger') {
@@ -281,7 +283,6 @@
           '<br>2. El costalero nos escribe por WhatsApp o nos llama al <b>692 942 182</b> y nos dice la referencia.' +
           '<br>3. Elige su tela, su saco y sus medidas, y le hacemos su costal a mano.') +
         parrafo('Guarde bien la referencia: cada una sirve una sola vez.') +
-        (otras ? cajaEstado('Estado del pedido', 'En proceso') + parrafo('El resto de su pedido ya está en el taller y estamos trabajando en él.') + avisoReyes('proceso', p) : '') +
         articulos(p, 'Su pedido') + (otras ? entregaBloques(p, tipo) : '');
     } else {
       throw new Error('Tipo de correo desconocido: ' + tipo);
