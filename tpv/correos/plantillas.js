@@ -24,6 +24,7 @@
     },
     correos: 'https://www.correos.es/es/es/herramientas/localizador/envios/detalle?tracking-number=',
     botonEnvio: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/boton-seguir-envio.png',
+    botonResena: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/boton-resena-google.png',
     angelman: {
       url: 'https://www.instagram.com/asansa.angelman/',
       logo: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/colaboraciones/logo-angelman.png',
@@ -84,7 +85,7 @@
       '<div style="font:30px/34px ' + F + ';color:#f4b400;letter-spacing:4px">★★★★★</div>' +
       '<div style="font:bold 19px/25px ' + F + ';color:#333;padding-top:8px">¿Nos deja una reseña en Google?</div>' +
       '<div style="font:14px/21px ' + F + ';color:#333;padding-top:6px">Somos un taller artesano de Sevilla y su opinión es muy importante para nosotros. Le lleva un minuto y ayuda a otros costaleros a encontrarnos.</div>' +
-      '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:16px auto 0 auto"><tr><td align="center" bgcolor="#8A1C2B" style="background:#8A1C2B;border-radius:8px"><a href="' + u + '" target="_blank" style="display:inline-block;padding:14px 24px;font:bold 16px/20px ' + F + ';color:#ffffff;text-decoration:none">Pinche aquí y deje su reseña ›</a></td></tr></table>' +
+      '<div style="padding:12px 0 0 0"><a href="' + u + '" target="_blank" style="text-decoration:none;color:#8A1C2B;font:bold 18px/24px ' + F + '"><img src="' + TIENDA.botonResena + '" alt="Pinche aquí y deje su reseña en Google" width="400" style="display:block;width:100%;max-width:400px;height:auto;border:0;margin:0 auto"></a></div>' +
       '<div style="font:12px/18px ' + F + ';color:#666;padding-top:12px">¿No se abre? <a href="' + f + '" target="_blank" style="color:#8A1C2B">Entre en nuestra ficha de Google</a> y pulse «Escribir una reseña».</div>' +
       '</td></tr></table></td></tr>';
   }
