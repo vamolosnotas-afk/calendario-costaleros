@@ -1101,3 +1101,87 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
+
+// Página /enlaces/ (la que se abre desde el perfil de Instagram) (30/12/2026): Manuel pidió rehacerla más profesional.
+// Sustituye el contenido antiguo de IONOS (que sigue ahí, oculto: si este código falla, se ve el de siempre).
+// Los dos banners de debajo de la cabecera no salen aquí porque ya van como enlaces dentro de la página.
+(function () {
+  if (!/^\/enlaces\/?$/.test(location.pathname)) return;
+  var W = "https://www.vamolosnota.es", T = W + "/tienda-costales/", IMG = "https://d2j6dbq0eux0bg.cloudfront.net/images/111365357/products/";
+  var WA = "https://wa.me/34692942182?text=" + encodeURIComponent("Hola, os escribo desde Instagram. Quiero información sobre un costal");
+  var CSS_ENL =
+    "#vln-cab,#vln-cab2,#vln-wa,#vln-reyes-cinta{display:none!important}" +
+    "main.vln-enl-ok>*:not(#vln-enl){display:none!important}" +
+    "#vln-enl{background:#faf3e7;color:#3a2015;padding:52px 16px 40px;font:16px/1.4 Arial,Helvetica,sans-serif;text-align:left}" +
+    "#vln-enl *{box-sizing:border-box}" +
+    "#vln-enl .in{max-width:520px;margin:0 auto}" +
+    "#vln-enl h1,#vln-enl h2{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:700;color:#3a2015;margin:0;letter-spacing:0;text-transform:none}" +
+    "#vln-enl h1{font-size:33px;line-height:1.08;text-align:center;text-wrap:balance}" +
+    "#vln-enl h2{font-size:24px;line-height:1.2;margin:30px 0 12px}" +
+    "#vln-enl a{color:inherit;text-decoration:none}" +
+    "#vln-enl a:focus-visible{outline:3px solid #8A1C2B;outline-offset:3px}" +
+    "#vln-enl .op{display:block;width:max-content;max-width:100%;margin:8px auto 18px;padding:6px 4px;font-size:15px;text-align:center}" +
+    "#vln-enl .op i{font-style:normal;color:#b8740a;letter-spacing:1px}#vln-enl .op u{text-underline-offset:3px}" +
+    "#vln-enl .bt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 16px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin-bottom:12px}" +
+    "#vln-enl .bt.c{background:#8A1C2B;color:#fff}#vln-enl .bt.w{background:#25D366;color:#08301a;margin-bottom:0}" +
+    "#vln-enl .bt svg{flex:none}" +
+    "#vln-enl .mo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}" +
+    "#vln-enl .mo a{display:flex;flex-direction:column;background:#fff;border:1px solid #e3d3b8;border-radius:12px;overflow:hidden}" +
+    "#vln-enl .mo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#e3d3b8}" +
+    "#vln-enl .mo span{padding:9px 9px 0;font-size:14px;font-weight:700;line-height:1.2}#vln-enl .mo b{padding:3px 9px 10px;font-size:14px;color:#8A1C2B}" +
+    "#vln-enl ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #e3d3b8;border-radius:12px;overflow:hidden}" +
+    "#vln-enl li{margin:0;padding:0}#vln-enl li+li{border-top:1px solid #eee2cd}" +
+    "#vln-enl li a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px}" +
+    "#vln-enl li a>span{flex:1 1 auto;min-width:0}#vln-enl li strong{display:block;font-size:16px}#vln-enl li small{display:block;font-size:14px;color:#6d5140}" +
+    "#vln-enl li a::after{content:'';flex:none;width:9px;height:9px;border:solid #8A1C2B;border-width:2px 2px 0 0;transform:rotate(45deg)}" +
+    "#vln-enl .pie{margin:16px 0 0;font-size:14px;text-align:center;color:#6d5140}" +
+    "@media (hover:hover){#vln-enl .bt.c:hover{background:#6f1522}#vln-enl .bt.w:hover{background:#1fc05b}#vln-enl li a:hover{background:#fdf9f1}#vln-enl .mo a:hover{border-color:#8A1C2B}}" +
+    "@media (min-width:1000px){#vln-enl{padding-top:64px}#vln-enl .in{max-width:620px}#vln-enl h1{font-size:44px}#vln-enl .mo span,#vln-enl .mo b{font-size:16px}}";
+  var ICO_WA = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.2-4A8.5 8.5 0 1 1 8.3 19z"/><path fill="currentColor" d="M9.3 7.6c.5-.3 1 0 1.200.5l.5 1.200c.1.300 0 .6-.6 1.200.6 1.200 1.500 2 2.700 2.600.6-.7.8-.8 1.200-.6l1.200.6c.5.200.6.7.4 1.200-.5 1-1.500 1.400-2.600 1.100-2.700-.8-4.600-2.700-5.300-5.200-.200-1.100.300-2.100 1.300-2.600z"/></svg>';
+  function modelo(href, foto, nombre, precio, clave) {
+    return '<a href="' + T + href + '" data-c="' + clave + '"><img src="' + IMG + foto + '" width="200" height="200" alt="Costal ' + nombre + ' de VamoLosNota"><span>' + nombre + '</span><b>Desde ' + precio + ' €</b></a>';
+  }
+  function fila(href, titulo, texto, clave) {
+    return '<li><a href="' + href + '" data-c="' + clave + '"><span><strong>' + titulo + '</strong><small>' + texto + '</small></span></a></li>';
+  }
+  function html() {
+    var R = window.VLN_RESENAS || { nota: "5,0", total: 109, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA" };
+    return '<div class="in"><h1>Tu costal a medida, hecho a mano en Sevilla</h1>' +
+      '<a class="op" href="' + R.url + '" target="_blank" rel="noopener" data-c="opiniones"><i aria-hidden="true">★★★★★</i> <b>' + R.nota + '</b> · <u>' + R.total + ' reseñas en Google</u></a>' +
+      '<a class="bt c" href="' + T + '" data-c="comprar">Comprar mi costal</a>' +
+      '<a class="bt w" href="' + WA + '" target="_blank" rel="noopener" data-c="whatsapp">' + ICO_WA + '<span>Pregúntanos por WhatsApp</span></a>' +
+      '<h2>Elige tu costal</h2><div class="mo">' +
+      modelo("Costal-Clasico-de-Saco-y-Tela-Lisa-a-Medida-p718578805", "718578805/4716800486.jpg", "Clásico", 39, "clasico") +
+      modelo("Costal-Personalizado-a-Medida-en-Sevilla-p718578854", "718578854/4790647698.jpg", "Personalizado", 43, "personalizado") +
+      modelo("Costal-Saco-Especial-VamoLosNota-Exclusivo-p718576855", "718576855/4716810138.jpg", "Especial", 50, "especial") + '</div>' +
+      '<h2>Antes de pedirlo</h2><ul>' +
+      fila(W + "/telas/", "Telas disponibles", "Rayas, estampadas y lisas, con su referencia", "telas") +
+      fila(W + "/sacos/", "Tipos de saco", "Mira cada saco antes de elegir", "sacos") +
+      fila(W + "/cuanto-cuesta-un-costal/", "Precios", "Qué incluye cada costal", "precios") +
+      fila(T + "Tarjeta-Regalo-Digital-VamoLosNota-por-email-p885234100", "Tarjeta regalo · 45 €", "Costal y morcilla. Te llega por email", "tarjeta-regalo") + '</ul>' +
+      '<h2>Para costaleros</h2><ul>' +
+      fila(W + "/calendario-de-igualas-y-ensayos/", "Calendario de igualás y ensayos", "Fechas por hermandad y localidad", "calendario") +
+      fila(W + "/costales-para-cuadrillas/", "Costales para cuadrillas", "Pide presupuesto para tu hermandad", "cuadrillas") +
+      fila(W + "/blog-1/", "Blog", "Consejos y actualidad costalera", "blog") + '</ul>' +
+      '<h2>Contacto</h2><ul>' +
+      fila("tel:+34692942182", "692 942 182", "Llámanos", "telefono") +
+      fila("mailto:info@vamolosnota.es", "info@vamolosnota.es", "Escríbenos un correo", "email") + '</ul>' +
+      '<p class="pie">Envíos a toda España. Recogida en Sevilla con cita previa.</p></div>';
+  }
+  if (!document.getElementById("vln-enl-css")) {
+    var s = document.createElement("style"); s.id = "vln-enl-css"; s.textContent = CSS_ENL;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function poner() {
+    var m = document.querySelector("main");
+    if (!m || document.getElementById("vln-enl")) return;
+    var d = document.createElement("div"); d.id = "vln-enl"; d.innerHTML = html();
+    d.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-c]"); if (!a) return;
+      try { if (window.gtag) window.gtag("event", "click_enlaces", { boton: a.getAttribute("data-c"), pagina: location.pathname }); } catch (x) {}
+    });
+    m.insertBefore(d, m.firstChild); m.classList.add("vln-enl-ok");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+  setTimeout(poner, 800); setTimeout(poner, 2500);
+})();
