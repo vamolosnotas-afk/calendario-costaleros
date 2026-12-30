@@ -527,6 +527,15 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var REYES_ACTIVO = new Date() < new Date("2027-01-06T00:00:00+01:00");
   var TXT_REYES = '🎁 <b>Reyes:</b> los <b>envíos ya no llegan</b> antes del 6 de enero. ' +
     'Para Reyes, solo <b>recogida en Sevilla</b> con cita, hasta la tarde del 5 de enero.';
+  // (30/12/2026) La tarjeta digital sí llega: enlace en el mismo aviso. En la cesta no sale si ya hay una tarjeta regalo.
+  // Se quita el 5/1 a las 21:00, igual que el texto de la portada.
+  var TXT_REYES_DIG = new Date() >= new Date("2027-01-05T21:00:00+01:00") ? "" : '<span class="vln-reyes-dig"><br>🎁 ¿Lo quieres para Reyes? La <a href="https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-Digital-VamoLosNota-por-email-p885234100" ' +
+    'style="color:#8A1C2B;font-weight:700;text-decoration:underline">Tarjeta Regalo Digital</a> <b>sí llega</b>: a tu correo en una hora más o menos, de 8 a 23 h.</span>';
+  function hayTarjeta(cesta) {
+    var t = cesta.querySelectorAll(".ec-cart-item__title");
+    for (var i = 0; i < t.length; i++) if (/tarjeta regalo/i.test(t[i].textContent || "")) return true;
+    return false;
+  }
   var CSS_REYES = "margin:8px 0 10px;padding:9px 12px;font:14px/1.35 Arial,sans-serif;color:#3a1a12;background:#fbf1dc;border:1px solid #e2c46e;border-left:5px solid #8A1C2B;border-radius:8px;max-width:560px";
   // ¿DE QUÉ REY MAGO ERES? (pedido por Manuel el 29/12/2026): pregunta OPCIONAL en la cesta. La respuesta viaja en el pedido (extraFields.rey_mago),
   // pasa al TPV y el correo al cliente sale con ese rey. Nunca frena la compra. Se quita sola el 5 de enero de 2027 a las 20:00.
@@ -594,7 +603,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       var precio = document.querySelector(".product-details__product-price");
       if (precio && !precio.parentNode.querySelector(".vln-reyes")) {
         var d = document.createElement("div");
-        d.className = "vln-reyes"; d.innerHTML = TXT_REYES; d.style.cssText = CSS_REYES;
+        d.className = "vln-reyes"; d.innerHTML = TXT_REYES + (location.pathname.indexOf(TR_SOBRE) > 0 ? "" : TXT_REYES_DIG); d.style.cssText = CSS_REYES;
         var tras = precio.parentNode.querySelector(".vln-entrega") || precio.parentNode.querySelector(".vln-plazo") || precio.parentNode.querySelector(".vln-resenas") || precio;
         tras.parentNode.insertBefore(d, tras.nextSibling);
       }
@@ -615,10 +624,13 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       var antes = cesta.previousElementSibling;
       if (!(antes && /\bvln-reyes-cesta\b/.test(antes.className || ""))) {
         var c = document.createElement("div");
-        c.className = "vln-reyes vln-reyes-cesta"; c.innerHTML = TXT_REYES;
-        c.style.cssText = CSS_REYES + ";max-width:none;box-sizing:border-box;width:100%;flex:0 0 100%";
+        c.className = "vln-reyes vln-reyes-cesta"; c.innerHTML = TXT_REYES + TXT_REYES_DIG;
+        // En ordenador, el circulito de Angelman pisaba el borde del aviso: se baja un poco
+        c.style.cssText = CSS_REYES + ";max-width:none;box-sizing:border-box;width:100%;flex:0 0 100%" + (document.documentElement.clientWidth >= 1000 ? ";margin-top:34px" : "");
         cesta.parentNode.insertBefore(c, cesta);
       }
+      var dg = cesta.previousElementSibling.querySelector(".vln-reyes-dig");
+      if (dg) { var ver = hayTarjeta(cesta) ? "none" : ""; if (dg.style.display !== ver) dg.style.display = ver; }
     }
   }
   // En las fichas: si la tienda no tiene reseñas propias, se oculta el bloque "Aún no hay reseñas"
@@ -710,7 +722,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     var g = document.createElement("a"); g.id = "vln-tarjeta";
     g.href = "https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-Digital-VamoLosNota-por-email-p885234100";
     g.innerHTML = '<img src="https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/campana-tarjeta-regalo/tarjeta-regalo.jpg" width="1004" height="650" alt="Tarjeta Regalo VamoLosNota: vale por un costal y su morcilla">' +
-      '<span class="t"><span class="t1">¿Tienes un familiar costalero?</span><span>Regálale un costal a medida con su morcilla. Tú compras la tarjeta y él decide saco, tela y medidas. <b>Te llega por email, sin gastos de envío.</b></span><span class="t3">Regalar por 45 € ›</span></span>';
+      '<span class="t"><span class="t1">' + (new Date() < new Date("2027-01-05T21:00:00+01:00") ? "¿Reyes sin regalo? Esta tarjeta sí llega" : "¿Tienes un familiar costalero?") + '</span><span>Regálale un costal a medida con su morcilla. Tú compras la tarjeta y él decide saco, tela y medidas. <b>Te llega por email, sin gastos de envío.</b></span><span class="t3">Regalar por 45 € ›</span></span>';
     g.addEventListener("click", function () { marcarClic("inicio-tarjeta-regalo"); });
     d.parentNode.insertBefore(g, d.nextSibling);
   }
@@ -734,12 +746,16 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   // Hasta Reyes no se dan plazos de entrega (orden de Manuel, 29/12/2026) y el envío de 6 € es el de 48/72 h. Portada y categoría COSTALES.
   function plazosTexto() {
     var ini = location.pathname === "/";
-    if (!ini && location.pathname.indexOf("/tienda-costales/COSTALES") !== 0) return;
-    var els = document.querySelectorAll(ini ? "main span,main strong,main p" : ".ec-store p,.ec-store span");
+    var art = /^\/blog-1\/[^\/]+/.test(location.pathname);   // artículos del blog (30/12/2026)
+    if (!ini && !art && location.pathname.indexOf("/tienda-costales/COSTALES") !== 0) return;
+    if (art && !REYES_ACTIVO) return;
+    var els = document.querySelectorAll(art ? "main .post-content-wrapper *" : ini ? "main span,main strong,main p" : ".ec-store p,.ec-store span");
     for (var i = 0; i < els.length; i++) for (var n = els[i].firstChild; n; n = n.nextSibling) {
       if (n.nodeType !== 3) continue;
       var t = n.nodeValue, u = t;
       if (REYES_ACTIVO) u = u.replace("De taller a tu casa: envíos 24/48 horas", "Envíos a toda España: pregúntanos el plazo");
+      // El código de IONOS «VLN plazo Navidad» pone 24/48 en los artículos, y ese plazo es el del envío de 10 €: el normal es 48/72
+      if (art) u = u.replace(/(de taller a tu casa[:,] envíos )24\/48 horas/gi, function (m, a) { return a + "48/72 horas"; });
       u = u.replace("en 24/48 horas desde que sale del taller", "en 48/72 horas desde que sale del taller");
       if (u !== t) n.nodeValue = u;
     }
@@ -751,10 +767,61 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     s.textContent = "@media (max-width:600px){main figure.alignright,main figure.alignleft{float:none!important;width:auto!important;max-width:100%!important;margin:16px 0!important}main figure.alignright img,main figure.alignleft img{width:100%!important;height:auto!important}}";
     (document.head || document.documentElement).appendChild(s);
   })();
+  // PORTADA (30/12/2026): nombres de los costales enteros, «Ver toda la tienda» legible y la tarjeta del listado a la ficha digital.
+  // En el móvil, además, los costales con su precio suben justo debajo de la tarjeta regalo; el texto va detrás y se quitan
+  // la foto borrosa y el botón repetido «Ver la tienda». En ordenador el orden no cambia.
+  var URL_DIGITAL = "https://www.vamolosnota.es/tienda-costales/Tarjeta-Regalo-Digital-VamoLosNota-por-email-p885234100";
+  function portadaCostales() {
+    if (location.pathname !== "/") return;
+    var sec = document.getElementById("Elige-tu-costal"), rej = sec && sec.querySelector(".product-gallery-grid");
+    if (rej) {
+      if (!document.getElementById("vln-port-css")) {
+        var st = document.createElement("style"); st.id = "vln-port-css";
+        st.textContent = ".product-gallery-grid .product-gallery-text-detail{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:none!important;height:auto!important;max-height:none!important}" +
+          ".vln-vertoda{color:#faf3e7!important;border-color:#d4a574!important;border-width:2px!important;font-weight:700!important}";
+        document.head.appendChild(st);
+      }
+      [].forEach.call(rej.querySelectorAll('a[href*="-p792895171"]'), function (a) { a.href = URL_DIGITAL; });
+      [].forEach.call(sec.querySelectorAll("a.button-button"), function (a) { if (/ver toda la tienda/i.test(a.textContent || "")) a.classList.add("vln-vertoda"); });
+    }
+    var tar = document.getElementById("vln-tarjeta");
+    if (!rej || !tar || document.documentElement.clientWidth >= 768 || document.getElementById("vln-subidos")) return;
+    var col = rej.closest(".grid-column-root"), izq = tar.closest(".grid-column-root");
+    if (!col || !izq || col === izq) return;
+    var caja = document.createElement("div"); caja.id = "vln-subidos";
+    while (col.firstChild) caja.appendChild(col.firstChild);
+    tar.parentNode.insertBefore(caja, tar.nextSibling);
+    sec.style.display = "none";
+    [].forEach.call(izq.querySelectorAll("a.button-button"), function (a) {
+      if (/^\s*ver la tienda\s*$/i.test(a.textContent || "")) { var m = a.closest(".module-container-root"); if (m) m.style.display = "none"; }
+    });
+    var foto = izq.nextElementSibling;
+    if (foto && !(foto.textContent || "").trim()) foto.style.display = "none";
+  }
+  // Al final de cada artículo del blog y del calendario: la Tarjeta Regalo Digital y un botón a los costales (30/12/2026)
+  function cierreArticulo() {
+    if (document.getElementById("vln-cierre")) return;
+    var tras = /^\/blog-1\/[^\/]+/.test(location.pathname) ? document.querySelector("main .post-content-wrapper") : EN_CAL ? document.getElementById("vln-cal") : null;
+    if (!tras) return;
+    if (!document.getElementById("vln-cta-css")) {
+      var st = document.createElement("style"); st.id = "vln-cta-css"; st.textContent = CSS_CTA; document.head.appendChild(st);
+    }
+    var d = document.createElement("div"); d.id = "vln-cierre"; d.style.cssText = "margin:32px auto 24px;max-width:596px";
+    var g = document.createElement("a"); g.id = "vln-tarjeta"; g.href = URL_DIGITAL; g.style.margin = "0 0 14px";
+    g.innerHTML = '<img loading="lazy" src="https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/campana-tarjeta-regalo/tarjeta-regalo.jpg" width="1004" height="650" alt="Tarjeta Regalo VamoLosNota: vale por un costal y su morcilla">' +
+      '<span class="t"><span class="t1">¿Tienes un familiar costalero?</span><span>Regálale un costal a medida con su morcilla. <b>Te llega por email, sin gastos de envío.</b></span><span class="t3">Regalar por 45 € ›</span></span>';
+    g.addEventListener("click", function () { marcarClic("cierre-tarjeta-regalo"); });
+    var b = document.createElement("a"); b.href = "https://www.vamolosnota.es/tienda-costales/COSTALES-c175925231/"; b.textContent = "Ver los costales y sus precios ›";
+    b.style.cssText = "display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;box-sizing:border-box;border-radius:12px;background:#d4a574;color:#4A2818!important;font:700 17px Arial,sans-serif;text-decoration:none;text-align:center";
+    b.addEventListener("click", function () { marcarClic("cierre-costales"); });
+    d.appendChild(g); d.appendChild(b);
+    // En los artículos va DENTRO del texto: fuera, en ordenador, se metía en la columna de la derecha
+    if (EN_CAL) tras.parentNode.insertBefore(d, tras.nextSibling);
+    else { d.style.clear = "both"; tras.appendChild(d); }
+  }
   function iniciarInicio() {
-    botonesInicio(); textosInicio();
-    setTimeout(function () { botonesInicio(); textosInicio(); }, 1000);
-    setTimeout(function () { botonesInicio(); textosInicio(); }, 3000);
+    var todo = function () { botonesInicio(); textosInicio(); portadaCostales(); cierreArticulo(); };
+    todo(); setTimeout(todo, 1000); setTimeout(todo, 3000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarInicio); else iniciarInicio();
 })();
@@ -1185,4 +1252,27 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
   setTimeout(poner, 800); setTimeout(poner, 2500);
+})();
+
+// Fichas en el móvil mientras está el aviso de cookies (30/12/2026, pedido por Manuel): tapaba el nombre y el precio.
+// La letra del aviso baja a 12 px (mismo texto y mismos botones) y la foto se acorta. Al contestar, todo vuelve a su tamaño.
+(function () {
+  if (location.pathname.indexOf("/tienda-costales") !== 0) return;
+  var CSS_CK = "@media (max-width:600px){" +
+    "html.vln-ck .consent-banner-root .consent-banner-message,html.vln-ck .consent-banner-root .consent-banner-message p,html.vln-ck .consent-banner-root .consent-banner-message a{font-size:12px!important;line-height:1.3!important}" +
+    "html.vln-ck .consent-banner-root .consent-banner-message p{margin-top:6px!important;margin-bottom:2px!important}" +
+    "html.vln-ck .consent-banner-root .consent-banner-button{margin-top:2px!important;margin-bottom:6px!important}" +
+    "html.vln-ck .product-details .details-gallery__wrap{height:150px!important;overflow:hidden!important;display:flex!important;align-items:center!important}" +
+    "html.vln-ck .product-details .details-gallery__wrap-inner{flex:0 0 100%!important}}" +
+    // Móviles bajitos, o con las barras del navegador a la vista: un poco menos de foto para que quepa el precio
+    "@media (max-width:600px) and (max-height:720px){html.vln-ck .product-details .details-gallery__wrap{height:105px!important}}";
+  var st = document.createElement("style"); st.id = "vln-ck-css"; st.textContent = CSS_CK;
+  (document.head || document.documentElement).appendChild(st);
+  function mirar() {
+    var c = document.querySelector(".consent-banner-root"), si = false;
+    if (c) { var e = getComputedStyle(c); si = e.display !== "none" && e.visibility !== "hidden" && c.getBoundingClientRect().height > 0; }
+    document.documentElement.classList.toggle("vln-ck", si && !!document.querySelector(".ec-store__product-page"));
+  }
+  setInterval(mirar, 400);
+  document.addEventListener("click", function () { setTimeout(mirar, 60); }, true);
 })();
