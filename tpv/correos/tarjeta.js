@@ -12,6 +12,10 @@
   }
   function limpio(s) { return String(s == null ? '' : s).replace(/[^\x20-\x7E\xA0-\xFF]/g, '').trim(); }
   function pdfTxt(s) { return limpio(s).replace(/([\\()])/g, '\\$1'); }
+  // ancho aproximado de un texto en Helvetica (para centrarlo), en tanto por uno del cuerpo de letra
+  function ancho(s, neg) {
+    var w = 0; for (var i = 0; i < s.length; i++) { var k = s[i]; w += /[0-9]/.test(k) ? 0.556 : /[-]/.test(k) ? 0.333 : /[ .,:;iljtI]/.test(k) ? 0.278 : /[MW]/.test(k) ? 0.85 : /[A-Z]/.test(k) ? 0.69 : neg ? 0.56 : 0.52; } return w;
+  }
   // t = {ref, saco} o una lista de ellas (una hoja por tarjeta)
   function tarjetaPDF(jpg, t) {
     var L = Array.isArray(t) ? t : [t], d = medidasJPG(jpg), partes = [], pos = [], largo = 0;
@@ -28,8 +32,11 @@
     obj(6, function () { pon('<</Title(Tarjeta regalo VamoLosNota ' + pdfTxt(L[0].ref) + ')/Author(VamoLosNota)>>'); });
     L.forEach(function (x, i) {
       var saco = limpio(x.saco).slice(0, 34);
-      var c = 'q 595.28 0 0 841.89 0 0 cm /F Do Q\nBT /B 27 Tf 0.93 0.80 0.47 rg 1 0 0 1 260 592 Tm (' + pdfTxt(x.ref) + ') Tj ET\n' +
-        (saco ? 'BT /N 9.5 Tf 0.91 0.86 0.75 rg 1 0 0 1 249 569 Tm (Saco: ' + pdfTxt(saco) + ') Tj ET\n' : '');
+      // la referencia, centrada en el hueco de en medio de la tarjeta (la imagen es la de Manuel, 30/12/2026)
+      var cen = function (s, f, neg) { return (373 - ancho(limpio(s), neg) * f / 2).toFixed(2); };
+      var c = 'q 595.28 0 0 841.89 0 0 cm /F Do Q\nBT /B 8 Tf 2 Tc 0.91 0.86 0.75 rg 1 0 0 1 336 632 Tm (REFERENCIA) Tj 0 Tc ET\n' +
+        'BT /B 30 Tf 0.93 0.80 0.47 rg 1 0 0 1 ' + cen(x.ref, 30, true) + ' 599 Tm (' + pdfTxt(x.ref) + ') Tj ET\n' +
+        (saco ? 'BT /N 10 Tf 0.91 0.86 0.75 rg 1 0 0 1 ' + cen('Saco: ' + saco, 10) + ' 580 Tm (Saco: ' + pdfTxt(saco) + ') Tj ET\n' : '');
       obj(7 + i * 2, function () { pon('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</F 3 0 R>>/Font<</B 4 0 R/N 5 0 R>>>>/Contents ' + (8 + i * 2) + ' 0 R>>'); });
       obj(8 + i * 2, function () { pon('<</Length ' + c.length + '>>\nstream\n' + c + '\nendstream'); });
     });

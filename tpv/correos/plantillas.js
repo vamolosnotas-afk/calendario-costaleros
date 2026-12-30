@@ -14,7 +14,7 @@
       Gaspar: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-gaspar.png',
       Baltasar: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/rey-baltasar.png'
     },
-    sello: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/sello-dorado.png',
+    tarjeta: 'https://cdn.jsdelivr.net/gh/vamolosnotas-afk/calendario-costaleros@main/tpv/correos/tarjeta-regalo.jpg',
     web: 'https://vamolosnota.es/tienda-costales/',
     recogida: {
       lugar: 'VamoLosNota, Sevilla',
@@ -202,13 +202,10 @@
 
   // La tarjeta regalo dibujada en el correo, con su referencia (el PDF para imprimir va adjunto)
   function cajaTarjeta(t) {
-    var G = "Georgia, 'Times New Roman', serif";
-    return '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#1c1918" style="background:#1c1918;border-radius:12px"><tr>' +
-      '<td width="112" valign="middle" align="center" style="width:112px;padding:20px 0 20px 14px"><img src="' + TIENDA.sello + '" alt="VamoLosNota" width="96" height="98" style="display:block;width:96px;height:98px;border:0"></td>' +
-      '<td valign="middle" style="padding:20px 20px 20px 16px"><div style="font:italic 14px/18px ' + G + ';color:#e9dcc0">Tarjeta regalo. Vale por:</div>' +
-      '<div style="font:bold 21px/27px ' + G + ';color:#f4ead2;padding-top:2px">Costal y morcilla</div>' +
-      '<div style="font:bold 11px/14px ' + F + ';color:#d6b25e;letter-spacing:1.5px;padding-top:12px">REFERENCIA</div>' +
-      '<div style="font:bold 24px/30px ' + F + ';color:#eecd78;white-space:nowrap">' + esc(t.ref) + '</div>' +
+    return '<tr><td style="padding:18px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#1c1c20" style="background:#1c1c20;border-radius:12px"><tr>' +
+      '<td><img src="' + TIENDA.tarjeta + '" alt="Tarjeta regalo VamoLosNota. Vale por: costal y morcilla" width="536" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:12px 12px 0 0"></td></tr>' +
+      '<tr><td align="center" style="padding:14px 16px 18px 16px"><div style="font:bold 11px/14px ' + F + ';color:#e9dcc0;letter-spacing:1.5px">REFERENCIA</div>' +
+      '<div style="font:bold 28px/36px ' + F + ';color:#eecd78;white-space:nowrap">' + esc(t.ref) + '</div>' +
       (t.saco ? '<div style="font:13px/18px ' + F + ';color:#e9dcc0;padding-top:4px">Saco: ' + esc(t.saco) + '</div>' : '') + '</td></tr></table></td></tr>';
   }
 
