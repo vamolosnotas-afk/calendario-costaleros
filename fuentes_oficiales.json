@@ -909,7 +909,8 @@
   "instagram": null,
   "facebook": "https://www.facebook.com/hermandad.delbuensuceso/",
   "x": "https://x.com/buensuceso73/",
-  "verificado_como": "Listada por la Agrupación de Hermandades y Cofradías de Córdoba (https://www.hermandadesdecordoba.es/martes-santo/hermandad-del-buen-suceso/). Web oficial enlazada desde esa ficha. Redes enlazadas desde la propia web de la hermandad. Costal: Ficha Agrupación: cuadrilla de hermanos costaleros."
+  "verificado_como": "Listada por la Agrupación de Hermandades y Cofradías de Córdoba (https://www.hermandadesdecordoba.es/martes-santo/hermandad-del-buen-suceso/). Web oficial enlazada desde esa ficha. Redes enlazadas desde la propia web de la hermandad. Costal: Ficha Agrupación: cuadrilla de hermanos costaleros.",
+  "costal_comprobado": "Gente de Paz, 7/2/2026 (igualá: «camino del costal», «bajo las trabajaderas»)"
  },
  {
   "provincia": "cordoba",
@@ -1036,12 +1037,13 @@
   "localidad": "Córdoba",
   "hermandad": "Angustias",
   "nombre_completo": "Pontificia, Real y Centenaria Hermandad y Cofradía de Nuestra Señora de las Angustias Coronada",
-  "costal": null,
+  "costal": true,
   "web": "https://lasangustiascordoba.es/",
   "instagram": "https://www.instagram.com/lasangustiascor/",
   "facebook": "https://www.facebook.com/lasangustiascordoba/",
   "x": "https://x.com/LasAngustiasCor/",
-  "verificado_como": "Listada por la Agrupación de Hermandades y Cofradías de Córdoba (https://www.hermandadesdecordoba.es/jueves-santo/jueves-santo-hermandad-de-las-angustias/). Web oficial enlazada desde esa ficha. Redes enlazadas desde la propia web de la hermandad."
+  "verificado_como": "Listada por la Agrupación de Hermandades y Cofradías de Córdoba (https://www.hermandadesdecordoba.es/jueves-santo/jueves-santo-hermandad-de-las-angustias/). Web oficial enlazada desde esa ficha. Redes enlazadas desde la propia web de la hermandad.",
+  "costal_comprobado": "Gente de Paz, 25/1/2025 (entrevista a su capataz, Antonio Barbudo, sobre el costal)"
  },
  {
   "provincia": "cordoba",
@@ -1053,7 +1055,8 @@
   "instagram": "https://www.instagram.com/hermandadjesuscaido/",
   "facebook": "https://www.facebook.com/Hermandad-de-Jes%C3%BAs-Ca%C3%ADdo-y-Ntra-Sra-del-Mayor-Dolor-en-su-Soledad-104815458109184/",
   "x": "https://x.com/jesuscaidocord/",
-  "verificado_como": "Listada por la Agrupación de Hermandades y Cofradías de Córdoba (https://www.hermandadesdecordoba.es/jueves-santo/jueves-santo-hermandad-del-caido/). Web oficial enlazada desde esa ficha. Redes enlazadas desde la propia web de la hermandad. Su web enlaza dos Instagram: hermandadjesuscaido y hermandaddejesuscaido. Costal: Sección \"Costaleros\" en el menú de su web."
+  "verificado_como": "Listada por la Agrupación de Hermandades y Cofradías de Córdoba (https://www.hermandadesdecordoba.es/jueves-santo/jueves-santo-hermandad-del-caido/). Web oficial enlazada desde esa ficha. Redes enlazadas desde la propia web de la hermandad. Su web enlaza dos Instagram: hermandadjesuscaido y hermandaddejesuscaido. Costal: Sección \"Costaleros\" en el menú de su web.",
+  "costal_comprobado": "Web oficial jesuscaido.org (costaleros de 7ª y 8ª trabajadera)"
  },
  {
   "provincia": "cordoba",

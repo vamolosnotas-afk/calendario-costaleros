@@ -50,5 +50,57 @@
   "visto_en": "https://infocofrade.com/agenda/",
   "duda": "La agenda lo pone como ensayo y mudá a la vez; falta confirmarlo.",
   "apuntado": "2026-12-29"
+ },
+ {
+  "fecha": "2027-01-09",
+  "hora": "21:00",
+  "provincia": "cadiz",
+  "localidad": "La Línea de la Concepción",
+  "hermandad": "Abandono y Mayor Dolor (La Línea)",
+  "paso": "Virgen (Mayor Dolor)",
+  "tipo": "igualá",
+  "lugar": "Santuario del Sagrado Corazón",
+  "visto_en": "https://www.lalineacofrade.com/igualas-en-la-hermandad-de-abandono-y-mayor-dolor/",
+  "duda": "No he podido confirmar que el paso vaya a costal.",
+  "apuntado": "2026-12-30"
+ },
+ {
+  "fecha": "2027-01-18",
+  "hora": "20:00",
+  "provincia": "cadiz",
+  "localidad": "La Línea de la Concepción",
+  "hermandad": "Abandono y Mayor Dolor (La Línea)",
+  "paso": "Cristo del Abandono",
+  "tipo": "igualá",
+  "lugar": "Santuario del Sagrado Corazón",
+  "visto_en": "https://www.lalineacofrade.com/igualas-en-la-hermandad-de-abandono-y-mayor-dolor/",
+  "duda": "No he podido confirmar que el paso vaya a costal.",
+  "apuntado": "2026-12-30"
+ },
+ {
+  "fecha": "2027-01-29",
+  "hora": "21:30",
+  "provincia": "granada",
+  "localidad": "Granada",
+  "hermandad": "Expiración (Escolapios)",
+  "paso": "¿Palio (Mayor Dolor)?",
+  "tipo": "igualá",
+  "lugar": "Parroquia de San José de Calasanz",
+  "visto_en": "https://semanasantagranada.com/noticias/la-cuadrilla-mayor-del-dolor-fija-su-calendario-de-iguala-y-ensayos-para-2027",
+  "duda": "El titular dice cuadrilla del Mayor Dolor y el texto dice Cristo de la Expiración, cuyas fechas ya tenemos y son otras. Ensayos anunciados: sábados 20/2 y 27/2 a las 16:30.",
+  "apuntado": "2026-12-30"
+ },
+ {
+  "fecha": "2027-02-26",
+  "hora": "17:00",
+  "provincia": "cordoba",
+  "localidad": "Córdoba",
+  "hermandad": "La Estrella",
+  "paso": "Ntro. Padre Jesús de la Redención",
+  "tipo": "ensayo",
+  "lugar": "Casa de Hermandad",
+  "visto_en": "https://cordobacapitalcofrade.com/agenda/",
+  "duda": "Cae en viernes a las 17:00 y sus otros ensayos son en sábado: puede ser el 27/2.",
+  "apuntado": "2026-12-30"
  }
 ]
