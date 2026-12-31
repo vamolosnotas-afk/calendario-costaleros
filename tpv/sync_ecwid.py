@@ -323,6 +323,20 @@ def cmd_pull(desde):
     print(f"pull: {len(orders)} pedidos cambiados en la tienda")
     print("IDS:", json.dumps(ids))
 
+def stock_tras(d, v):
+    """El stock nunca baja de 0 (Manuel, 30/12/2026): lo que falta queda en «debe», igual que en el TPV (_sumarStock)."""
+    c, debe = float(d.get("cant") or 0), float(d.get("debe") or 0)
+    if c < 0: debe, c = debe - c, 0.0
+    if v > 0:                       # material que vuelve de un pedido: primero tapa la falta
+        q = min(debe, v)
+        debe, c = debe - q, c + v - q
+    else:
+        c += v
+        if c < 0: debe, c = debe - c, 0.0
+    r = {"cant": round(c, 2)}
+    if round(debe, 2) or d.get("debe"): r["debe"] = round(debe, 2)
+    return r
+
 def cmd_build(exist_path, stock_path=None):
     orders = json.load(open(f"{DIR}/orders.json")) if os.path.exists(f"{DIR}/orders.json") else []
     push = json.load(open(f"{DIR}/push.json")) if os.path.exists(f"{DIR}/push.json") else []
@@ -459,7 +473,7 @@ def cmd_build(exist_path, stock_path=None):
             if not s:
                 falta_stock.append(k); continue
             ops.append({"op": "update", "path": f"stock/{k}", "ifVersion": s["version"],
-                        "data": {"cant": round(float(s["data"].get("cant") or 0) + v, 2), "act": ahora}})
+                        "data": {**stock_tras(s["data"], v), "act": ahora}})
     errores = [r for r in push if not r.get("ok")]
     creados = sum(1 for r in push if r.get("ok") and r.get("creado"))
     resumen = f"{nuevos} nuevos, {actualizados} actualizados" + (f" ({quedan} en la siguiente tanda)" if quedan else "") + (f", {sum(1 for r in push if r.get('ok') and not r.get('sinCambios'))} pasados a la tienda" if push else "") + (f", {creados} creados en la tienda" if creados else "")
