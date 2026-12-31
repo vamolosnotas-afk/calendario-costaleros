@@ -509,9 +509,14 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   function plazoFicha() {
     if (!enTienda() || !document.querySelector(".ec-store__product-page")) return;
     var precio = document.querySelector(".product-details__product-price");
-    if (!precio || precio.parentNode.querySelector(".vln-plazo")) return;
-    var h1 = document.querySelector("h1");
-    if (h1 && /tarjeta regalo/i.test(h1.textContent || "")) return;
+    if (!precio) return;
+    var ya = precio.parentNode.querySelector(".vln-plazo"), h1 = document.querySelector("h1");
+    // Tarjetas regalo: sin plazo. Al pasar de un costal a la tarjeta sin recargar, el aviso del costal se quedaba puesto (31/12/2026)
+    if (fichaDigital() || location.pathname.indexOf(TR_SOBRE) > 0 || (h1 && /tarjeta regalo/i.test(h1.textContent || ""))) {
+      if (ya) ya.parentNode.removeChild(ya);
+      return;
+    }
+    if (ya) return;
     var d = document.createElement("div");
     d.className = "vln-plazo";
     // (29/12/2026) Orden de Manuel: hasta Reyes no se dan fechas de entrega; el envío sale cuando el costal está listo en el taller. El 6/1/2027 vuelve solo el texto normal.
