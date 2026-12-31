@@ -1276,3 +1276,18 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   setInterval(mirar, 400);
   document.addEventListener("click", function () { setTimeout(mirar, 60); }, true);
 })();
+
+// Pie de página y nombres de los sacos (31/12/2026, Web). (a) En el ordenador el botón de WhatsApp tapaba los iconos de X, correo y teléfono:
+// suben un poco. (b) En el móvil los iconos salían encima del nombre VamoLosNota y los tapaban la galleta y WhatsApp: van debajo y más juntos.
+// (c) En /sacos/, en el móvil, los nombres largos salían cortados («SACO_04 · Honduras …»): ahora en dos líneas.
+(function () {
+  if (document.getElementById("vln-pie-css")) return;
+  var css = "@media (min-width:1000px){#footer .social-media-container{position:relative;top:-32px}}" +
+    "@media (max-width:999px){#footer .section-inner{background-size:auto 150px!important;background-position:50% 0!important;background-repeat:repeat!important}" +
+    "#footer .section-content{padding-top:80px;box-sizing:border-box;height:172px;overflow:hidden}" +
+    "#footer .social-media-container{display:flex!important;justify-content:center!important;gap:7px!important;flex-wrap:nowrap!important}" +
+    "#footer .social-media-container a{margin:0!important;width:32px!important;height:32px!important}#footer .social-media-container a>*{width:32px!important;height:32px!important}}";
+  if (location.pathname.indexOf("/sacos") === 0) css += "@media (max-width:999px){.image-gallery-title span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25!important}}";
+  var s = document.createElement("style"); s.id = "vln-pie-css"; s.textContent = css;
+  (document.head || document.documentElement).appendChild(s);
+})();
