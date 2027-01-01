@@ -1299,3 +1299,46 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var s = document.createElement("style"); s.id = "vln-pie-css"; s.textContent = css;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+// Fichas: si falta elegir algo, el aviso de la tienda («Por favor especifique sus opciones») sale bajo el botón y no dice qué falta.
+// Con esto pone «Te falta elegir: Medidas y Color de tela», sube hasta la primera casilla y las marca (idea de Tienda, 1/1/2027).
+// No decide nada: solo actúa cuando la tienda ya ha frenado la compra. Si no sabe qué falta, deja el aviso de siempre.
+(function () {
+  if (location.pathname.indexOf("/tienda-costales") !== 0) return;
+  // Casillas de escribir que la tienda exige (comprobado el 1/1/2027: Saco Especial y Costal para Niños)
+  var TEXTO_OBLIGATORIO = /^(Referencia de Tela del catalogo|Color de Tela del Costal)/i;
+  var NOMBRES = [[/^(Medidas|Tamaño)$/i, "la medida"], [/^(Tipo de Saco|Saco)\b/i, "el saco"], [/Color de Tela Lisa/i, "el color de la tela"], [/^(Referencia de Tela del|Color de Tela)/i, "la tela"],
+    [/Medidas de la Morcilla/i, "la medida de la morcilla"], [/Talla Faja/i, "la talla de la faja"], [/Tipo de Faja/i, "el tipo de faja"], [/Color camiseta/i, "el color de la camiseta"]];
+  var css = ".vln-falta .form-control{outline:3px solid #ffd27a!important;outline-offset:3px;border-radius:4px}" +
+    ".vln-falta .details-product-option__title:after{content:' · te falta esto';color:#ffd27a;font-weight:700}" +
+    ".details-product-purchase__options-required-note.vln-dicho{color:#ffd27a!important;font:700 16px/1.35 Arial,sans-serif!important}";
+  var st = document.createElement("style"); st.id = "vln-falta-css"; st.textContent = css; document.head.appendChild(st);
+  function titulo(o) { var t = o.querySelector(".details-product-option__title"); return t ? (t.textContent || "").trim() : ""; }
+  function vacias() {
+    return [].filter.call(document.querySelectorAll(".details-product-option"), function (o) {
+      var s = o.querySelector("select");
+      if (/option--select/.test(o.className)) return s && (s.selectedIndex <= 0);
+      var i = o.querySelector("input,textarea");
+      return /option--textfield/.test(o.className) && TEXTO_OBLIGATORIO.test(titulo(o)) && i && !i.value.trim();
+    });
+  }
+  function nombre(o) { var t = titulo(o); for (var i = 0; i < NOMBRES.length; i++) if (NOMBRES[i][0].test(t)) return NOMBRES[i][1]; return "«" + t + "»"; }
+  function avisar() {
+    var n = document.querySelector(".details-product-purchase__options-required-note"); if (!n) return;
+    var f = vacias(); if (!f.length) return;
+    var l = f.map(nombre), txt = "Te falta elegir " + (l.length > 1 ? l.slice(0, -1).join(", ") + " y " + l[l.length - 1] : l[0]);
+    n.textContent = txt; n.classList.add("vln-dicho"); n.setAttribute("role", "alert");
+    f.forEach(function (o) { o.classList.add("vln-falta"); });
+    var y = f[0].getBoundingClientRect().top + window.pageYOffset - 110;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+  function limpiar() {
+    var v = vacias();
+    [].forEach.call(document.querySelectorAll(".vln-falta"), function (o) { if (v.indexOf(o) < 0) o.classList.remove("vln-falta"); });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".details-product-purchase__add-to-bag button")) setTimeout(avisar, 350);
+  }, true);
+  document.addEventListener("change", function () { setTimeout(limpiar, 50); }, true);
+  document.addEventListener("input", function () { setTimeout(limpiar, 50); }, true);
+})();
