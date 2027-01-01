@@ -34,6 +34,8 @@
   var root = document.getElementById("vln-cal");
   if (!root) return;
   root.style.boxSizing = "border-box";
+  // En el ordenador, el circulito de Angelman (cuelga 38px de la cabecera) pisaba «TEMPORADA 2026 · 2027»: se baja el calendario (1/1/2027)
+  var stCal = document.createElement("style"); stCal.textContent = "@media (min-width:1000px){#vln-cal{margin-top:30px!important}}"; document.head.appendChild(stCal);
   // Si IONOS lo mete en una columna estrecha, se estira hasta el ancho de su sección
   function ensanchar() {
     try {
@@ -71,6 +73,15 @@
     return ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"][d.getDay()] + " " + (+p[2]) + " de " + MESES[+p[1] - 1].toLowerCase(); }
   function visibles() { return eventos.filter(function (e) { return !solo || e.provincia === solo; }); }
   function porDia() { var o = {}; visibles().forEach(function (e) { (o[e.fecha] = o[e.fecha] || []).push(e); }); return o; }
+  // Nombre con su pueblo, sin decirlo dos veces: «Pasión (Albox) (Albox)» se queda en «Pasión (Albox)» (1/1/2027)
+  function nombreCita(e, prov) {
+    var n = e.hermandad, l = e.localidad;
+    if (!l || l === prov) return n;
+    var m = / \(([^()]+)\)$/.exec(n), q = m && m[1];
+    if (q && (l === q || l.indexOf(q + " ") === 0 || l.indexOf("(" + q + ")") > 0)) n = n.slice(0, m.index);
+    else if (n.slice(-l.length - 1) === " " + l) return n;
+    return n + " (" + l.replace(/ \(([^()]+)\)$/, ", $1") + ")";
+  }
   function tipoTxt(t) { return { "igualá": "Igualá", ensayo: "Ensayo", "mudá": "Mudá", retranqueo: "Retranqueo" }[t] || "Cita"; }
 
   function pintar() {
@@ -172,7 +183,7 @@
     cab.appendChild(el("span", "background:" + p.c + ";color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:bold", p.n));
     cab.appendChild(el("span", "font-size:12px;font-weight:bold;color:" + BURDEOS + ";text-transform:uppercase;letter-spacing:1px", tipoTxt(e.tipo) + (e.paso ? " · " + e.paso : "")));
     t.appendChild(cab);
-    t.appendChild(el("div", "font:bold 16px Georgia,serif;color:" + MARRON, e.hermandad + (e.localidad && e.localidad !== p.n ? " (" + e.localidad + ")" : "")));
+    t.appendChild(el("div", "font:bold 16px Georgia,serif;color:" + MARRON, nombreCita(e, p.n)));
     var linea = [];
     if (conFecha) linea.push(fechaLarga(e.fecha));
     if (e.hora) linea.push(e.hora + " h");
