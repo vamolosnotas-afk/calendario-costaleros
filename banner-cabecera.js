@@ -1401,7 +1401,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner);
 })();
 
-// Artículo «La igualá»: las próximas igualás del calendario, al principio (01/01/2027, Web; PENDIENTE del sí de Manuel).
+// Artículo «La igualá»: las próximas igualás del calendario, al principio (Web; sí de Manuel, 01/01/2027).
 // Los datos salen de eventos.json y se escriben siempre como texto, nunca como código.
 (function () {
   if (location.pathname !== "/blog-1/la-iguala-que-es-como-funciona-y-que-llevar-a-tu-primera-vez/") return;
@@ -1439,4 +1439,19 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     fetch("https://raw.githubusercontent.com/vamolosnotas-afk/calendario-costaleros/main/eventos.json").then(function (r) { return r.ok ? r.json() : null; }).then(pintar).catch(function () {});
   }
   if (document.readyState === "complete") ir(); else window.addEventListener("load", ir);
+})();
+
+// Títulos para Google y la pestaña (Web; sí de Manuel, 01/01/2027), mientras se cambian en IONOS. Cuando estén allí, quitar este bloque.
+(function () {
+  var T = {
+    "/blog-1/que-es-un-costal-de-costalero-guia-completa/": "Qué es un costal de costalero: medidas, sacos y precios",
+    "/blog-1/la-iguala-que-es-como-funciona-y-que-llevar-a-tu-primera-vez/": "La igualá: qué es, qué llevar y próximas fechas de 2027",
+    "/costales/": "Costales a medida en Sevilla desde 39 € | VamoLosNota"
+  };
+  var t = Object.prototype.hasOwnProperty.call(T, location.pathname) && T[location.pathname];
+  if (!t) return;
+  function poner() { if (document.title !== t) document.title = t; }
+  poner();
+  document.addEventListener("DOMContentLoaded", poner);
+  window.addEventListener("load", poner);
 })();
