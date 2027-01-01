@@ -1,7 +1,7 @@
 // Plantillas de correo al cliente del TPV VamoLosNota.
 // Calcadas de las notificaciones de la tienda IONOS (textos, orden y aspecto).
 // correo(tipo, pedido) -> { asunto, html, texto }
-// tipos: recibido | proceso | recoger | registrado | enviado | entregado | tarjeta
+// tipos: recibido | proceso | recoger | registrado | enviado | seguimiento | entregado | tarjeta
 (function (root) {
   var TIENDA = {
     nombre: 'Costales VamoLosNota',
@@ -304,6 +304,16 @@
       cuerpo = hola + parrafo('Hemos enviado su pedido #' + esc(n) + ' por ' + esc(emp) + '.') +
         cajaSeguimiento(seg, emp, 'Puede tardar unas horas en aparecer en la web de Correos.') +
         articulos(p, 'Su paquete') + bloque('Envío a', direccion(p));
+    } else if (tipo === 'seguimiento') {   // se corrigió un nº ya mandado (Manuel, 1/01/2027)
+      var segC = String(p.seguimiento || '').trim();
+      var empC = p.empresaEnvio || 'Correos';
+      if (!segC) throw new Error('El pedido no tiene número de seguimiento');
+      asunto = 'Número de seguimiento corregido de su pedido #' + n;
+      titulo = 'Su número de seguimiento correcto';
+      cierre = 'Gracias por hacer sus compras con nosotros';
+      cuerpo = hola + parrafo('El número de seguimiento que le mandamos de su pedido #' + esc(n) + ' no era correcto. Este es el bueno. Disculpe las molestias.') +
+        cajaSeguimiento(segC, empC, 'Puede tardar unas horas en aparecer en la web de Correos.') +
+        articulos(p, 'Su paquete') + bloque('Envío a', direccion(p));
     } else if (tipo === 'entregado') {
       asunto = 'Su pedido #' + n + ' ha sido entregado';
       titulo = 'Su pedido ha sido entregado';
@@ -331,6 +341,6 @@
     return { asunto: asunto + ' — ' + TIENDA.nombre, html: html, texto: aTexto(html) };
   }
 
-  var api = { correo: correo, avisoReyes: avisoReyes, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'registrado', 'enviado', 'entregado', 'tarjeta'] };
+  var api = { correo: correo, avisoReyes: avisoReyes, TIENDA: TIENDA, TIPOS: ['recibido', 'proceso', 'recoger', 'registrado', 'enviado', 'seguimiento', 'entregado', 'tarjeta'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlantillasVLN = api;
 })(typeof window !== 'undefined' ? window : this);

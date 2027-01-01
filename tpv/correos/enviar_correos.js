@@ -19,7 +19,7 @@
    OTROS:
      node enviar_correos.js --ver COLA.json     -> no envía: deja los HTML en /tmp/vln_correos/ para mirarlos
      EMAILJS_PUBLIC=… EMAILJS_PRIVATE=… node enviar_correos.js COLA.json   -> envía una cola a mano (pruebas)
-       COLA.json = [{id, tipo: recibido|proceso|recoger|registrado|enviado|entregado|tarjeta, pedido:{…}, para?: "otro destinatario"}]
+       COLA.json = [{id, tipo: recibido|proceso|recoger|registrado|enviado|seguimiento|entregado|tarjeta, pedido:{…}, para?: "otro destinatario"}]
 
    REGLAS
    - Nunca se manda dos veces el mismo tipo de correo a un pedido (queda apuntado en pedido.correos[tipo]).
@@ -28,6 +28,8 @@
      desde aquí: sus avisos los sigue mandando la tienda, y así el cliente no recibe dos correos.
    - "registrado" (etiqueta hecha, Correos aún no tiene el paquete) y "enviado" llevan siempre el nº de seguimiento:
      sin nº no se mandan; el TPV los vuelve a pedir cuando Manuel lo pone (29/12/2026).
+   - "seguimiento" (Manuel, 1/01/2027): si se corrige un nº que ya se había mandado, el TPV marca correoSeg y sale UN correo con el bueno.
+     Si a la vez toca el de registrado o enviado, ese ya lleva el nº bueno y no se manda otro. Es el único que se puede repetir (una vez por corrección).
    - TARJETA REGALO por email (Manuel, 29/12/2026): si el TPV marca el pedido con tarjDig y tarjRefs, está pagado y en «Enviado» (o ya entregado),
      sale el correo «tarjeta» con el pedido, la tarjeta y su PDF adjunto. El de «en proceso» sale antes, como siempre (Manuel, 30/12/2026).
      El adjunto necesita una plantilla de EmailJS con «Variable Attachment» (parámetro tarjeta_pdf, nombre {{tarjeta_nombre}}) y un plan que
@@ -89,6 +91,8 @@ function tocan(p, cfg) {
     // pedido grabado ya "En proceso": con el de "recibido" basta, no se mandan dos seguidos
     if (t === 'proceso' && tipos.includes('recibido')) omitir.push(t); else tipos.push(t);
   }
+  const mandado = ['registrado', 'enviado'].some(k => log[k] && log[k].ok);
+  if (p.correoSeg === true && mandado && (t === 'registrado' || t === 'enviado') && !sinNumero && !tipos.includes(t)) tipos.push('seguimiento');
   if (tocaTarjeta(p)) {   // antes que el de «entregado», si tocan los dos a la vez
     const i = tipos.indexOf('entregado'); if (i >= 0) tipos.splice(i, 0, 'tarjeta'); else tipos.push('tarjeta');
   }
@@ -130,7 +134,10 @@ async function procesar(pendFile, cfgFile) {
         cambios.correoPend = n < MAX_INTENTOS;
         cambios.correoError = n < MAX_INTENTOS ? '' : 'No se ha podido mandar el correo al cliente (' + fallo + ')';
         cambios.correoFallo = fallo;
-      } else { cambios.correoInt = 0; cambios.correoFallo = ''; }
+      } else {
+        cambios.correoInt = 0; cambios.correoFallo = '';
+        if (p.correoSeg !== undefined && String(p.seguimiento || '').trim()) { cambios.correoSeg = false; cambios.segMandado = ''; }   // el cliente ya tiene el nº bueno
+      }
     }
     cambios.correos = log;
     ops.push({ op: 'merge', path: 'pedidos/' + d.id, ifVersion: d.version, data: cambios });
