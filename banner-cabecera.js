@@ -1400,3 +1400,43 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   poner();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner);
 })();
+
+// Artículo «La igualá»: las próximas igualás del calendario, al principio (01/01/2027, Web; PENDIENTE del sí de Manuel).
+// Los datos salen de eventos.json y se escriben siempre como texto, nunca como código.
+(function () {
+  if (location.pathname !== "/blog-1/la-iguala-que-es-como-funciona-y-que-llevar-a-tu-primera-vez/") return;
+  var PROV = { sevilla: "Sevilla", huelva: "Huelva", cordoba: "Córdoba", granada: "Granada", jerez: "Jerez", cadiz: "Cádiz", jaen: "Jaén", almeria: "Almería", madrid: "Madrid", "ciudad-real": "Ciudad Real", ciudadreal: "Ciudad Real", toledo: "Toledo", salamanca: "Salamanca", barcelona: "Barcelona", tarragona: "Tarragona", badajoz: "Badajoz", alicante: "Alicante", malaga: "Málaga" };
+  var MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function el(t, css, txt) { var e = document.createElement(t); e.style.cssText = css; if (txt) e.textContent = txt; return e; }
+  function ahora() { // fecha y hora de España, «2027-01-02T16:30»
+    return new Date().toLocaleString("sv-SE", { timeZone: "Europe/Madrid" }).replace(" ", "T").slice(0, 16);
+  }
+  function pintar(d) {
+    if (document.getElementById("vln-prox-igualas")) return;
+    var ya = ahora(), l = ((d && d.eventos) || []).filter(function (e) {
+      return e && e.tipo === "igualá" && /^\d{4}-\d\d-\d\d$/.test(e.fecha) && (e.fecha + "T" + (e.hora || "23:59")) >= ya;
+    }).sort(function (a, b) { return (a.fecha + (a.hora || "99")) < (b.fecha + (b.hora || "99")) ? -1 : 1; });
+    var tit = [].filter.call(document.querySelectorAll("main .post-content-wrapper p, main .post-content-wrapper h2, main .post-content-wrapper strong, main p, main h2"), function (x) {
+      return /^\s*¿Qué es la igualá\?\s*$/.test(x.textContent); })[0];
+    if (!l.length || !tit) return;
+    while (tit.parentElement && tit.parentElement.textContent.trim() === tit.textContent.trim()) tit = tit.parentElement;
+    var c = el("div", "box-sizing:border-box;margin:18px 0 26px;padding:16px 18px;background:#faf3e6;border-left:5px solid #8A1C2B;border-radius:10px;color:#2b1a0e;font-family:Arial,sans-serif;font-size:15px;line-height:1.45;text-align:left");
+    c.id = "vln-prox-igualas";
+    c.appendChild(el("div", "font-weight:700;font-size:18px;margin-bottom:8px;color:#8A1C2B", "Próximas igualás"));
+    l.slice(0, 5).forEach(function (e) {
+      var f = e.fecha.split("-"), r = el("div", "display:flex;gap:12px;padding:7px 0;border-top:1px solid #e6d6ba");
+      r.appendChild(el("span", "flex:0 0 54px;font-weight:700", Number(f[2]) + " " + MES[f[1] - 1]));
+      r.appendChild(el("span", "flex:1", e.hermandad + " · " + (PROV[e.provincia] || e.localidad || "") + (e.hora ? " · " + e.hora + " h" : "")));
+      c.appendChild(r);
+    });
+    var a = el("a", "display:block;margin-top:12px;padding:12px;background:#8A1C2B;color:#fff;border-radius:8px;text-align:center;font-weight:700;text-decoration:none", "Buscar la de mi hermandad ›");
+    a.href = "https://www.vamolosnota.es/calendario-de-igualas-y-ensayos/";
+    c.appendChild(a);
+    c.appendChild(el("div", "margin-top:8px;font-size:12.5px;color:#6b5138", "Las fechas pueden cambiar: confírmalas con tu hermandad."));
+    tit.parentNode.insertBefore(c, tit);
+  }
+  function ir() {
+    fetch("https://raw.githubusercontent.com/vamolosnotas-afk/calendario-costaleros/main/eventos.json").then(function (r) { return r.ok ? r.json() : null; }).then(pintar).catch(function () {});
+  }
+  if (document.readyState === "complete") ir(); else window.addEventListener("load", ir);
+})();
