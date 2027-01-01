@@ -1356,3 +1356,28 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     clearTimeout(t); t = setTimeout(function () { if (!marcar(true)) { var b = boton(); if (b) subir(b); } }, 350);
   }, true);
 })();
+
+// Portada, letra que se lee mejor (01/01/2027, Web; sí de Manuel): las opiniones y su título, de blanco fino sobre marrón claro
+// a marrón oscuro; los títulos grises sobre marrón («Expertos en Costura Artesanal»...), a crema. Solo color y grosor: no mueve nada.
+(function () {
+  if (location.pathname !== "/" || document.getElementById("vln-letra-css")) return;
+  var s = document.createElement("style"); s.id = "vln-letra-css";
+  s.textContent = ".vln-opi h2,.vln-opi h2 *,.vln-opi h3,.vln-opi h3 *,.vln-opi p,.vln-opi p *{color:#2b1a0e!important}.vln-opi p{font-weight:600!important}" +
+    ".vln-tit,.vln-tit *{color:#f6e7c8!important}";
+  (document.head || document.documentElement).appendChild(s);
+  function marcar() {
+    [].forEach.call(document.querySelectorAll("h2,h3"), function (h) {
+      var t = h.textContent.replace(/\u00ad/g, "").trim();
+      if (/^(Expertos en Costura Artesanal|Tu costal es nuestra pasión|Confeccionamos Costales|Materiales de Alta Calidad)/.test(t)) h.classList.add("vln-tit");
+      if (/^Lo que dicen los costaleros/.test(t) && h.parentNode) h.parentNode.classList.add("vln-opi");
+    });
+    [].forEach.call(document.querySelectorAll("a,button"), function (b) {
+      if (!/^\s*Leer en Google\s*$/.test(b.textContent)) return;
+      var c = b.parentElement;
+      while (c && c !== document.body && !c.querySelector("h3")) c = c.parentElement;
+      if (c && c !== document.body && c.querySelectorAll("h3").length === 1) c.classList.add("vln-opi");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+  window.addEventListener("load", marcar);
+})();
