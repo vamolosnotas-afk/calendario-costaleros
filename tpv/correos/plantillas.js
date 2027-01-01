@@ -42,6 +42,27 @@
   function esRecogida(p) {
     return /recog/i.test(String(p.entrega || ''));
   }
+  // ENTREGA EN IGUALÁ O ENSAYO (Manuel, 1/01/2027): se lo llevamos allí. Ni dirección de envío ni recogida en el taller.
+  // El TPV pregunta hermandad (lugarEntrega), día (fechaCompromiso) y hora (horaEntrega) al marcarlo. Devuelve 'iguala', 'ensayo' o ''.
+  function evento(p) {
+    var t = [p.entrega].concat((p.lineas || []).filter(function (l) { return l.prod === 'envio'; }).map(function (l) { return l.nombre; })).join(' ');
+    if (p.seguimiento) return '';
+    return /ensayo/i.test(t) ? 'ensayo' : /igual/i.test(t) ? 'iguala' : '';
+  }
+  function fechaLarga(f) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(f || '')); if (!m) return '';
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getUTCDay()] + ' ' + (+m[3]) + ' de ' +
+      ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+m[2] - 1] + ' de ' + m[1];
+  }
+  function bloqueEvento(p) {
+    var dia = fechaLarga(p.fechaCompromiso), hora = String(p.horaEntrega || '').trim(), L = [];
+    if (p.lugarEntrega) L.push('<b>Hermandad:</b> ' + esc(p.lugarEntrega));
+    if (dia) L.push('<b>Día:</b> ' + esc(dia));
+    if (hora) L.push('<b>Hora:</b> ' + esc(hora));
+    if (!dia || !hora) L.push('Te avisamos por WhatsApp para confirmar el día y la hora.');
+    return bloque(evento(p) === 'ensayo' ? 'Se te llevará al ensayo' : 'Se te entregará en la igualá', L.join('<br>'));
+  }
   // Descripción de una línea: nombre + todo lo que lleva (saco, medidas, tela, faja, morcilla, bordado)
   function descLinea(l) {
     var extra = [];
@@ -117,6 +138,7 @@
   function avisoReyes(tipo, p, ahora) {
     if ((ahora || new Date()) >= REYES_FIN) return '';
     if (soloDigital(p)) return '';   // la tarjeta va por email: no depende del envío
+    if (evento(p)) return '';   // se entrega en mano el día de la igualá o del ensayo
     var web = /tienda ionos/i.test(String(p.origen || ''));
     if (tipo !== (web ? 'proceso' : 'recibido')) return '';
     var rey = reyDe(p);
@@ -152,7 +174,7 @@
     var costeEnvio = envio ? (Number(envio.precio) || 0) * (Number(envio.cant) || 1) : 0;
     var total = p.total != null ? Number(p.total) : sub + costeEnvio;
     var tot = fila('Artículos', eur(sub)) +
-      fila('Envío', soloDigital(p) ? 'Por email' : esRecogida(p) ? 'Recogida en taller' : (costeEnvio ? eur(costeEnvio) : 'Gratis'));
+      fila('Envío', soloDigital(p) ? 'Por email' : evento(p) ? (evento(p) === 'ensayo' ? 'Entrega en el ensayo' : 'Entrega en la igualá') : esRecogida(p) ? 'Recogida en taller' : (costeEnvio ? eur(costeEnvio) : 'Gratis'));
     var dif = Math.round((total - sub - costeEnvio) * 100) / 100;
     if (dif < 0) tot += fila('Descuento', '−' + eur(-dif));
     if (dif > 0) tot += fila('Recargo', eur(dif));
@@ -174,6 +196,7 @@
   }
   function entregaBloques(p, tipo) {
     if (soloDigital(p)) return bloque('Envío', 'Por correo electrónico' + (p.email ? ' a ' + esc(p.email) : ''));
+    if (evento(p)) return bloqueEvento(p);
     if (esRecogida(p)) return bloque('Recogida en taller', recogida() + (tipo === 'recibido' ? '<br><br><b>Cuándo recogerlo</b><br>' + esc(TIENDA.recogida.cuando) : ''));
     var metodo = (p.lineas || []).filter(function (l) { return l.prod === 'envio'; })[0];
     return bloque(tipo === 'recibido' ? 'Le enviaremos su pedido a' : 'Dirección de envío', direccion(p)) +
@@ -247,6 +270,12 @@
         parrafo(soloDigital(p) ? 'Estamos preparando su tarjeta regalo. Se la mandaremos por correo electrónico.' : 'Su pedido ya está en el taller y estamos trabajando en él.') +
         avisoReyes(tipo, p) +
         articulos(p, 'Su pedido') + entregaBloques(p, tipo);
+    } else if (tipo === 'recoger' && evento(p)) {
+      asunto = 'Su pedido n.º ' + n + ' está listo';
+      titulo = 'Su pedido está listo';
+      cierre = '¡Gracias por su compra!';
+      cuerpo = hola + parrafo('Su pedido n.º #' + esc(n) + ' ya está listo.') +
+        cajaEstado('Estado', 'Listo para entregar') + bloqueEvento(p) + articulos(p, 'Su pedido');
     } else if (tipo === 'recoger') {
       asunto = 'Su pedido n.º ' + n + ' está listo para ser recogido';
       titulo = 'Su pedido está listo para ser recogido';
