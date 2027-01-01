@@ -212,3 +212,28 @@
       .then(function (j) { arrancar(j.eventos || j); }).catch(function () { arrancar(RESPALDO); });
   } else arrancar(RESPALDO);
 })();
+
+/* Banner de visitas: total acumulado desde que se publicó el calendario (29/10/2026).
+   BASE = visitas a la página según Estadísticas Web de IONOS del 29/10/2026 al 31/12/2026:
+   2.528 (29/10-01/01) menos 4 (01/01) = 2.524. Desde el 01/01/2027 suma el contador del módulo de la página.
+   Por provincia solo hay datos desde el 01/01/2027 (antes no se medía). */
+(function () {
+  var BASE = 2524, caja = document.getElementById("vln-visitas");
+  if (!caja || caja.dataset.acumulado) return;
+  caja.dataset.acumulado = "1";
+  function arregla() {
+    var w = caja.firstElementChild;
+    if (!w || w.dataset.acum || w.children.length < 4) return;
+    var m = w.children[1].textContent.match(/^([\d.]+) visitas? al calendario/);
+    if (!m) return;
+    w.dataset.acum = "1";
+    var total = String(BASE + parseInt(m[1].replace(/\./g, ""), 10)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    w.children[0].textContent = "Visitas al calendario";
+    w.children[1].innerHTML = '<div style="font:bold 40px/1.1 Georgia,serif;color:#8A1C2B">' + total + '</div>' +
+      '<div style="font-size:14px;margin-top:2px">desde que se publicó, el 29 de octubre de 2026</div>' +
+      '<div style="border-top:1px solid #e3d3ba;margin:14px auto 0;padding-top:12px;max-width:520px">' +
+      '<b style="font:bold 17px Georgia,serif">Por provincia</b><div style="font-size:13px;margin-top:2px">desde el 1 de enero de 2027</div></div>';
+  }
+  new MutationObserver(arregla).observe(caja, { childList: true });
+  arregla();
+})();
