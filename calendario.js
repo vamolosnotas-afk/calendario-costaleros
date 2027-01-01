@@ -191,7 +191,7 @@
     if (linea.length) t.appendChild(el("div", "font-size:14px;margin-top:2px", linea.join(" · ")));
     if (e.capataz) t.appendChild(el("div", "font-size:13px;opacity:.85", "Capataz: " + e.capataz));
     if (e.titulo) t.appendChild(el("div", "font-size:13px;margin-top:2px;opacity:.85", e.titulo));
-    if (e.fuente) { var a = el("a", "font-size:12px;color:" + BURDEOS, "Ver fuente" + (e.fuente_nombre ? " (" + e.fuente_nombre + ")" : ""));
+    if (/^https?:\/\//i.test(e.fuente || "")) { var a = el("a", "font-size:12px;color:" + BURDEOS, "Ver fuente" + (e.fuente_nombre ? " (" + e.fuente_nombre + ")" : ""));
       a.href = e.fuente; a.target = "_blank"; a.rel = "noopener nofollow"; t.appendChild(a); }
     else if (e.fuente_nombre && e.verificado_por !== "manuel") t.appendChild(el("div", "font-size:12px;color:" + BURDEOS, "Fuente: " + e.fuente_nombre));
     return t;

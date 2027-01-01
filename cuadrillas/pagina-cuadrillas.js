@@ -293,7 +293,7 @@
     return "lista-" + (h || "cuadrilla") + ".csv";
   }
   function csv() {
-    function q(v) { v = String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    function q(v) { v = String(v); if (/^\s*([=@]|[+-](?![\d\s(]))/.test(v)) v = "'" + v; return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
     var l = ["Hermandad / cuadrilla;" + q(document.getElementById("vll-h").value), "Capataz o contacto;" + q(document.getElementById("vll-c").value), "Teléfono;" + q(document.getElementById("vll-t").value), "", "Nº;" + COLS.join(";")];
     filasLlenas().forEach(function (v, i) { l.push((i + 1) + ";" + v.map(q).join(";")); });
     return "﻿" + l.join("\r\n");
