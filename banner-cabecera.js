@@ -25,6 +25,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "#vln-cab .s{display:block;font:13px Arial,sans-serif;color:#faf3e7!important;opacity:.9}" +
     "#vln-cab .b{flex:0 0 auto;background:#d4a574;color:#4A2818!important;font:700 14px Arial,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}" +
     "#vln-cab.wa .b{background:#25D366;color:#0b3d1f!important}" +
+    // Pantallas de 1000 a 1250 px (portátil pequeño, tablet tumbada): los dos banners tapaban el carrito; ahí van más bajitos (1/1/2027, Web)
+    "@media (min-width:1000px) and (max-width:1250px){#vln-cab.abs,#vln-cab2.abs{padding-top:8px;padding-bottom:8px}#vln-cab.abs .e,#vln-cab2.abs .e{display:none}#vln-cab.abs .h,#vln-cab2.abs .h{font-size:16px}#vln-cab.abs svg,#vln-cab2.abs svg{flex-basis:34px;width:34px;height:34px}}" +
+    // En el calendario, este banner lleva dos líneas de título: más bajito, para que no pise «Mi cesta»
+    (EN_CAL ? "@media (min-width:1251px){#vln-cab.abs{padding-top:7px;padding-bottom:7px}#vln-cab.abs .h{font-size:19px;margin:1px 0}}" : "") +
     "#vln-cab.abs{position:absolute;z-index:50;width:620px;max-width:calc(100% - 32px)}" +
     "#vln-cab.mov{margin:10px 12px;padding:10px 12px;gap:10px;border-radius:12px}" +
     "#vln-cab.mov svg{flex-basis:40px;width:40px;height:40px}" +
@@ -113,6 +117,10 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       }
       a.style.left = x0 + "px";
       var yTop = Math.round(top + Math.max(0, (hueco - a.offsetHeight) / 2));
+      a.style.top = yTop + "px";
+      // Nunca encima del carrito: si llegan hasta él, suben lo justo
+      var car = h.querySelector(".shopping-cart-navigation-link"), alto = Math.max(a.offsetHeight, b ? b.offsetHeight : 0);
+      if (car && car.offsetWidth) yTop = Math.max(Math.round(abajo - hr.top + 4), Math.min(yTop, Math.floor(car.getBoundingClientRect().top - hr.top - alto - 5)));
       a.style.top = yTop + "px";
       if (b) { b.style.height = ""; var hh = Math.max(a.offsetHeight, b.offsetHeight); a.style.height = b.style.height = hh + "px"; b.style.left = (x0 + a.offsetWidth + 14) + "px"; b.style.top = yTop + "px"; }
     } else {
@@ -489,7 +497,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   // En las fichas de producto: valoración de Google justo debajo del precio (solo ahí, para no saturar)
   // RESEÑAS DE GOOGLE: este es el ÚNICO sitio donde hay que cambiar el número (lo revisa una tarea automática cada mes).
   // Se aplica solo en toda la web: valoración de las fichas, recuadros "Opiniones en Google" y datos para Google (JSON-LD).
-  var RESENAS = { nota: "5,0", total: 109, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA", revisado: "2026-12-28" };
+  var RESENAS = { nota: "5,0", total: 109, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA", revisado: "2027-01-01" };
   window.VLN_RESENAS = RESENAS;
   function resenasFicha() {
     if (!enTienda()) return;
