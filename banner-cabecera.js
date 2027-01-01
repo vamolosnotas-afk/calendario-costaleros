@@ -25,10 +25,6 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     "#vln-cab .s{display:block;font:13px Arial,sans-serif;color:#faf3e7!important;opacity:.9}" +
     "#vln-cab .b{flex:0 0 auto;background:#d4a574;color:#4A2818!important;font:700 14px Arial,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}" +
     "#vln-cab.wa .b{background:#25D366;color:#0b3d1f!important}" +
-    // Pantallas de 1000 a 1250 px (portátil pequeño, tablet tumbada): los dos banners tapaban el carrito; ahí van más bajitos (1/1/2027, Web)
-    "@media (min-width:1000px) and (max-width:1250px){#vln-cab.abs,#vln-cab2.abs{padding-top:8px;padding-bottom:8px}#vln-cab.abs .e,#vln-cab2.abs .e{display:none}#vln-cab.abs .h,#vln-cab2.abs .h{font-size:16px}#vln-cab.abs svg,#vln-cab2.abs svg{flex-basis:34px;width:34px;height:34px}}" +
-    // En el calendario, este banner lleva dos líneas de título: más bajito, para que no pise «Mi cesta»
-    (EN_CAL ? "@media (min-width:1251px){#vln-cab.abs{padding-top:7px;padding-bottom:7px}#vln-cab.abs .h{font-size:19px;margin:1px 0}}" : "") +
     "#vln-cab.abs{position:absolute;z-index:50;width:620px;max-width:calc(100% - 32px)}" +
     "#vln-cab.mov{margin:10px 12px;padding:10px 12px;gap:10px;border-radius:12px}" +
     "#vln-cab.mov svg{flex-basis:40px;width:40px;height:40px}" +
@@ -117,10 +113,6 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
       }
       a.style.left = x0 + "px";
       var yTop = Math.round(top + Math.max(0, (hueco - a.offsetHeight) / 2));
-      a.style.top = yTop + "px";
-      // Nunca encima del carrito: si llegan hasta él, suben lo justo
-      var car = h.querySelector(".shopping-cart-navigation-link"), alto = Math.max(a.offsetHeight, b ? b.offsetHeight : 0);
-      if (car && car.offsetWidth) yTop = Math.max(Math.round(abajo - hr.top + 4), Math.min(yTop, Math.floor(car.getBoundingClientRect().top - hr.top - alto - 5)));
       a.style.top = yTop + "px";
       if (b) { b.style.height = ""; var hh = Math.max(a.offsetHeight, b.offsetHeight); a.style.height = b.style.height = hh + "px"; b.style.left = (x0 + a.offsetWidth + 14) + "px"; b.style.top = yTop + "px"; }
     } else {
@@ -497,7 +489,7 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   // En las fichas de producto: valoración de Google justo debajo del precio (solo ahí, para no saturar)
   // RESEÑAS DE GOOGLE: este es el ÚNICO sitio donde hay que cambiar el número (lo revisa una tarea automática cada mes).
   // Se aplica solo en toda la web: valoración de las fichas, recuadros "Opiniones en Google" y datos para Google (JSON-LD).
-  var RESENAS = { nota: "5,0", total: 109, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA", revisado: "2027-01-01" };
+  var RESENAS = { nota: "5,0", total: 109, url: "https://maps.app.goo.gl/heTVCES96z8JMJCPA", revisado: "2026-12-28" };
   window.VLN_RESENAS = RESENAS;
   function resenasFicha() {
     if (!enTienda()) return;
@@ -1298,4 +1290,61 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (location.pathname.indexOf("/sacos") === 0) css += "@media (max-width:999px){.image-gallery-title span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25!important}}";
   var s = document.createElement("style"); s.id = "vln-pie-css"; s.textContent = css;
   (document.head || document.documentElement).appendChild(s);
+})();
+
+// TE FALTA ELEGIR (pedido por Manuel el 01/01/2027, Tienda): si al tocar «Añadir a la cesta» falta una opción obligatoria,
+// la pantalla sube sola a la primera que falta, se lo dice en rojo y, al rellenarla, pasa a la siguiente. No cambia la compra ni los precios.
+(function () {
+  if (window.__vlnFalta) return; window.__vlnFalta = true;
+  var activo = false, t;
+  var css = ".vln-falta-msg{display:block;margin:0 0 8px!important;padding:8px 12px!important;border-radius:8px;background:#fff!important;border:2px solid #C4122F!important;color:#C4122F!important;font:700 15px/1.35 Arial,sans-serif}" +
+    ".vln-falta-caja{outline:3px solid #ff4b5f!important;outline-offset:3px;border-radius:4px}";
+  function ficha() { return location.pathname.indexOf("/tienda-costales") === 0 && document.querySelector(".product-details"); }
+  function opciones() { return [].slice.call(ficha() ? ficha().querySelectorAll(".product-details-module.details-product-option") : []); }
+  function nombre(o) { var n = o.querySelector(".details-product-option__title"); return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function bonito(n) {
+    if (/^referencia de tela/i.test(n)) return "tela (referencia o color liso)";
+    if (/^talla faja/i.test(n)) return "talla de la faja elástica";
+    return n.replace(/^selecciona\s+/i, "").replace(/\s*\(.*\)$/, "").toLowerCase();
+  }
+  function obligatoria(o) { return !!o.querySelector(".marker-required"); }
+  function vacia(o) {
+    var s = o.querySelector("select"), r = o.querySelectorAll("input[type=radio],input[type=checkbox]"), x = o.querySelector("input[type=text],textarea,input:not([type])");
+    if (s) return s.selectedIndex < 0 || /^(por favor|$)/i.test((s.options[s.selectedIndex].text || "").trim());
+    if (r.length) return ![].some.call(r, function (i) { return i.checked; });
+    return x ? !x.value.trim() : false;
+  }
+  function faltan() { return opciones().filter(function (o) { return obligatoria(o) && vacia(o); }); }
+  function limpiar() {
+    [].forEach.call(document.querySelectorAll(".vln-falta-msg"), function (e) { e.parentNode.removeChild(e); });
+    [].forEach.call(document.querySelectorAll(".vln-falta-caja"), function (e) { e.classList.remove("vln-falta-caja"); });
+  }
+  function subir(e) {
+    var y = e.getBoundingClientRect().top + window.pageYOffset - Math.round(window.innerHeight * .3);
+    try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (err) { window.scrollTo(0, Math.max(0, y)); }
+  }
+  function boton() { return [].filter.call(ficha() ? ficha().querySelectorAll("button") : [], function (b) { return /añadir a la cesta/i.test(b.textContent); })[0]; }
+  function marcar(mover) {
+    limpiar();
+    var f = faltan();
+    if (!f.length) { activo = false; return 0; }
+    var m = document.createElement("span"); m.className = "vln-falta-msg"; m.setAttribute("role", "alert");
+    var l = f.map(function (o) { return bonito(nombre(o)); });
+    m.textContent = "Te falta elegir: " + (l.length > 1 ? l.slice(0, -1).join(", ") + " y " + l[l.length - 1] : l[0]);
+    f[0].insertBefore(m, f[0].firstChild);
+    var c = f[0].querySelector(".form-control"); if (c) c.classList.add("vln-falta-caja");
+    if (mover) subir(m);
+    return f.length;
+  }
+  var st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (!b || !ficha() || b !== boton()) return;
+    if (!faltan().length) { activo = false; limpiar(); return; }
+    activo = true; clearTimeout(t); t = setTimeout(function () { marcar(true); }, 250);
+  }, true);
+  document.addEventListener("change", function (e) {
+    if (!activo || !ficha() || !ficha().contains(e.target)) return;
+    clearTimeout(t); t = setTimeout(function () { if (!marcar(true)) { var b = boton(); if (b) subir(b); } }, 350);
+  }, true);
 })();
