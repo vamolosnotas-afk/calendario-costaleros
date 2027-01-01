@@ -1381,3 +1381,22 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
   window.addEventListener("load", marcar);
 })();
+
+// Descripción propia para Google en tres artículos muy vistos (01/01/2027, Web): el editor del blog pone a todos la misma.
+// No se ve en la página. Máximo 140 letras cada una.
+(function () {
+  var D = {
+    "/blog-1/que-es-un-costal-de-costalero-guia-completa/": "Qué es un costal de costalero, de qué saco y tela se hace y qué medida llevas: de 105 a 115 cm de ancho y 70 de largo.",
+    "/blog-1/la-iguala-que-es-como-funciona-y-que-llevar-a-tu-primera-vez/": "Qué es la igualá, cómo te mide el capataz, qué piden para entrar en la cuadrilla y qué llevar el primer día. Con calendario de fechas.",
+    "/blog-1/costales-en-sevilla-donde-comprar-y-que-mirar-antes-de-elegir/": "Cinco cosas que mirar antes de comprar un costal en Sevilla: saco, medida, tela y quién lo cose. A medida y hechos a mano, desde 39 €."
+  };
+  var t = Object.prototype.hasOwnProperty.call(D, location.pathname) && D[location.pathname];
+  if (!t) return;
+  function poner() {
+    var m = document.querySelector('meta[name="description"]');
+    if (!m) { m = document.createElement("meta"); m.name = "description"; document.head.appendChild(m); }
+    m.content = t;
+  }
+  poner();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner);
+})();
