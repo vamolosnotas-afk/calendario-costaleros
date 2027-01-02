@@ -1541,3 +1541,88 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
   setTimeout(poner, 1000); setTimeout(poner, 3000);
 })();
+
+// TELÉFONO BIEN VISIBLE EN TODA LA WEB (orden de Manuel, 02/01/2027: «que se vea nuestro teléfono por todos lados»;
+// la gente llama para recoger un costal sin encargo previo). Botón fijo encima del de WhatsApp, cinta de arriba, portada y fichas.
+// No se promete que haya costales hechos: se invita a llamar y preguntar. Recogida en Sevilla, siempre con cita.
+(function () {
+  if (window.__vlnTelefono) return; window.__vlnTelefono = true;
+  var NUM = "692 942 182", TEL = "tel:+34692942182";
+  var ICO = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .7-.2 1z"/></svg>';
+  var CSS =
+    "#vln-tel{position:fixed;right:16px;bottom:82px;z-index:2147482995;display:flex;align-items:center;gap:8px;box-sizing:border-box;height:48px;padding:0 18px 0 14px;border-radius:999px;background:#8A1C2B;color:#fff!important;border:2px solid #f6c27a;font:700 17px Arial,sans-serif;white-space:nowrap;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.3)}" +
+    "#vln-tel:hover{background:#6e1522}#vln-tel:focus-visible{outline:3px solid #faf3e7;outline-offset:2px}" +
+    "@media (max-width:600px){#vln-tel{height:46px;padding:0 9px 0 8px;font-size:15px;gap:4px;border-width:1px}#vln-tel svg{width:17px;height:17px}#vln-tel .l{display:none}}" +
+    "#vln-tel.fuera{visibility:hidden;pointer-events:none}" +
+    "#vln-cinta .vln-tel-c{cursor:pointer}#vln-cinta .vln-bl>.vln-tel-c{padding-right:30px}#vln-cinta .vln-tel-c svg{vertical-align:-3px;color:#f6c27a}" +
+    "#vln-cta .t{background:#8A1C2B;color:#fff!important;white-space:nowrap}@media (max-width:600px){#vln-cta .t{font-size:16px;padding:14px 8px}}" +
+    ".ec-store a.vln-tel-ficha{display:block!important;margin:8px 0 12px!important;padding:12px 14px!important;font:15px/1.4 Arial,sans-serif!important;color:#fff!important;background:#8A1C2B!important;border:2px solid #f6c27a!important;border-radius:8px;max-width:560px;box-sizing:border-box;text-decoration:none!important}" +
+    ".ec-store a.vln-tel-ficha b{display:flex;align-items:center;gap:8px;font:700 21px/1.2 Arial,sans-serif!important;margin-top:6px;color:#f6c27a!important}" +
+    "@media print{#vln-tel,.vln-tel-ficha{display:none!important}}";
+  function marcar(lugar) { try { if (window.gtag) window.gtag("event", "click_telefono", { lugar: lugar, pagina: location.pathname }); } catch (e) {} }
+  function enlace(clase, lugar, dentro) {
+    var a = document.createElement("a"); a.href = TEL; a.className = clase; a.innerHTML = dentro;
+    a.setAttribute("aria-label", "Llámanos al " + NUM);
+    a.addEventListener("click", function () { marcar(lugar); });
+    return a;
+  }
+  // En ordenador, encima del botón de WhatsApp; en el móvil, a su izquierda, para no comerse otra fila de pantalla.
+  // Si ya se ve otro botón grande con el teléfono justo debajo, este se quita de en medio.
+  function colocar() {
+    var t = document.getElementById("vln-tel"), w = document.getElementById("vln-wa");
+    if (!t || !w || !w.style.top) return;
+    t.style.right = "auto"; t.style.bottom = "auto";
+    var x = parseFloat(w.style.left), y = parseFloat(w.style.top), movil = w.offsetWidth < 80;
+    t.style.left = Math.round(movil ? x - t.offsetWidth - 6 : x + w.offsetWidth - t.offsetWidth) + "px";
+    t.style.top = Math.round(movil ? y + (w.offsetHeight - t.offsetHeight) / 2 : y - t.offsetHeight - 10) + "px";
+    var b = t.getBoundingClientRect(), otros = document.querySelectorAll("#vln-cta .t,.vln-tel-ficha"), pisa = false;
+    for (var i = 0; i < otros.length; i++) {
+      var o = otros[i].getBoundingClientRect();
+      if (o.width && o.left < b.right && o.right > b.left && o.top < b.bottom && o.bottom > b.top) pisa = true;
+    }
+    t.classList.toggle("fuera", pisa);
+  }
+  function cinta() {
+    var c = document.getElementById("vln-cinta"); if (!c) return;
+    var p = c.querySelector(".vln-pista"); if (!p || p.querySelector(".vln-tel-c")) return;
+    var reyes = !!c.querySelector(".vln-bl");
+    // Hasta el 6 de enero la cinta de Reyes sustituye a la normal un instante después: se espera a ella
+    if (!reyes && new Date() < new Date("2027-01-06T00:00:00+01:00")) return;
+    for (var i = 0; i < p.children.length; i++) {
+      var s = document.createElement("span"); s.className = "vln-tel-c";
+      s.innerHTML = reyes ? ICO + " LLÁMANOS <b>" + NUM + "</b>" : ICO + " Llámanos <b>" + NUM + "</b> &nbsp;✦&nbsp; ";
+      p.children[i].appendChild(s);
+    }
+    p.style.animationDuration = "150s";   // más texto: se alarga el tiempo para que siga pasando despacio
+  }
+  function portada() {
+    var d = document.getElementById("vln-cta");
+    if (d && !d.querySelector(".t")) d.appendChild(enlace("t", "inicio", ICO + "<span>Llámanos · " + NUM + "</span>"));
+  }
+  function ficha() {
+    var pag = document.querySelector(".ec-store__product-page");
+    if (!pag || pag.querySelector(".vln-tel-ficha") || !/\/Costal-|\/Pack-/.test(location.pathname)) return;
+    var junto = pag.querySelector(".vln-reyes") || pag.querySelector(".product-details__product-price");
+    if (!junto || !junto.parentNode) return;
+    junto.parentNode.insertBefore(enlace("vln-tel-ficha", "ficha",
+      "¿Lo necesitas ya? Llámanos y te decimos qué costales hay para recoger en Sevilla, con cita.<b>" + ICO + NUM + "</b>"), junto.nextSibling);
+  }
+  function todo() { cinta(); portada(); ficha(); colocar(); }
+  function iniciar() {
+    if (location.pathname.indexOf("/enlaces") === 0) return;   // esa página ya lleva el teléfono y va sin botones flotantes
+    var st = document.createElement("style"); st.id = "vln-tel-css"; st.textContent = CSS; document.head.appendChild(st);
+    var b = enlace("", "flotante", ICO + '<span><span class="l">Llámanos · </span>' + NUM + "</span>"); b.id = "vln-tel";
+    document.body.appendChild(b);
+    // La cinta entera lleva a la tienda; si se pulsa el teléfono, se llama
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".vln-tel-c")) return;
+      e.preventDefault(); e.stopPropagation(); marcar("cinta"); location.href = TEL;
+    }, true);
+    todo(); setInterval(todo, 1000);
+    ["scroll", "resize"].forEach(function (ev) {
+      window.addEventListener(ev, colocar, { passive: true });
+      if (window.visualViewport) window.visualViewport.addEventListener(ev, colocar);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
