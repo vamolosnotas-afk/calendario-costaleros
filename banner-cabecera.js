@@ -1387,13 +1387,21 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   window.addEventListener("load", marcar);
 })();
 
-// Descripción propia para Google en tres artículos muy vistos (01/01/2027, Web): el editor del blog pone a todos la misma.
+// Descripción propia para Google en los artículos más vistos (01 y 02/01/2027, Web): el editor del blog pone a todos la misma.
 // No se ve en la página. Máximo 140 letras cada una.
 (function () {
   var D = {
     "/blog-1/que-es-un-costal-de-costalero-guia-completa/": "Qué es un costal de costalero, de qué saco y tela se hace y qué medida llevas: de 105 a 115 cm de ancho y 70 de largo.",
     "/blog-1/la-iguala-que-es-como-funciona-y-que-llevar-a-tu-primera-vez/": "Qué es la igualá, cómo te mide el capataz, qué piden para entrar en la cuadrilla y qué llevar el primer día. Con calendario de fechas.",
-    "/blog-1/costales-en-sevilla-donde-comprar-y-que-mirar-antes-de-elegir/": "Cinco cosas que mirar antes de comprar un costal en Sevilla: saco, medida, tela y quién lo cose. A medida y hechos a mano, desde 39 €."
+    "/blog-1/costales-en-sevilla-donde-comprar-y-que-mirar-antes-de-elegir/": "Cinco cosas que mirar antes de comprar un costal en Sevilla: saco, medida, tela y quién lo cose. A medida y hechos a mano, desde 39 €.",
+    "/blog-1/costales-para-costaleros-de-jerez-modelos-precios-y-envio-a-la-ciudad/": "Costales a medida para costaleros de Jerez: modelos desde 39 €, cómo se hacen y cómo pedirlos a Sevilla con envío a casa.",
+    "/blog-1/costal-para-ninos-como-elegirlo-edades-y-precio/": "Costal para niños hasta los 8 años, hecho a mano y a su medida por 34 €. Qué lleva, cómo elegirlo y qué dato nos tienes que dar.",
+    "/blog-1/comprar-tu-primer-costal-cual-elegir-y-cuanto-cuesta/": "Clásico por 39 €, Personalizado desde 43 € o Saco Especial por 50 €: cuál elegir para tu primer costal y cómo acertar con la medida.",
+    "/blog-1/igualas-de-enero-de-2027-fechas-del-arranque-del-8-al-10/": "Igualás de enero de 2027: qué días hay más, fechas de Sevilla y Córdoba y cómo buscar la de tu hermandad. Arrancan del 8 al 10.",
+    "/blog-1/costales-para-costaleros-de-cordoba-igualas-precios-y-envio/": "Igualás de Córdoba en enero de 2027 y costales a medida desde 39 € con envío a casa. Qué costal elegir y cuánto cuesta.",
+    "/blog-1/costales-personalizados-en-sevilla-como-elegir-el-tuyo/": "Cómo elegir un costal personalizado en Sevilla: saco, tela, medidas y acabado. Hecho a mano para ti, desde 43 €.",
+    "/blog-1/costales-para-cuadrillas-y-hermandades/": "Toda la cuadrilla con el mismo costal: qué saco, tela y bordado elegir y cómo pedir presupuesto. Te llamamos por teléfono.",
+    "/blog-1/costaleros-en-huelva-la-esencia-de-la-semana-santa-onubense/": "Cómo se vive el oficio de costalero en Huelva, sus hermandades y la primera igualá de 2027. Y tu costal a medida, desde 39 €."
   };
   var t = Object.prototype.hasOwnProperty.call(D, location.pathname) && D[location.pathname];
   if (!t) return;
@@ -1452,7 +1460,8 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   var T = {
     "/blog-1/que-es-un-costal-de-costalero-guia-completa/": "Qué es un costal de costalero: medidas, sacos y precios",
     "/blog-1/la-iguala-que-es-como-funciona-y-que-llevar-a-tu-primera-vez/": "Igualá de costaleros: qué es, qué llevar y fechas de 2027",
-    "/costales/": "Costales a medida en Sevilla desde 39 € | VamoLosNota"
+    "/costales/": "Costales a medida en Sevilla desde 39 € | VamoLosNota",
+    "/blog-1/costales-para-costaleros-de-jerez-modelos-precios-y-envio-a-la-ciudad/": "Costales para costaleros de Jerez: modelos, precios y envío" // tenía 71 letras
   };
   var t = Object.prototype.hasOwnProperty.call(T, location.pathname) && T[location.pathname];
   if (!t) return;
@@ -1615,4 +1624,18 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+
+// Contacta (02/01/2027, Web): erratas del formulario de IONOS, «Send» y «Telefono para Whatsapp». Solo el texto que se ve. Cuando se cambie en IONOS, quitar este bloque.
+(function () {
+  if (!/^\/contacta\/?$/.test(location.pathname)) return;
+  var C = { "Send": "Enviar", "Telefono para Whatsapp": "Teléfono para WhatsApp" };
+  function poner() {
+    document.querySelectorAll("form button[type=submit],form label.form-label").forEach(function (e) {
+      var t = e.textContent.trim();
+      if (!e.children.length && Object.prototype.hasOwnProperty.call(C, t)) e.textContent = C[t];
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+  setTimeout(poner, 1000); setTimeout(poner, 3000);
 })();
