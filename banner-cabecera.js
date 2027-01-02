@@ -1496,3 +1496,32 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
   setTimeout(poner, 800); setTimeout(poner, 2500);
 })();
+
+// Tienda en el móvil (02/01/2027, Web): el circulito de Angelman mordía la «S» de «Tienda / COSTALES». El contenido baja 8 px, solo ahí.
+(function () {
+  if (location.pathname.indexOf("/tienda-costales") !== 0 || document.getElementById("vln-miga-css")) return;
+  var s = document.createElement("style"); s.id = "vln-miga-css"; s.textContent = "@media (max-width:999px){.ec-store{padding-top:8px!important}}";
+  (document.head || document.documentElement).appendChild(s);
+})();
+
+// Pasados los Reyes (02/01/2027, Web): desde el 6/1/2027 a las 0:00, tres artículos dejan de decir «para Reyes, solo recogida».
+// Solo textos fijos. Cuando esas frases estén cambiadas en IONOS, quitar este bloque.
+(function () {
+  if (location.pathname.indexOf("/blog-1/") !== 0 || new Date() < new Date("2027-01-06T00:00:00+01:00")) return;
+  var F = [
+    [" Para Reyes ya no llegan los envíos: solo recogida en Sevilla.", ""],
+    [" Para Reyes, solo recogida en Sevilla.", ""],
+    ["; para Reyes, solo recogida.", "."],
+    ["Para Reyes, los envíos ya no llegan: solo recogida en Sevilla, hasta la tarde del 5 de enero.", "Puedes recogerlo en Sevilla, con cita previa."]];
+  function poner() {
+    var els = document.querySelectorAll("main .post-content-wrapper p,main .post-content-wrapper strong");
+    for (var i = 0; i < els.length; i++) for (var n = els[i].firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 3 || n.nodeValue.indexOf("Reyes") < 0) continue;
+      var t = n.nodeValue;
+      F.forEach(function (f) { t = t.replace(f[0], f[1]); });
+      if (t !== n.nodeValue) n.nodeValue = t;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+  setTimeout(poner, 1000); setTimeout(poner, 3000);
+})();
