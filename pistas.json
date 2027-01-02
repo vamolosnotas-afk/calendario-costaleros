@@ -169,6 +169,19 @@
   "apuntado": "2027-01-02"
  },
  {
+  "fecha": "2027-01-10",
+  "hora": "10:00",
+  "provincia": "jerez",
+  "localidad": "Jerez de la Frontera",
+  "hermandad": "La Paz de Fátima",
+  "paso": "Misterio",
+  "tipo": "igualá",
+  "lugar": "Parque de Bomberos",
+  "visto_en": "https://www.facebook.com/lapazdefatima",
+  "duda": "La vio otro agente en la cuenta de la hermandad (sin guardar el enlace). Hoy no aparece en su web ni en las fotos recientes de su Facebook.",
+  "apuntado": "2027-01-02"
+ },
+ {
   "fecha": "2027-01-11",
   "hora": "21:00",
   "provincia": "cadiz",
