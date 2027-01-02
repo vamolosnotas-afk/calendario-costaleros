@@ -1639,3 +1639,17 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
   setTimeout(poner, 1000); setTimeout(poner, 3000);
 })();
+
+// Contacta (Web, 02/01/2027; PENDIENTE del sí de Manuel): el teléfono grande debajo del título, antes del formulario.
+(function () {
+  if (!/^\/contacta\/?$/.test(location.pathname)) return;
+  function poner() {
+    var h = document.querySelector("main h1"); if (!h || document.getElementById("vln-tel-contacta")) return;
+    var a = document.createElement("a"), b = document.createElement("b"); a.id = "vln-tel-contacta"; a.href = "tel:+34692942182";
+    a.style.cssText = "display:block;box-sizing:border-box;max-width:520px;margin:18px 0 0;padding:14px 16px;background:#8A1C2B;color:#fff;border:2px solid #f6c27a;border-radius:10px;font:16px/1.4 Arial,sans-serif;text-decoration:none;text-align:center";
+    b.style.cssText = "display:block;font-size:25px;color:#f6c27a;margin-top:4px"; b.textContent = "692 942 182";
+    a.textContent = "¿Lo necesitas ya? Llámanos"; a.appendChild(b); h.parentNode.insertBefore(a, h.nextSibling);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+  setTimeout(poner, 1500);
+})();
