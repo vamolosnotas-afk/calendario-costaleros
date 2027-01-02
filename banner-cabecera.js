@@ -1525,3 +1525,19 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
   setTimeout(poner, 1000); setTimeout(poner, 3000);
 })();
+
+// Página de envíos (02/01/2027, Web; sí de Manuel): fuera los «4 a 5 días laborables» de confección, que no cuadran con «En tu casa en 3-4 días».
+// Solo texto fijo. Cuando esté cambiado en IONOS, quitar este bloque.
+(function () {
+  if (location.pathname.indexOf("/nosotros/politica-de-envios-y-devoluciones") !== 0) return;
+  function poner() {
+    // La cifra va en negrita, así que la frase está partida en trozos: se busca el párrafo y se cambia entre «el tiempo…» y «…ligeramente»
+    var ps = document.querySelectorAll("main p");
+    for (var i = 0; i < ps.length; i++) {
+      var t = ps[i].textContent, u = t.replace(/el tiempo de confección estimado es de\s+4 a 5 días laborables\.\s*Este plazo puede variar ligeramente/, "el plazo de confección te lo decimos al confirmar el pedido. Puede variar");
+      if (u !== t) ps[i].textContent = u;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+  setTimeout(poner, 1000); setTimeout(poner, 3000);
+})();
