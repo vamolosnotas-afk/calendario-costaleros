@@ -1526,22 +1526,6 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   setTimeout(poner, 1000); setTimeout(poner, 3000);
 })();
 
-// Página de envíos (02/01/2027, Web; sí de Manuel): fuera los «4 a 5 días laborables» de confección, que no cuadran con «En tu casa en 3-4 días».
-// Solo texto fijo. Cuando esté cambiado en IONOS, quitar este bloque.
-(function () {
-  if (location.pathname.indexOf("/nosotros/politica-de-envios-y-devoluciones") !== 0) return;
-  function poner() {
-    // La cifra va en negrita, así que la frase está partida en trozos: se busca el párrafo y se cambia entre «el tiempo…» y «…ligeramente»
-    var ps = document.querySelectorAll("main p");
-    for (var i = 0; i < ps.length; i++) {
-      var t = ps[i].textContent, u = t.replace(/el tiempo de confección estimado es de\s+4 a 5 días laborables\.\s*Este plazo puede variar ligeramente/, "el plazo de confección te lo decimos al confirmar el pedido. Puede variar");
-      if (u !== t) ps[i].textContent = u;
-    }
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
-  setTimeout(poner, 1000); setTimeout(poner, 3000);
-})();
-
 // TELÉFONO BIEN VISIBLE EN TODA LA WEB (orden de Manuel, 02/01/2027: «que se vea nuestro teléfono por todos lados»;
 // la gente llama para recoger un costal sin encargo previo). Botón fijo encima del de WhatsApp, cinta de arriba, portada y fichas.
 // No se promete que haya costales hechos: se invita a llamar y preguntar. Recogida en Sevilla, siempre con cita.
@@ -1575,7 +1559,13 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
     var x = parseFloat(w.style.left), y = parseFloat(w.style.top), movil = w.offsetWidth < 80;
     t.style.left = Math.round(movil ? x - t.offsetWidth - 6 : x + w.offsetWidth - t.offsetWidth) + "px";
     t.style.top = Math.round(movil ? y + (w.offsetHeight - t.offsetHeight) / 2 : y - t.offsetHeight - 10) + "px";
-    var b = t.getBoundingClientRect(), otros = document.querySelectorAll("#vln-cta .t,.vln-tel-ficha"), pisa = false;
+    // Nunca encima de «Añadir a la cesta», «Pagar» ni «Seguir»: si coinciden, sube y se queda justo por encima de ese botón
+    var compra = document.querySelectorAll(".ec-store .form-control--primary button"), b = t.getBoundingClientRect();
+    for (var k = 0; k < compra.length; k++) {
+      var q = compra[k].getBoundingClientRect();
+      if (q.width && q.left < b.right && q.right > b.left && q.top < b.bottom + 8 && q.bottom > b.top) { t.style.top = Math.round(parseFloat(t.style.top) + q.top - 8 - b.bottom) + "px"; break; }
+    }
+    b = t.getBoundingClientRect(); var otros = document.querySelectorAll("#vln-cta .t,.vln-tel-ficha"), pisa = false;
     for (var i = 0; i < otros.length; i++) {
       var o = otros[i].getBoundingClientRect();
       if (o.width && o.left < b.right && o.right > b.left && o.top < b.bottom && o.bottom > b.top) pisa = true;
