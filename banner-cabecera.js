@@ -1461,3 +1461,38 @@ var TXT_ENVIO_GRATIS = ENVIO_GRATIS_TODO ? "hasta el 30 de noviembre" : "en pedi
   document.addEventListener("DOMContentLoaded", poner);
   window.addEventListener("load", poner);
 })();
+
+// Página /costales/ (31/12/2026, Web): los cuatro modelos con precio y enlace a su ficha, debajo del título (sí de Manuel, 01/01/2027). Antes la página no llevaba a comprar.
+(function () {
+  if (!/^\/costales\/?$/.test(location.pathname)) return;
+  var T = "https://www.vamolosnota.es/tienda-costales/", IMG = "https://d2j6dbq0eux0bg.cloudfront.net/images/111365357/products/";
+  var M = [
+    ["Costal-Clasico-de-Saco-y-Tela-Lisa-a-Medida-p718578805/", "718578805/4716800486.jpg", "Clásico", "Saco simple y tela lisa", "39 €", "clasico"],
+    ["Costal-Personalizado-a-Medida-en-Sevilla-p718578854/", "718578854/4790647698.jpg", "Personalizado", "Eliges saco y tela", "Desde 43 €", "personalizado"],
+    ["Costal-Saco-Especial-VamoLosNota-Exclusivo-p718576855/", "718576855/4716810138.jpg", "Saco Especial", "Exclusivo VamoLosNota", "50 €", "especial"],
+    ["Costal-para-Ninos-a-medida-p736337576/", "736337576/6338009949.jpg", "Para niños", "Hasta 8 años", "34 €", "ninos"]];
+  var css = "#vln-mod{box-sizing:border-box;max-width:1100px;margin:0 auto;padding:4px 16px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;font-family:Arial,sans-serif}" +
+    "#vln-mod a{display:flex;flex-direction:column;background:#faf3e7;border-radius:12px;overflow:hidden;color:#2a1509!important;text-decoration:none!important;box-shadow:0 4px 12px rgba(0,0,0,.35)}" +
+    "#vln-mod img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}" +
+    "#vln-mod strong{padding:10px 12px 0;font-size:17px;line-height:1.2}#vln-mod small{padding:3px 12px 0;font-size:14px;line-height:1.3;color:#5d4333}" +
+    "#vln-mod b{padding:6px 12px 10px;font-size:18px;color:#8A1C2B}#vln-mod i{margin:auto 10px 12px;padding:11px 6px;border-radius:8px;background:#8A1C2B;color:#fff;font:700 15px Arial,sans-serif;text-align:center}" +
+    "#vln-mod a:focus-visible{outline:3px solid #e8a832;outline-offset:2px}@media (hover:hover){#vln-mod a:hover i{background:#6f1522}}" +
+    "@media (max-width:999px){#vln-mod{grid-template-columns:1fr 1fr;gap:12px}#vln-mod strong{font-size:16px}}";
+  function poner() {
+    if (document.getElementById("vln-mod")) return;
+    var h = [].filter.call(document.querySelectorAll("main h1,main h2"), function (x) { return /Nuestros\s+Costales/i.test(x.textContent); })[0];
+    var fila = h && h.closest(".grid-row-has-columns"); if (!fila) return;
+    var s = document.createElement("style"); s.id = "vln-mod-css"; s.textContent = css; (document.head || document.documentElement).appendChild(s);
+    var d = document.createElement("div"); d.id = "vln-mod";
+    d.innerHTML = M.map(function (m) {
+      return '<a href="' + T + m[0] + '" data-c="' + m[5] + '"><img src="' + IMG + m[1] + '" width="400" height="300" alt="Costal ' + m[2].toLowerCase() + ' de VamoLosNota"><strong>' + m[2] + '</strong><small>' + m[3] + '</small><b>' + m[4] + '</b><i>Comprar ›</i></a>';
+    }).join("");
+    d.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-c]"); if (!a) return;
+      try { if (window.gtag) window.gtag("event", "click_costales_modelo", { modelo: a.getAttribute("data-c"), pagina: location.pathname }); } catch (x) {}
+    });
+    fila.parentNode.insertBefore(d, fila.nextSibling);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+  setTimeout(poner, 800); setTimeout(poner, 2500);
+})();
