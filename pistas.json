@@ -52,6 +52,32 @@
   "apuntado": "2027-01-01"
  },
  {
+  "fecha": "2027-01-08",
+  "hora": "21:00",
+  "provincia": "jaen",
+  "localidad": "Jaén",
+  "hermandad": "Santa Cena (Jaén)",
+  "paso": "Caridad y Consolación",
+  "tipo": "igualá",
+  "lugar": null,
+  "visto_en": "https://www.dcostal.com/blog/ensayos-costaleros/ensayos-costaleros-de-jaen",
+  "duda": "Solo la he visto en la agenda de otra tienda; falta publicación de la hermandad u otra fuente.",
+  "apuntado": "2027-01-02"
+ },
+ {
+  "fecha": "2027-01-08",
+  "hora": "21:00",
+  "provincia": "cordoba",
+  "localidad": "Córdoba",
+  "hermandad": "Vera Cruz",
+  "paso": "Dulce Nombre",
+  "tipo": "igualá",
+  "lugar": "Hermandad de la Vera-Cruz",
+  "visto_en": "https://www.dcostal.com/blog/ensayos-costaleros/ensayos-costaleros-de-cordoba",
+  "duda": "Solo la he visto en la agenda de otra tienda; falta publicación de la hermandad u otra fuente.",
+  "apuntado": "2027-01-02"
+ },
+ {
   "fecha": "2027-01-09",
   "hora": "21:00",
   "provincia": "cadiz",
@@ -91,6 +117,19 @@
   "apuntado": "2027-01-01"
  },
  {
+  "fecha": "2027-01-09",
+  "hora": "17:30",
+  "provincia": "cordoba",
+  "localidad": "Córdoba",
+  "hermandad": "Caído",
+  "paso": "Mayor Dolor",
+  "tipo": "igualá",
+  "lugar": null,
+  "visto_en": "https://www.dcostal.com/blog/ensayos-costaleros/ensayos-costaleros-de-cordoba",
+  "duda": "Solo la he visto en la agenda de otra tienda; falta publicación de la hermandad u otra fuente.",
+  "apuntado": "2027-01-02"
+ },
+ {
   "fecha": "2027-01-10",
   "hora": "10:00",
   "provincia": "jaen",
@@ -115,6 +154,19 @@
   "visto_en": "https://www.dcostal.com/blog/ensayos-costaleros/ensayos-costaleros-de-jaen",
   "duda": "Solo la he visto en la agenda de otra tienda; falta publicación de la hermandad u otra fuente.",
   "apuntado": "2027-01-01"
+ },
+ {
+  "fecha": "2027-01-10",
+  "hora": "16:30",
+  "provincia": "cordoba",
+  "localidad": "Córdoba",
+  "hermandad": "Vera Cruz",
+  "paso": "Señor de los Reyes",
+  "tipo": "igualá",
+  "lugar": null,
+  "visto_en": "https://www.dcostal.com/blog/ensayos-costaleros/ensayos-costaleros-de-cordoba",
+  "duda": "Solo la he visto en la agenda de otra tienda; falta publicación de la hermandad u otra fuente.",
+  "apuntado": "2027-01-02"
  },
  {
   "fecha": "2027-01-11",
